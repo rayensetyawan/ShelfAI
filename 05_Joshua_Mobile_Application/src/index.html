@@ -15,9 +15,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400..700&family=Noto+Serif+SC:wght@400;500&display=swap">
 <link rel="stylesheet" href="web/styles.css">
 <link rel="stylesheet" href="web/dashboard-polish.css">
-<link rel="stylesheet" href="web/landing.css">
+<link rel="stylesheet" href="web/landing.css?v=hiw-final">
 <script src="web/landing-i18n.js" defer></script>
-<script src="web/landing.js" defer></script>
+<script src="web/landing.js?v=hiw-final" defer></script>
+<script src="web/string-field.js" defer></script>
 <script src="web/logic.js" defer></script>
 <script src="web/app.js" defer></script>
 <script src="web/motion.bundle.js" defer></script>
@@ -239,24 +240,24 @@
 
     <!-- 2. Problem statement (dark): bordered flag, scroll-lit quote, pain cards -->
     <section id="lp-problem" class="lp-section lp-dark lp-problem" aria-labelledby="lp-problem-title">
-      <div class="lp-frame lp-problem-inner">
+      <div class="lp-frame lp-problem-inner" data-string-field>
         <p class="lp-flag" data-lp-reveal><span class="lp-flag-dot" aria-hidden="true"></span><span data-i18n="problem.pill">The Problem</span></p>
         <h2 id="lp-problem-title" class="lp-quote">
           <span class="lp-sr" data-i18n="problem.quote">Manual shelf audits are slow, inconsistent, and invisible by the time spreadsheets reach headquarters.</span>
           <span class="lp-words" data-lp-words="problem.quote" aria-hidden="true">Manual shelf audits are slow, inconsistent, and invisible by the time spreadsheets reach headquarters.</span>
         </h2>
         <ul class="lp-pains" data-lp-stagger>
-          <li>
+          <li data-calm>
             <span class="lp-pain-icon"><svg aria-hidden="true"><use href="#l-clipboard-list"/></svg></span>
             <h3 data-i18n="problem.p1t">Miscounted facings</h3>
             <p data-i18n="problem.p1d">Counting boxes by hand drifts between auditors, so the same bay returns different numbers.</p>
           </li>
-          <li>
+          <li data-calm>
             <span class="lp-pain-icon"><svg aria-hidden="true"><use href="#l-file-spreadsheet"/></svg></span>
             <h3 data-i18n="problem.p2t">Unverified Share of Shelf</h3>
             <p data-i18n="problem.p2d">SOS lands in spreadsheets with no photo or box-level evidence behind it.</p>
           </li>
-          <li>
+          <li data-calm>
             <span class="lp-pain-icon"><svg aria-hidden="true"><use href="#l-wifi-off"/></svg></span>
             <h3 data-i18n="problem.p3t">Lost field photos</h3>
             <p data-i18n="problem.p3d">Weak signal in store aisles drops uploads before the photo ever reaches a report.</p>
@@ -271,9 +272,10 @@
         <p class="lp-pill" data-i18n="how.eyebrow">How it works</p>
         <h2 id="lp-how-title" class="lp-h2"><span data-i18n="how.titleA">From one photo to a verified audit.</span> <span class="lp-muted" data-i18n="how.titleB">Four steps from aisle to report.</span></h2>
       </div>
+      <div class="lp-how-runway">
       <div class="lp-frame lp-split">
         <div class="lp-steps" data-lp-stagger role="tablist" aria-orientation="vertical" data-i18n-aria="how.tabsAria" aria-label="How ShelfAI works">
-          <span class="lp-step-bar" aria-hidden="true"></span>
+          <span class="lp-step-rail" aria-hidden="true"><span class="lp-step-bar"></span></span>
           <button type="button" class="lp-step" role="tab" id="lp-tab-0" aria-controls="lp-panel-0" aria-selected="true" tabindex="0">
             <span class="lp-step-num">01</span>
             <span class="lp-step-body"><span class="lp-step-title" data-i18n="how.s1t">Set store and cereal aisle</span><span class="lp-step-desc" data-i18n="how.s1d">Choose the region, store code and aisle: Aisle 4 cereals, the endcap promo or oats. Press Ctrl+K to switch stores.</span></span>
@@ -379,11 +381,12 @@
           </div>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- 4. Why ShelfAI (dark): blur-to-sharp headline over a luminous horizon arc -->
     <section id="lp-why" class="lp-section lp-dark lp-why" aria-labelledby="lp-why-title">
-      <div class="lp-frame lp-why-head">
+      <div class="lp-frame lp-why-head" data-string-field>
         <p class="lp-kicker" data-lp-reveal data-i18n="nav.why">Why ShelfAI</p>
         <h2 id="lp-why-title" class="lp-why-title" data-lp-focus data-i18n="why.title">Built for real retail aisles.</h2>
         <p class="lp-why-lead" data-lp-reveal data-i18n="why.lead">Every number on the report traces back to a box on the photo.</p>
@@ -467,12 +470,12 @@
 
     <!-- 6. Final CTA and footer -->
     <section class="lp-section lp-dark lp-final" aria-labelledby="lp-final-title">
-      <div class="lp-frame lp-final-inner" data-lp-stagger>
+      <div class="lp-frame lp-final-inner" data-lp-stagger data-string-field>
         <h2 id="lp-final-title" class="lp-final-title" data-i18n="final.title">Audit your next cereal aisle in seconds.</h2>
         <p class="lp-final-sub" data-i18n="final.sub">Open the dashboard on a phone or laptop. The FastAPI server does the rest.</p>
         <div class="lp-cta-row">
-          <a class="lp-btn lp-btn-light lp-btn-lg" href="#home"><span data-i18n="cta.openDashboard">Open Dashboard</span><svg aria-hidden="true"><use href="#l-arrow-right"/></svg></a>
-          <a class="lp-btn lp-btn-ghost-dark lp-btn-lg" href="#scan"><svg aria-hidden="true"><use href="#l-camera"/></svg><span data-i18n="cta.startScanning">Start Scanning</span></a>
+          <a class="lp-btn lp-btn-light lp-btn-lg" href="#home" data-calm><span data-i18n="cta.openDashboard">Open Dashboard</span><svg aria-hidden="true"><use href="#l-arrow-right"/></svg></a>
+          <a class="lp-btn lp-btn-ghost-dark lp-btn-lg" href="#scan" data-calm><svg aria-hidden="true"><use href="#l-camera"/></svg><span data-i18n="cta.startScanning">Start Scanning</span></a>
         </div>
       </div>
     </section>

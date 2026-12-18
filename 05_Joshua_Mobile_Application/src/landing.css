@@ -418,11 +418,19 @@ body[data-view="landing"] .topbar { display: none !important; }
 .landing-page[data-lang="zh"] .lp-h2 { letter-spacing: -0.005em; line-height: 1.3; }
 .lp-split { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); border-top: 1px solid var(--lp-border); }
 .lp-steps { position: relative; display: flex; flex-direction: column; padding: 28px 0; border-right: 1px solid var(--lp-border); }
-.lp-step-bar {
+/* Progress rail: a faint track from the top of step 01 to the bottom of step 04, and one blue fill
+   anchored at its top that grows down (scaleY, set by landing.js) to the scroll position or the
+   selected step. */
+.lp-step-rail {
   position: absolute; top: 0; left: -1px; width: 2px; height: 0;
-  background: var(--lp-primary); border-radius: 2px;
-  transition: transform .45s var(--lp-ease), height .45s var(--lp-ease);
+  background: var(--lp-border); border-radius: 2px; pointer-events: none;
 }
+.lp-step-bar {
+  position: absolute; inset: 0;
+  background: var(--lp-primary); border-radius: 2px;
+  transform: scaleY(0); transform-origin: 50% 0; will-change: transform;
+}
+.lp-how:not(.is-scrolly) .lp-step-bar { transition: transform .45s var(--lp-ease); }
 .lp-step {
   display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 2px;
   width: 100%; padding: 16px 28px 16px 30px; text-align: left; cursor: pointer;
@@ -431,12 +439,33 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-step:hover { color: var(--lp-text); }
 .lp-step:focus-visible { outline-offset: -2px; }
 .lp-step-num { padding-top: 3px; font: 500 12px/1.4 var(--lp-font-mono); color: var(--lp-text-faint); }
-.lp-step-body { display: flex; flex-direction: column; }
+/* The open description slides open (0fr to 1fr) so the steps below it, and the rail tip, move smoothly. */
+.lp-step-body { display: grid; grid-template-rows: min-content 0fr; transition: grid-template-rows .4s var(--lp-ease); }
 .lp-step-title { font-size: 16px; font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; }
-.lp-step-desc { display: none; margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--lp-text-muted); }
+.lp-step-desc { display: block; min-height: 0; overflow: hidden; visibility: hidden; font-size: 14px; line-height: 1.6; color: var(--lp-text-muted); transition: visibility 0s linear .4s; }
+.lp-step-desc::before { content: ""; display: block; height: 8px; }
 .lp-step[aria-selected="true"] { color: var(--lp-text); }
 .lp-step[aria-selected="true"] .lp-step-num { color: var(--lp-primary); }
-.lp-step[aria-selected="true"] .lp-step-desc { display: block; }
+.lp-step[aria-selected="true"] .lp-step-body { grid-template-rows: min-content 1fr; }
+.lp-step[aria-selected="true"] .lp-step-desc { visibility: visible; transition-delay: 0s; }
+/* Scroll-driven walkthrough (wide screens, motion allowed, content fits): the split pins under the
+   navbar inside a runway three screens tall, and scrolling through it steps 01 to 04. */
+.lp-how.is-scrolly .lp-how-runway { position: relative; height: calc(var(--lp-how-vh, 100dvh) * 3); }
+.lp-how.is-scrolly .lp-split {
+  position: sticky; top: var(--lp-how-top, 64px);
+  height: calc(var(--lp-how-vh, 100dvh) - var(--lp-how-top, 64px));
+}
+/* Short laptop screens: the stage padding shrinks with the screen height (48px from about 870px tall
+   down to 20px), and the camera preview, the one card taller than a short screen, gives up height
+   (its photo is object-fit: cover). 216px is the rest of that card: controls, queue, note, gaps. */
+.lp-how.is-scrolly { --lp-how-pad: clamp(20px, calc(var(--lp-how-vh, 100dvh) * 0.055), 48px); }
+.lp-how.is-scrolly .lp-stage { min-height: 0; padding-block: var(--lp-how-pad); }
+.lp-how.is-scrolly .lp-viewfinder {
+  max-height: max(160px, calc(var(--lp-how-vh, 100dvh) - var(--lp-how-top, 64px) - 2 * var(--lp-how-pad) - 216px));
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-step-body, .lp-step-desc, .lp-how .lp-step-bar { transition: none; }
+}
 /* Panels share one grid cell so the outgoing and incoming panels can cross-fade in place. */
 .lp-stage {
   position: relative; display: grid; place-items: center; min-height: 560px; padding: 48px;
@@ -617,6 +646,31 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-final-sub { position: relative; max-width: 46ch; margin: 18px auto 36px; font-size: 17px; color: var(--lp-dark-muted); text-wrap: balance; }
 .lp-final .lp-cta-row { position: relative; }
 
+/* ---------- Interactive string field (string-field.js) on the dark bands ----------
+   The canvas sits under every child of its frame (and under the Why horizon arc) and takes no pointer
+   events. Once it mounts, the frame gets .has-strings and only the static repeating-line layer is
+   dropped; the radial glows stay. Without JS or with reduced motion the original CSS lines remain. */
+[data-string-field].has-strings { isolation: isolate; }
+.lp-strings { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none; }
+.lp-problem-inner.has-strings::before {
+  background-image: radial-gradient(60% 45% at 50% 22%, rgba(35, 71, 214, 0.16), transparent 70%);
+  background-position: 0 0;
+}
+.lp-problem-inner .lp-strings {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+}
+.lp-why-head.has-strings::before { content: none; }
+.lp-why-head .lp-strings {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 45%, #000 100%);
+}
+.lp-final-inner.has-strings::before { background: radial-gradient(50% 60% at 50% 115%, rgba(35, 71, 214, 0.32), transparent 70%); }
+.lp-final-inner .lp-strings {
+  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 60%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 80% at 50% 60%, #000 30%, transparent 80%);
+}
+
 /* Footer */
 .lp-footer { border-top: 1px solid var(--lp-dark-rail); }
 .lp-footer-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)); gap: 40px; padding: 64px var(--lp-gutter) 56px; }
@@ -719,6 +773,12 @@ body[data-view="landing"] .topbar { display: none !important; }
   .lp-lang button { min-width: 34px; padding: 0 7px; }
 }
 
+/* 768px to 899px: the walkthrough keeps steps and preview side by side (stacked they cannot both
+   fit one screen), overriding the stacked layout above. */
+@media (max-width: 899px) {
+  .lp-how.is-scrolly .lp-split { grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); }
+  .lp-how.is-scrolly .lp-steps { border-right: 1px solid var(--lp-border); border-bottom: 0; }
+}
 /* Reduced motion: no sweep, caret or marquee travel; the tool strip becomes a static wrapped row. */
 @media (prefers-reduced-motion: reduce) {
   .lp-sweep, .lp-caret { display: none; }

@@ -300,19 +300,31 @@
     marquee.classList.add("is-ready");
   }
 
-  /* ---------- How it works: vertical tabs ---------- */
+  /* ---------- How it works: steps driven by scroll (wide screens) and by clicks ----------
+   * On wide screens with motion allowed, the split pins under the navbar inside a runway three
+   * screens tall and each quarter of the runway's travel selects one step. A click selects the
+   * step and smooth-scrolls #landing to the middle of that step's quarter, so scroll and clicks
+   * always agree. Below 768px wide the steps are plain tabs. Reduced motion keeps the walkthrough
+   * (scrolling is the user's own motion) and only drops the slides and the smooth click-scroll.
+   * The section carries data-hiw-mode="scroll" or "tabs" so the active mode is easy to check. Either way the blue rail runs from the top of step 01 down to the
+   * scroll position, or to the bottom of the selected step. */
 
+  const how = document.getElementById("lp-how");
+  const runway = $(".lp-how-runway");
+  const split = $(".lp-split");
+  const stepList = $(".lp-steps");
   const tabs = $$(".lp-step");
   const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+  const titles = tabs.map((tab) => tab.querySelector(".lp-step-title"));
+  const rail = $(".lp-step-rail");
   const stepBar = $(".lp-step-bar");
+  const navbar = $(".lp-header");
+  const wideLayout = matchMedia("(min-width: 768px)");
+  const runwayGeo = { start: 0, travel: 1 };
   let currentStep = 0;
-
-  function placeStepBar() {
-    const tab = tabs[currentStep];
-    if (!tab || !stepBar) return;
-    stepBar.style.transform = `translateY(${tab.offsetTop}px)`;
-    stepBar.style.height = `${tab.offsetHeight}px`;
-  }
+  let scrolly = false;
+  let lock = null; // set while a click's smooth scroll is under way, so passing steps are not selected
+  let railFrame = 0;
 
   function selectStep(index, focus = false) {
     const previous = currentStep === index ? null : panels[currentStep];
@@ -324,21 +336,125 @@
       tab.tabIndex = selected ? 0 : -1;
       panels[i].hidden = !selected;
     });
-    requestAnimationFrame(placeStepBar);
-    if (focus) tabs[index].focus();
+    requestRail();
+    if (focus) tabs[index].focus({ preventScroll: scrolly });
     document.dispatchEvent(new CustomEvent("shelfai:lp-step", { detail: { panel: panels[index], previous, direction } }));
   }
 
+  function refreshHow() {
+    // Measure only while the landing is actually displayed. Not landing.hidden: the boot rule in
+    // landing.css shows #landing before app.js routes, while it still carries the hidden attribute.
+    if (!landing.clientHeight) return;
+    // Width alone decides: short laptop screens (e.g. 1280x620 at 125% to 150% scaling) and Windows
+    // with animations off (prefers-reduced-motion) get the walkthrough too; landing.css shrinks the
+    // stage padding and the camera preview to fit short screens.
+    const want = wideLayout.matches;
+    if (want !== scrolly) {
+      scrolly = want;
+      lock = null;
+      how.classList.toggle("is-scrolly", want);
+    }
+    how.dataset.hiwMode = scrolly ? "scroll" : "tabs";
+    if (scrolly) {
+      // The split's top border tucks under the navbar's bottom border, so the seam is one line.
+      const top = navbar.offsetHeight - 1;
+      how.style.setProperty("--lp-how-vh", `${landing.clientHeight}px`);
+      how.style.setProperty("--lp-how-top", `${top}px`);
+      // Pinned bands are drawn away from their place in the page, so use flow positions.
+      runwayGeo.start = flowTop(how) + runway.offsetTop - top;
+      runwayGeo.travel = Math.max(1, runway.offsetHeight - split.offsetHeight);
+    } else {
+      how.style.removeProperty("--lp-how-vh");
+      how.style.removeProperty("--lp-how-top");
+    }
+    requestRail();
+  }
+
+  function walkthroughProgress() {
+    return Math.min(1, Math.max(0, (landing.scrollTop - runwayGeo.start) / runwayGeo.travel));
+  }
+
+  function requestRail() {
+    if (!railFrame) railFrame = requestAnimationFrame(renderRail);
+  }
+
+  function renderRail() {
+    railFrame = 0;
+    if (!landing.clientHeight) return;
+    let progress = null;
+    if (scrolly) {
+      progress = walkthroughProgress();
+      if (lock && (Math.abs(landing.scrollTop - lock.top) < 2 || performance.now() > lock.until)) lock = null;
+      if (!lock) {
+        const index = Math.min(tabs.length - 1, Math.floor(progress * tabs.length));
+        if (index !== currentStep) selectStep(index);
+      }
+    }
+    // Read every step's box first, then write the rail once.
+    const tops = tabs.map((tab) => tab.offsetTop);
+    const heights = tabs.map((tab) => tab.offsetHeight);
+    const last = tabs.length - 1;
+    const first = tops[0];
+    const length = Math.max(1, tops[last] + heights[last] - first);
+    let tip;
+    if (progress === null) {
+      tip = tops[currentStep] + heights[currentStep];
+    } else {
+      // Each quarter of the travel walks the tip across one step, measured where the steps settle
+      // with only the active one open: steps 01 to 03 to the end of their title row (the next step
+      // starts there once the description closes), step 04 to its bottom with the description open.
+      // So the tip only ever moves down while scrolling down, even while descriptions slide.
+      // A closed step is its title row plus the same padding above and below; that stays put while
+      // a description slides, unlike the step's box.
+      const rows = titles.map((title, i) => 2 * (title.offsetTop - tops[i]) + title.offsetHeight);
+      const at = progress * tabs.length;
+      const step = Math.min(last, Math.floor(at));
+      const from = first + rows.slice(0, step).reduce((sum, row) => sum + row, 0);
+      const to = step === last ? tops[last] + heights[last] : from + rows[step];
+      tip = from + (at - step) * (to - from);
+    }
+    rail.style.top = `${first}px`;
+    rail.style.height = `${length}px`;
+    stepBar.style.transform = `scaleY(${Math.min(1, Math.max(0, (tip - first) / length)).toFixed(4)})`;
+  }
+
+  function goToStep(index, focus = false) {
+    selectStep(index, focus);
+    if (!scrolly) return;
+    const top = Math.round(runwayGeo.start + (runwayGeo.travel * (index + 0.5)) / tabs.length);
+    if (Math.abs(landing.scrollTop - top) < 2) return;
+    lock = { top, until: performance.now() + 1500 };
+    landing.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
+  }
+
+  // Where the navbar's "How it works" link lands: the start of the walkthrough, step 01.
+  function howLandingTop() {
+    return scrolly ? runwayGeo.start : null;
+  }
+
   tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => selectStep(index));
+    tab.addEventListener("click", () => goToStep(index));
     tab.addEventListener("keydown", (event) => {
       const last = tabs.length - 1;
       const next = { ArrowDown: index + 1, ArrowRight: index + 1, ArrowUp: index - 1, ArrowLeft: index - 1, Home: 0, End: last }[event.key];
       if (next === undefined) return;
       event.preventDefault();
-      selectStep(next < 0 ? last : next > last ? 0 : next, true);
+      goToStep(next < 0 ? last : next > last ? 0 : next, true);
     });
   });
+
+  // One passive listener on the #landing scroll container (never window), batched to one frame.
+  landing.addEventListener("scroll", requestRail, { passive: true });
+  landing.addEventListener("scrollend", () => { lock = null; requestRail(); });
+  for (const type of ["wheel", "touchstart"]) landing.addEventListener(type, () => { lock = null; }, { passive: true });
+  // Step boxes change size while a description opens or closes, and when the language changes.
+  const stepResize = new ResizeObserver(requestRail);
+  for (const tab of tabs) stepResize.observe(tab);
+  // Re-measure the runway whenever any band of the page changes height (late images, fonts, the
+  // hero demo, a language switch), so its start never goes stale. Unchanged values change nothing.
+  const flowResize = new ResizeObserver(() => refreshHow());
+  for (const block of landing.children) flowResize.observe(block);
+  wideLayout.addEventListener("change", refreshHow);
 
   /* ---------- In-page scrolling inside the #landing scroll container ---------- */
 
@@ -369,7 +485,8 @@
   function scrollToSection(id) {
     const target = document.getElementById(id);
     if (!target || target.parentElement !== landing) return;
-    landing.scrollTo({ top: flowTop(target) - header.offsetHeight + 1, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    const top = id === "lp-how" && howLandingTop() !== null ? howLandingTop() : flowTop(target) - header.offsetHeight + 1;
+    landing.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
     const heading = target.querySelector("h2");
     if (heading) {
       heading.tabIndex = -1;
@@ -405,20 +522,21 @@
 
   document.addEventListener("shelfai:route", (event) => {
     setMenu(false);
-    if (event.detail.view === "landing") requestAnimationFrame(placeStepBar);
+    if (event.detail.view === "landing") requestAnimationFrame(refreshHow);
   });
   document.addEventListener("shelfai:lang", () => {
     renderTitle();
     renderWords();
     renderDemo();
     setMenu(!menu.hidden);
-    requestAnimationFrame(placeStepBar);
+    requestAnimationFrame(refreshHow);
   });
-  addEventListener("resize", placeStepBar);
-  if (document.fonts) document.fonts.ready.then(placeStepBar);
+  addEventListener("resize", refreshHow);
+  if (document.fonts) document.fonts.ready.then(refreshHow);
 
   renderTitle();
   renderWords();
   renderDemo();
   selectStep(0);
+  refreshHow();
 })();
