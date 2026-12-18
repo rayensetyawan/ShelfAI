@@ -1,0 +1,269 @@
+{
+  "image": "richie_014.png",
+  "reviewed": true,
+  "boxes": [
+    {
+      "class_id": 0,
+      "xyxy": [
+        45,
+        86,
+        181,
+        309
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        192,
+        86,
+        324,
+        309
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        340,
+        86,
+        479,
+        309
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        494,
+        86,
+        630,
+        309
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        644,
+        86,
+        785,
+        309
+      ]
+    },
+    {
+      "class_id": 25,
+      "xyxy": [
+        800,
+        86,
+        935,
+        309
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        952,
+        86,
+        1091,
+        309
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        1105,
+        86,
+        1250,
+        309
+      ]
+    },
+    {
+      "class_id": 17,
+      "xyxy": [
+        1268,
+        86,
+        1443,
+        309
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        1456,
+        86,
+        1623,
+        309
+      ]
+    },
+    {
+      "class_id": 23,
+      "xyxy": [
+        49,
+        374,
+        191,
+        590
+      ]
+    },
+    {
+      "class_id": 23,
+      "xyxy": [
+        206,
+        374,
+        347,
+        590
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        360,
+        374,
+        502,
+        590
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        516,
+        374,
+        662,
+        590
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        683,
+        374,
+        839,
+        590
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        853,
+        374,
+        1003,
+        590
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        1020,
+        374,
+        1151,
+        590
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        1166,
+        374,
+        1300,
+        590
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        1318,
+        374,
+        1458,
+        590
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        1475,
+        374,
+        1621,
+        590
+      ]
+    },
+    {
+      "class_id": 6,
+      "xyxy": [
+        706,
+        650,
+        860,
+        852
+      ]
+    },
+    {
+      "class_id": 6,
+      "xyxy": [
+        877,
+        650,
+        1030,
+        852
+      ]
+    },
+    {
+      "class_id": 34,
+      "xyxy": [
+        1342,
+        650,
+        1477,
+        852
+      ]
+    },
+    {
+      "class_id": 34,
+      "xyxy": [
+        1488,
+        650,
+        1621,
+        852
+      ]
+    }
+  ],
+  "unsupported_products": [
+    {
+      "identity": "cheerios_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        54,
+        650,
+        199,
+        852
+      ]
+    },
+    {
+      "identity": "cheerios_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        210,
+        650,
+        355,
+        852
+      ]
+    },
+    {
+      "identity": "honey_nut_cheerios",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        374,
+        650,
+        518,
+        852
+      ]
+    },
+    {
+      "identity": "honey_nut_cheerios",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        532,
+        650,
+        685,
+        852
+      ]
+    }
+  ],
+  "source_sha256": "5baf21319879de34e1117ae3939b272308ca1978868396665f2b8eedf21d545f",
+  "reviewer": "AI visual review",
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "review_status": "reviewed_with_unresolved",
+  "full_image_training_allowed": false
+}

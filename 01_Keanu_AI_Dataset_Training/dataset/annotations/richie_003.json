@@ -1,0 +1,163 @@
+{
+  "image": "richie_003.png",
+  "reviewed": true,
+  "boxes": [
+    {
+      "class_id": 4,
+      "xyxy": [
+        161,
+        69,
+        327,
+        277
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        336,
+        69,
+        496,
+        277
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        504,
+        69,
+        671,
+        277
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        680,
+        69,
+        847,
+        277
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        180,
+        531,
+        333,
+        700
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        342,
+        531,
+        487,
+        700
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        531,
+        531,
+        688,
+        700
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        696,
+        531,
+        848,
+        700
+      ]
+    },
+    {
+      "class_id": 6,
+      "xyxy": [
+        885,
+        531,
+        1039,
+        700
+      ]
+    },
+    {
+      "class_id": 6,
+      "xyxy": [
+        1049,
+        531,
+        1194,
+        700
+      ]
+    }
+  ],
+  "unsupported_products": [
+    {
+      "identity": "cookie_crisp_brand_conflict",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        862,
+        69,
+        1024,
+        277
+      ]
+    },
+    {
+      "identity": "cookie_crisp_brand_conflict",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1032,
+        69,
+        1189,
+        277
+      ]
+    },
+    {
+      "identity": "nestle_corn_flakes_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        175,
+        311,
+        336,
+        488
+      ]
+    },
+    {
+      "identity": "nestle_corn_flakes_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        344,
+        311,
+        503,
+        488
+      ]
+    },
+    {
+      "identity": "kelloggs_honey_stars",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        879,
+        311,
+        1035,
+        488
+      ]
+    },
+    {
+      "identity": "kelloggs_honey_stars",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1044,
+        311,
+        1196,
+        488
+      ]
+    }
+  ],
+  "source_sha256": "96018cfc378cc368edab1cc78bd9bb524e19143a124e3c8f07cb55fa099e744f",
+  "reviewer": "AI visual review",
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "review_status": "reviewed_with_unresolved",
+  "full_image_training_allowed": false
+}

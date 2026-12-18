@@ -1,0 +1,345 @@
+{
+  "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+  "sha256": "e2d2b54ac781dadc2aee0c0cc0c0a8271945504d7cfb4d02a483edf1ee73a3e2",
+  "status": "unreviewed_model_proposals_do_not_train",
+  "proposals": [
+    {
+      "id": 1,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.9874,
+      "xyxy": [
+        2639.5,
+        1042.8,
+        3000.3,
+        1538.8
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 2,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.9801,
+      "xyxy": [
+        3035.0,
+        1023.3,
+        3427.6,
+        1553.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 3,
+      "class_id": 16,
+      "sku_key": "koko_krunch_strawberry",
+      "confidence": 0.9768,
+      "xyxy": [
+        2293.7,
+        315.1,
+        2677.8,
+        901.2
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 4,
+      "class_id": 16,
+      "sku_key": "koko_krunch_strawberry",
+      "confidence": 0.9767,
+      "xyxy": [
+        1884.5,
+        322.2,
+        2266.5,
+        910.5
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 5,
+      "class_id": 16,
+      "sku_key": "koko_krunch_strawberry",
+      "confidence": 0.972,
+      "xyxy": [
+        1905.4,
+        1055.8,
+        2258.5,
+        1554.9
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 6,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.892,
+      "xyxy": [
+        2688.7,
+        321.2,
+        3064.4,
+        886.7
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 7,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.8304,
+      "xyxy": [
+        2057.1,
+        1731.7,
+        2500.2,
+        2205.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 8,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.8102,
+      "xyxy": [
+        2547.1,
+        1676.7,
+        2975.2,
+        2138.4
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 9,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.6735,
+      "xyxy": [
+        1640.5,
+        1747.7,
+        2036.3,
+        2147.6
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 10,
+      "class_id": 15,
+      "sku_key": "cookie_crisp",
+      "confidence": 0.634,
+      "xyxy": [
+        1015.6,
+        353.0,
+        1400.3,
+        929.7
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 11,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.5547,
+      "xyxy": [
+        1186.2,
+        1746.8,
+        1620.8,
+        2255.8
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 12,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.5222,
+      "xyxy": [
+        3079.4,
+        333.4,
+        3424.8,
+        876.9
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 13,
+      "class_id": 17,
+      "sku_key": "trix",
+      "confidence": 0.5015,
+      "xyxy": [
+        3446.5,
+        1015.5,
+        3865.5,
+        1527.9
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 14,
+      "class_id": 22,
+      "sku_key": "gold_honey_flakes",
+      "confidence": 0.4955,
+      "xyxy": [
+        2292.2,
+        1088.9,
+        2608.3,
+        1530.1
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 15,
+      "class_id": 15,
+      "sku_key": "cookie_crisp",
+      "confidence": 0.4545,
+      "xyxy": [
+        1417.6,
+        341.0,
+        1804.0,
+        925.9
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 16,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.4501,
+      "xyxy": [
+        715.7,
+        1758.5,
+        1173.5,
+        2264.5
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 17,
+      "class_id": 22,
+      "sku_key": "gold_honey_flakes",
+      "confidence": 0.4155,
+      "xyxy": [
+        3879.0,
+        1018.3,
+        4032.0,
+        1524.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 18,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.3823,
+      "xyxy": [
+        1165.9,
+        1024.8,
+        1506.4,
+        1504.9
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 19,
+      "class_id": 15,
+      "sku_key": "cookie_crisp",
+      "confidence": 0.3599,
+      "xyxy": [
+        1539.7,
+        1035.1,
+        1866.9,
+        1506.8
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 20,
+      "class_id": 14,
+      "sku_key": "cocoa_pebbles",
+      "confidence": 0.2631,
+      "xyxy": [
+        0.0,
+        1708.2,
+        734.4,
+        2263.3
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 21,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.2619,
+      "xyxy": [
+        1616.0,
+        1.4,
+        1878.7,
+        166.4
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 22,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.2535,
+      "xyxy": [
+        3868.1,
+        1636.7,
+        4031.0,
+        2191.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 23,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.2343,
+      "xyxy": [
+        3884.2,
+        269.2,
+        4031.3,
+        875.6
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 24,
+      "class_id": 15,
+      "sku_key": "cookie_crisp",
+      "confidence": 0.2324,
+      "xyxy": [
+        592.8,
+        354.6,
+        985.4,
+        933.4
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 25,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.1952,
+      "xyxy": [
+        1.0,
+        0.3,
+        557.5,
+        276.4
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 26,
+      "class_id": 16,
+      "sku_key": "koko_krunch_strawberry",
+      "confidence": 0.1327,
+      "xyxy": [
+        3458.1,
+        331.5,
+        3883.8,
+        868.9
+      ],
+      "reviewed": false
+    }
+  ]
+}

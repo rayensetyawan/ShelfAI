@@ -1,0 +1,410 @@
+{
+  "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+  "sha256": "03b72ba7281782164553f806995cc477b374b0b3d0d6141c9726b6ef06a1da01",
+  "status": "unreviewed_model_proposals_do_not_train",
+  "proposals": [
+    {
+      "id": 1,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.9934,
+      "xyxy": [
+        1135.4,
+        2160.5,
+        1457.8,
+        2663.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 2,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.9868,
+      "xyxy": [
+        1491.9,
+        2249.9,
+        1760.5,
+        2662.9
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 3,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.9863,
+      "xyxy": [
+        779.6,
+        2157.3,
+        1104.1,
+        2660.4
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 4,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.9858,
+      "xyxy": [
+        431.3,
+        2162.0,
+        749.7,
+        2650.1
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 5,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.981,
+      "xyxy": [
+        1808.5,
+        2250.8,
+        2053.5,
+        2663.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 6,
+      "class_id": 5,
+      "sku_key": "frosties",
+      "confidence": 0.9698,
+      "xyxy": [
+        1685.9,
+        1631.7,
+        1962.3,
+        2055.6
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 7,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.965,
+      "xyxy": [
+        1230.1,
+        916.9,
+        1550.0,
+        1410.9
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 8,
+      "class_id": 5,
+      "sku_key": "frosties",
+      "confidence": 0.9617,
+      "xyxy": [
+        1402.7,
+        1628.9,
+        1725.6,
+        2051.2
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 9,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.96,
+      "xyxy": [
+        880.5,
+        909.9,
+        1204.5,
+        1408.6
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 10,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.9507,
+      "xyxy": [
+        502.4,
+        896.1,
+        862.4,
+        1402.8
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 11,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.9482,
+      "xyxy": [
+        1575.8,
+        933.3,
+        1907.8,
+        1413.8
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 12,
+      "class_id": 3,
+      "sku_key": "corn_flakes",
+      "confidence": 0.9131,
+      "xyxy": [
+        1057.8,
+        395.5,
+        1322.4,
+        797.9
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 13,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.913,
+      "xyxy": [
+        817.7,
+        1657.5,
+        1088.6,
+        2041.7
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 14,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.9069,
+      "xyxy": [
+        1730.8,
+        3421.4,
+        2079.6,
+        4017.9
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 15,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.9068,
+      "xyxy": [
+        1355.5,
+        3385.6,
+        1712.2,
+        3976.9
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 16,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.9053,
+      "xyxy": [
+        570.9,
+        3402.2,
+        946.8,
+        3973.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 17,
+      "class_id": 3,
+      "sku_key": "corn_flakes",
+      "confidence": 0.9046,
+      "xyxy": [
+        1355.5,
+        404.1,
+        1613.8,
+        807.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 18,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.8964,
+      "xyxy": [
+        1109.8,
+        1657.1,
+        1391.4,
+        2045.9
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 19,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.889,
+      "xyxy": [
+        510.3,
+        1666.4,
+        792.8,
+        2049.5
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 20,
+      "class_id": 3,
+      "sku_key": "corn_flakes",
+      "confidence": 0.8742,
+      "xyxy": [
+        763.2,
+        388.7,
+        1029.2,
+        794.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 21,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.8573,
+      "xyxy": [
+        970.0,
+        3381.2,
+        1333.7,
+        3961.5
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 22,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.8322,
+      "xyxy": [
+        2.8,
+        290.0,
+        415.7,
+        835.1
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 23,
+      "class_id": 22,
+      "sku_key": "gold_honey_flakes",
+      "confidence": 0.6413,
+      "xyxy": [
+        412.3,
+        2805.2,
+        870.6,
+        3219.4
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 24,
+      "class_id": 3,
+      "sku_key": "corn_flakes",
+      "confidence": 0.6088,
+      "xyxy": [
+        451.0,
+        377.7,
+        734.0,
+        789.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 25,
+      "class_id": 22,
+      "sku_key": "gold_honey_flakes",
+      "confidence": 0.6086,
+      "xyxy": [
+        0.0,
+        1555.9,
+        379.6,
+        1967.7
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 26,
+      "class_id": 22,
+      "sku_key": "gold_honey_flakes",
+      "confidence": 0.4305,
+      "xyxy": [
+        1373.4,
+        2813.6,
+        1817.0,
+        3218.7
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 27,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.2843,
+      "xyxy": [
+        25.7,
+        994.4,
+        441.7,
+        1391.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 28,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.2367,
+      "xyxy": [
+        3.1,
+        3300.1,
+        452.4,
+        4027.6
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 29,
+      "class_id": 22,
+      "sku_key": "gold_honey_flakes",
+      "confidence": 0.2281,
+      "xyxy": [
+        895.7,
+        2806.8,
+        1342.5,
+        3220.1
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 30,
+      "class_id": 14,
+      "sku_key": "cocoa_pebbles",
+      "confidence": 0.2243,
+      "xyxy": [
+        2286.7,
+        795.1,
+        3017.7,
+        1984.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 31,
+      "class_id": 22,
+      "sku_key": "gold_honey_flakes",
+      "confidence": 0.1558,
+      "xyxy": [
+        0.0,
+        2149.4,
+        200.0,
+        2556.0
+      ],
+      "reviewed": false
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "image": "richie_015.png",
+  "reviewed": true,
+  "boxes": [
+    {
+      "class_id": 0,
+      "xyxy": [
+        39,
+        76,
+        198,
+        305
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        212,
+        76,
+        369,
+        305
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        385,
+        76,
+        539,
+        305
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        554,
+        76,
+        707,
+        305
+      ]
+    },
+    {
+      "class_id": 25,
+      "xyxy": [
+        724,
+        76,
+        877,
+        305
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        892,
+        76,
+        1046,
+        305
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        1063,
+        76,
+        1224,
+        305
+      ]
+    },
+    {
+      "class_id": 17,
+      "xyxy": [
+        1242,
+        76,
+        1407,
+        305
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        43,
+        357,
+        199,
+        557
+      ]
+    },
+    {
+      "class_id": 26,
+      "xyxy": [
+        214,
+        357,
+        367,
+        557
+      ]
+    },
+    {
+      "class_id": 23,
+      "xyxy": [
+        383,
+        357,
+        529,
+        557
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        544,
+        357,
+        697,
+        557
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        712,
+        357,
+        858,
+        557
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        880,
+        357,
+        1032,
+        557
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        1047,
+        357,
+        1219,
+        557
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        1236,
+        357,
+        1403,
+        557
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        49,
+        612,
+        209,
+        806
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        224,
+        612,
+        372,
+        806
+      ]
+    },
+    {
+      "class_id": 6,
+      "xyxy": [
+        390,
+        612,
+        572,
+        806
+      ]
+    },
+    {
+      "class_id": 27,
+      "xyxy": [
+        1033,
+        612,
+        1203,
+        806
+      ]
+    },
+    {
+      "class_id": 27,
+      "xyxy": [
+        1220,
+        612,
+        1395,
+        806
+      ]
+    },
+    {
+      "class_id": 34,
+      "xyxy": [
+        53,
+        857,
+        218,
+        1022
+      ]
+    },
+    {
+      "class_id": 34,
+      "xyxy": [
+        234,
+        857,
+        396,
+        1022
+      ]
+    },
+    {
+      "class_id": 28,
+      "xyxy": [
+        420,
+        857,
+        590,
+        1022
+      ]
+    },
+    {
+      "class_id": 28,
+      "xyxy": [
+        607,
+        857,
+        765,
+        1022
+      ]
+    },
+    {
+      "class_id": 7,
+      "xyxy": [
+        782,
+        857,
+        891,
+        1022
+      ]
+    },
+    {
+      "class_id": 7,
+      "xyxy": [
+        905,
+        857,
+        1020,
+        1022
+      ]
+    }
+  ],
+  "unsupported_products": [
+    {
+      "identity": "cheerios_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        586,
+        612,
+        771,
+        806
+      ]
+    },
+    {
+      "identity": "honey_nut_cheerios",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        788,
+        612,
+        1009,
+        806
+      ]
+    }
+  ],
+  "source_sha256": "f1adc27e12bd4c7c6380e4ab4b8aee2eaa1880f74a7ccb9dbae0a497bfe8d127",
+  "reviewer": "AI visual review",
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "review_status": "reviewed_with_unresolved",
+  "full_image_training_allowed": false
+}

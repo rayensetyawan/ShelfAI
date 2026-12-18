@@ -1,0 +1,228 @@
+{
+  "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (1).jpeg",
+  "sha256": "4195a24142e5750e4f09a57a10b2c739d733fe10c2bb124f610c55850e5cbc51",
+  "status": "unreviewed_model_proposals_do_not_train",
+  "proposals": [
+    {
+      "id": 1,
+      "class_id": 5,
+      "sku_key": "frosties",
+      "confidence": 0.8733,
+      "xyxy": [
+        3240.7,
+        356.9,
+        3604.4,
+        1052.7
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 2,
+      "class_id": 5,
+      "sku_key": "frosties",
+      "confidence": 0.8706,
+      "xyxy": [
+        3596.3,
+        1349.3,
+        3903.5,
+        1964.1
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 3,
+      "class_id": 15,
+      "sku_key": "cookie_crisp",
+      "confidence": 0.8643,
+      "xyxy": [
+        2219.6,
+        1236.2,
+        2710.6,
+        2055.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 4,
+      "class_id": 11,
+      "sku_key": "quaker_instant",
+      "confidence": 0.7578,
+      "xyxy": [
+        2704.7,
+        1238.6,
+        3211.8,
+        2057.3
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 5,
+      "class_id": 5,
+      "sku_key": "frosties",
+      "confidence": 0.7139,
+      "xyxy": [
+        3198.1,
+        1353.7,
+        3573.0,
+        1968.6
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 6,
+      "class_id": 15,
+      "sku_key": "cookie_crisp",
+      "confidence": 0.6699,
+      "xyxy": [
+        1752.6,
+        1247.0,
+        2191.9,
+        1945.6
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 7,
+      "class_id": 22,
+      "sku_key": "gold_honey_flakes",
+      "confidence": 0.6193,
+      "xyxy": [
+        313.6,
+        1240.4,
+        751.9,
+        2100.7
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 8,
+      "class_id": 25,
+      "sku_key": "koko_krunch_duo",
+      "confidence": 0.6068,
+      "xyxy": [
+        2259.0,
+        266.6,
+        2730.2,
+        1054.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 9,
+      "class_id": 22,
+      "sku_key": "gold_honey_flakes",
+      "confidence": 0.3904,
+      "xyxy": [
+        1294.9,
+        282.2,
+        1723.9,
+        1022.4
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 10,
+      "class_id": 22,
+      "sku_key": "gold_honey_flakes",
+      "confidence": 0.2793,
+      "xyxy": [
+        1781.1,
+        292.1,
+        2247.7,
+        985.1
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 11,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.2569,
+      "xyxy": [
+        333.1,
+        4.3,
+        776.5,
+        943.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 12,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.2506,
+      "xyxy": [
+        3.1,
+        7.0,
+        196.2,
+        1397.2
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 13,
+      "class_id": 22,
+      "sku_key": "gold_honey_flakes",
+      "confidence": 0.1993,
+      "xyxy": [
+        795.8,
+        272.3,
+        1272.9,
+        1037.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 14,
+      "class_id": 21,
+      "sku_key": "corn_flakes_strawberry",
+      "confidence": 0.1574,
+      "xyxy": [
+        2741.5,
+        276.3,
+        3226.4,
+        1055.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 15,
+      "class_id": 11,
+      "sku_key": "quaker_instant",
+      "confidence": 0.1378,
+      "xyxy": [
+        293.4,
+        1792.6,
+        754.4,
+        2265.8
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 16,
+      "class_id": 25,
+      "sku_key": "koko_krunch_duo",
+      "confidence": 0.1343,
+      "xyxy": [
+        0.7,
+        1237.6,
+        180.2,
+        2258.2
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 17,
+      "class_id": 43,
+      "sku_key": "kelloggs_crunchy_nut",
+      "confidence": 0.1061,
+      "xyxy": [
+        769.7,
+        1258.2,
+        1239.4,
+        1940.7
+      ],
+      "reviewed": false
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "image": "IMG_20261203_194420.jpg",
+  "reviewed": true,
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "boxes": [
+    {
+      "class_id": 16,
+      "xyxy": [
+        120,
+        267,
+        636,
+        1020
+      ]
+    },
+    {
+      "class_id": 16,
+      "xyxy": [
+        654,
+        280,
+        1152,
+        1023
+      ]
+    },
+    {
+      "class_id": 16,
+      "xyxy": [
+        1207,
+        276,
+        1696,
+        1023
+      ]
+    },
+    {
+      "class_id": 16,
+      "xyxy": [
+        1717,
+        280,
+        2215,
+        1023
+      ]
+    },
+    {
+      "class_id": 16,
+      "xyxy": [
+        2252,
+        280,
+        2728,
+        1023
+      ]
+    },
+    {
+      "class_id": 17,
+      "xyxy": [
+        2811,
+        292,
+        3349,
+        1035
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        814,
+        1213,
+        1303,
+        1895
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        1318,
+        1229,
+        1779,
+        1892
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        1807,
+        1229,
+        2246,
+        1892
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        2267,
+        1241,
+        2722,
+        1892
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        2738,
+        1241,
+        3214,
+        1895
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        906,
+        2080,
+        1490,
+        2759
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        1515,
+        2083,
+        2074,
+        2765
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        2126,
+        2086,
+        2731,
+        2762
+      ]
+    }
+  ],
+  "unsupported_products": [],
+  "source_sha256": "03862449499092bda6ee063a8ebe48ce3bdef421088193e4ba3a958de4565d02",
+  "reviewer": "AI visual review",
+  "review_status": "reviewed_complete",
+  "full_image_training_allowed": true
+}

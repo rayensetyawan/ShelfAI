@@ -1,0 +1,183 @@
+{
+  "image": "heagan_002.png",
+  "reviewed": true,
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "boxes": [
+    {
+      "class_id": 6,
+      "xyxy": [
+        48,
+        0,
+        261,
+        273
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        263,
+        0,
+        471,
+        273
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        475,
+        0,
+        675,
+        273
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        677,
+        0,
+        894,
+        273
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        896,
+        0,
+        1107,
+        273
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        1110,
+        0,
+        1341,
+        273
+      ]
+    },
+    {
+      "class_id": 7,
+      "xyxy": [
+        1346,
+        0,
+        1571,
+        273
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        43,
+        338,
+        290,
+        595
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        295,
+        338,
+        542,
+        595
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        545,
+        338,
+        813,
+        595
+      ]
+    },
+    {
+      "class_id": 9,
+      "xyxy": [
+        816,
+        338,
+        1088,
+        595
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        1091,
+        338,
+        1360,
+        595
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        1365,
+        338,
+        1619,
+        595
+      ]
+    },
+    {
+      "class_id": 11,
+      "xyxy": [
+        58,
+        659,
+        298,
+        922
+      ]
+    },
+    {
+      "class_id": 12,
+      "xyxy": [
+        308,
+        657,
+        555,
+        923
+      ]
+    },
+    {
+      "class_id": 13,
+      "xyxy": [
+        563,
+        657,
+        816,
+        924
+      ]
+    },
+    {
+      "class_id": 14,
+      "xyxy": [
+        823,
+        656,
+        1080,
+        924
+      ]
+    },
+    {
+      "class_id": 15,
+      "xyxy": [
+        1091,
+        657,
+        1352,
+        924
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        1361,
+        657,
+        1620,
+        924
+      ]
+    }
+  ],
+  "unsupported_products": [],
+  "source_sha256": "b34be783d4a1456c6de71931de08e115e5fab3e6b4351860c2fb2335280331cf",
+  "reviewer": "AI visual review",
+  "review_status": "reviewed_complete",
+  "full_image_training_allowed": true
+}

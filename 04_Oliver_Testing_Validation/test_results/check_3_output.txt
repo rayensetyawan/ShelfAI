@@ -1,0 +1,14 @@
+{'effect': 'original', 'products': 14, 'found_%': 64.3, 'correct_%': 64.3}
+{'effect': 'warm_light', 'products': 14, 'found_%': 50.0, 'correct_%': 50.0}
+{'effect': 'heavy_jpeg', 'products': 14, 'found_%': 71.4, 'correct_%': 71.4}
+{'effect': 'resized_2000px', 'products': 14, 'found_%': 64.3, 'correct_%': 64.3}
+{'effect': 'tilted', 'products': 14, 'found_%': 71.4, 'correct_%': 71.4}
+{'effect': 'overexposed', 'products': 14, 'found_%': 71.4, 'correct_%': 71.4}
+{'effect': 'low_resolution', 'products': 14, 'found_%': 85.7, 'correct_%': 78.6}
+{'effect': 'low_contrast', 'products': 14, 'found_%': 64.3, 'correct_%': 64.3}
+{'effect': 'noise', 'products': 14, 'found_%': 64.3, 'correct_%': 57.1}
+{'effect': 'dark', 'products': 14, 'found_%': 64.3, 'correct_%': 64.3}
+{'effect': 'small_blur', 'products': 14, 'found_%': 85.7, 'correct_%': 78.6}
+{'effect': 'strong_blur', 'products': 14, 'found_%': 35.7, 'correct_%': 35.7}
+{'effect': 'covered', 'products': 14, 'found_%': 64.3, 'correct_%': 64.3}
+Could not find platform independent libraries <prefix>

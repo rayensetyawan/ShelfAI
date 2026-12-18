@@ -1,0 +1,179 @@
+{
+  "image": "heagan_006.png",
+  "reviewed": true,
+  "boxes": [
+    {
+      "class_id": 6,
+      "xyxy": [
+        206,
+        7,
+        407,
+        275
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        419,
+        7,
+        607,
+        275
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        627,
+        7,
+        811,
+        275
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        829,
+        7,
+        1005,
+        275
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        1027,
+        7,
+        1255,
+        275
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        1279,
+        7,
+        1515,
+        275
+      ]
+    },
+    {
+      "class_id": 9,
+      "xyxy": [
+        624,
+        346,
+        816,
+        583
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        833,
+        346,
+        1035,
+        583
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        1053,
+        346,
+        1276,
+        583
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        1297,
+        346,
+        1491,
+        583
+      ]
+    },
+    {
+      "class_id": 40,
+      "xyxy": [
+        421,
+        637,
+        599,
+        884
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        619,
+        637,
+        822,
+        884
+      ]
+    },
+    {
+      "class_id": 15,
+      "xyxy": [
+        842,
+        637,
+        1048,
+        884
+      ]
+    },
+    {
+      "class_id": 42,
+      "xyxy": [
+        1300,
+        637,
+        1499,
+        884
+      ]
+    }
+  ],
+  "unsupported_products": [
+    {
+      "identity": "honey_bunches_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        212,
+        346,
+        400,
+        583
+      ]
+    },
+    {
+      "identity": "honey_bunches_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        418,
+        346,
+        602,
+        583
+      ]
+    },
+    {
+      "identity": "quaker_instant_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        222,
+        637,
+        405,
+        884
+      ]
+    },
+    {
+      "identity": "oreo_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1071,
+        637,
+        1276,
+        884
+      ]
+    }
+  ],
+  "source_sha256": "77a3df3508c442e7008a56f5c8be3fcbcb8969369067c54232fd96c7b4f23536",
+  "reviewer": "AI visual review",
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "review_status": "reviewed_with_unresolved",
+  "full_image_training_allowed": false
+}

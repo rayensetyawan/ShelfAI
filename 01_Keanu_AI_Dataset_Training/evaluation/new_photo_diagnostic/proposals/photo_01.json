@@ -1,0 +1,410 @@
+{
+  "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+  "sha256": "46fe27edb2c098d40b74b5cb99a08d21ba4e530837c30cae7198ed08c46ff54c",
+  "status": "unreviewed_model_proposals_do_not_train",
+  "proposals": [
+    {
+      "id": 1,
+      "class_id": 4,
+      "sku_key": "coco_pops",
+      "confidence": 0.9998,
+      "xyxy": [
+        1780.0,
+        353.0,
+        2102.6,
+        865.2
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 2,
+      "class_id": 4,
+      "sku_key": "coco_pops",
+      "confidence": 0.9989,
+      "xyxy": [
+        2132.0,
+        357.5,
+        2446.4,
+        856.3
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 3,
+      "class_id": 2,
+      "sku_key": "froot_loops",
+      "confidence": 0.9983,
+      "xyxy": [
+        2837.3,
+        1437.0,
+        3170.4,
+        2054.4
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 4,
+      "class_id": 4,
+      "sku_key": "coco_pops",
+      "confidence": 0.9958,
+      "xyxy": [
+        1428.5,
+        356.0,
+        1744.7,
+        863.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 5,
+      "class_id": 5,
+      "sku_key": "frosties",
+      "confidence": 0.9615,
+      "xyxy": [
+        720.7,
+        353.5,
+        1051.9,
+        863.7
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 6,
+      "class_id": 5,
+      "sku_key": "frosties",
+      "confidence": 0.9502,
+      "xyxy": [
+        1081.3,
+        350.4,
+        1400.8,
+        864.6
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 7,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.95,
+      "xyxy": [
+        386.7,
+        1119.7,
+        677.2,
+        1552.4
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 8,
+      "class_id": 3,
+      "sku_key": "corn_flakes",
+      "confidence": 0.9142,
+      "xyxy": [
+        2474.6,
+        364.5,
+        2802.1,
+        852.4
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 9,
+      "class_id": 4,
+      "sku_key": "coco_pops",
+      "confidence": 0.9118,
+      "xyxy": [
+        1542.3,
+        1464.9,
+        1915.6,
+        2084.3
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 10,
+      "class_id": 3,
+      "sku_key": "corn_flakes",
+      "confidence": 0.909,
+      "xyxy": [
+        2842.7,
+        320.5,
+        3202.2,
+        846.6
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 11,
+      "class_id": 39,
+      "sku_key": "nature_valley_crunchy",
+      "confidence": 0.8953,
+      "xyxy": [
+        1831.4,
+        929.3,
+        2364.6,
+        1330.6
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 12,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.8252,
+      "xyxy": [
+        22.6,
+        1107.9,
+        275.3,
+        1553.8
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 13,
+      "class_id": 22,
+      "sku_key": "gold_honey_flakes",
+      "confidence": 0.8134,
+      "xyxy": [
+        3486.1,
+        0.0,
+        3874.9,
+        346.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 14,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.7261,
+      "xyxy": [
+        2.1,
+        333.7,
+        698.3,
+        899.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 15,
+      "class_id": 2,
+      "sku_key": "froot_loops",
+      "confidence": 0.6794,
+      "xyxy": [
+        2381.2,
+        1459.3,
+        2812.9,
+        2105.6
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 16,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.5667,
+      "xyxy": [
+        3419.8,
+        1830.1,
+        3856.7,
+        2268.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 17,
+      "class_id": 39,
+      "sku_key": "nature_valley_crunchy",
+      "confidence": 0.4999,
+      "xyxy": [
+        2392.6,
+        959.5,
+        2969.4,
+        1339.3
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 18,
+      "class_id": 18,
+      "sku_key": "coco_chex",
+      "confidence": 0.4801,
+      "xyxy": [
+        1930.7,
+        1469.7,
+        2337.3,
+        2090.4
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 19,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.4014,
+      "xyxy": [
+        3794.1,
+        355.9,
+        4031.8,
+        929.2
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 20,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.3983,
+      "xyxy": [
+        1279.0,
+        1781.7,
+        1527.9,
+        2076.5
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 21,
+      "class_id": 16,
+      "sku_key": "koko_krunch_strawberry",
+      "confidence": 0.3418,
+      "xyxy": [
+        6.2,
+        2.7,
+        646.7,
+        247.2
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 22,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.3023,
+      "xyxy": [
+        3331.2,
+        440.6,
+        3774.0,
+        923.7
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 23,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.2564,
+      "xyxy": [
+        3858.3,
+        1785.1,
+        4032.0,
+        2268.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 24,
+      "class_id": 11,
+      "sku_key": "quaker_instant",
+      "confidence": 0.1826,
+      "xyxy": [
+        1510.5,
+        6.9,
+        1871.2,
+        228.5
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 25,
+      "class_id": 22,
+      "sku_key": "gold_honey_flakes",
+      "confidence": 0.1626,
+      "xyxy": [
+        3761.1,
+        1109.0,
+        4032.0,
+        1644.6
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 26,
+      "class_id": 11,
+      "sku_key": "quaker_instant",
+      "confidence": 0.1462,
+      "xyxy": [
+        2774.2,
+        3.0,
+        3107.6,
+        205.8
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 27,
+      "class_id": 14,
+      "sku_key": "cocoa_pebbles",
+      "confidence": 0.1258,
+      "xyxy": [
+        1130.8,
+        1099.0,
+        1506.1,
+        1365.9
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 28,
+      "class_id": 22,
+      "sku_key": "gold_honey_flakes",
+      "confidence": 0.1182,
+      "xyxy": [
+        3482.3,
+        0.9,
+        3959.8,
+        881.4
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 29,
+      "class_id": 40,
+      "sku_key": "quaker_rolled_oats",
+      "confidence": 0.1135,
+      "xyxy": [
+        1050.5,
+        0.2,
+        1453.5,
+        234.3
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 30,
+      "class_id": 22,
+      "sku_key": "gold_honey_flakes",
+      "confidence": 0.1134,
+      "xyxy": [
+        3358.7,
+        1069.1,
+        3716.5,
+        1635.3
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 31,
+      "class_id": 2,
+      "sku_key": "froot_loops",
+      "confidence": 0.1027,
+      "xyxy": [
+        989.7,
+        1099.6,
+        1232.0,
+        1344.5
+      ],
+      "reviewed": false
+    }
+  ]
+}

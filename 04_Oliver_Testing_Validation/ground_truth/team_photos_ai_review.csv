@@ -1,0 +1,16 @@
+set,image,source,gt_facings,ai_boxes,correct,wrong_sku,extra_box,missed,verified_by_human
+normal,001.jpg,real,3,3,3,0,0,0,no
+normal,004.jpg,real,7,7,1,6,0,0,no
+normal,005.jpg,real,14,15,9,5,1,0,no
+normal,006.jpg,real,23,19,4,15,0,4,no
+normal,007.jpg,real,7,7,7,0,0,0,no
+normal,008.jpg,real,2,3,2,0,1,0,no
+normal,heagan_005.jpg,real,20,17,2,15,0,3,no
+normal,heagan_006.jpg,real,18,17,1,16,0,1,no
+normal,richie_001.jpg,real,18,12,3,9,0,6,no
+normal,richie_004.jpg,real,17,12,1,11,0,5,no
+normal,richie_022.jpg,real,28,26,2,24,0,2,no
+occluded,oliver_occluded_01.jpg,ai_generated,32,4,0,4,0,28,no
+occluded,oliver_occluded_07.jpg,real,21,7,1,6,0,14,no
+occluded,oliver_occluded_08.jpg,real,27,11,1,10,0,16,no
+occluded,oliver_occluded_09.jpg,real,23,6,2,4,0,17,no

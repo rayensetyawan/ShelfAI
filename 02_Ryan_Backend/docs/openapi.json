@@ -1,0 +1,1438 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ShelfAI Backend",
+    "description": "Upload a cereal shelf photo and get real YOLO detections plus an annotated image. /analyze adds facing counts and Share of Shelf from the configured analytics engine.",
+    "version": "0.3.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Health",
+        "description": "Is the server up, is the model loaded, and do its classes match the catalog?",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/classes": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Classes",
+        "description": "The SKU list for the app. `in_model` says whether the loaded model can really output that id.",
+        "operationId": "classes_classes_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassesResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model not loaded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/detect": {
+      "post": {
+        "tags": [
+          "detection"
+        ],
+        "summary": "Detect",
+        "description": "Run YOLO on an uploaded shelf photo. Returns real raw detections and an annotated image.",
+        "operationId": "detect_detect_post",
+        "parameters": [
+          {
+            "name": "conf",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Confidence threshold (0-1).",
+              "title": "Conf"
+            },
+            "description": "Confidence threshold (0-1)."
+          },
+          {
+            "name": "iou",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "NMS IoU threshold (0-1).",
+              "title": "Iou"
+            },
+            "description": "NMS IoU threshold (0-1)."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_detect_detect_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetectResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Empty, invalid or too small image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "File too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported file type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Inference or analytics failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model not loaded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analyze": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Analyze",
+        "description": "Detect cereal boxes, then count facings and Share of Shelf.\nThe `analytics_source` field identifies the configured analytics engine.",
+        "operationId": "analyze_analyze_post",
+        "parameters": [
+          {
+            "name": "conf",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Confidence threshold (0-1).",
+              "title": "Conf"
+            },
+            "description": "Confidence threshold (0-1)."
+          },
+          {
+            "name": "iou",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "NMS IoU threshold (0-1).",
+              "title": "Iou"
+            },
+            "description": "NMS IoU threshold (0-1)."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_analyze_analyze_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Empty, invalid or too small image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "File too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported file type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Inference or analytics failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model not loaded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analyze/image": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "(Optional) Annotated image as a JPEG file",
+        "description": "Optional: same upload as /analyze, but returns only the annotated image (image/jpeg, not JSON).",
+        "operationId": "analyze_image_analyze_image_post",
+        "parameters": [
+          {
+            "name": "conf",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Confidence threshold (0-1).",
+              "title": "Conf"
+            },
+            "description": "Confidence threshold (0-1)."
+          },
+          {
+            "name": "iou",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "NMS IoU threshold (0-1).",
+              "title": "Iou"
+            },
+            "description": "NMS IoU threshold (0-1)."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_analyze_image_analyze_image_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The annotated JPEG image",
+            "content": {
+              "image/jpeg": {}
+            }
+          },
+          "400": {
+            "description": "Empty, invalid or too small image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "File too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported file type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Inference or analytics failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model not loaded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalyzeResponse": {
+        "properties": {
+          "image_width": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Image Width",
+            "description": "Image width in pixels (after the EXIF rotation fix)."
+          },
+          "image_height": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Image Height",
+            "description": "Image height in pixels (after the EXIF rotation fix)."
+          },
+          "summary": {
+            "$ref": "#/components/schemas/Summary",
+            "description": "Overall shelf numbers."
+          },
+          "sku_counts": {
+            "items": {
+              "$ref": "#/components/schemas/SkuCount"
+            },
+            "type": "array",
+            "title": "Sku Counts",
+            "description": "[BRYAN] Count per SKU."
+          },
+          "brand_distribution": {
+            "items": {
+              "$ref": "#/components/schemas/BrandDistribution"
+            },
+            "type": "array",
+            "title": "Brand Distribution",
+            "description": "[BRYAN] Share of shelf per brand."
+          },
+          "detections": {
+            "items": {
+              "$ref": "#/components/schemas/Detection"
+            },
+            "type": "array",
+            "title": "Detections",
+            "description": "Enriched real detections to draw."
+          },
+          "annotated_image": {
+            "type": "string",
+            "title": "Annotated Image",
+            "description": "Annotated JPEG as base64 text (no 'data:' prefix)."
+          },
+          "annotated_image_media_type": {
+            "type": "string",
+            "title": "Annotated Image Media Type",
+            "description": "Media type of annotated_image."
+          },
+          "model": {
+            "$ref": "#/components/schemas/ModelInfo",
+            "description": "Model that produced the detections."
+          },
+          "analytics_source": {
+            "type": "string",
+            "title": "Analytics Source",
+            "description": "Which engine produced the numbers, usually 'bryan'."
+          },
+          "processing_time_ms": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Processing Time Ms",
+            "description": "Time to process the request, in milliseconds."
+          }
+        },
+        "type": "object",
+        "required": [
+          "image_width",
+          "image_height",
+          "summary",
+          "annotated_image",
+          "annotated_image_media_type",
+          "model",
+          "analytics_source",
+          "processing_time_ms"
+        ],
+        "title": "AnalyzeResponse",
+        "description": "Final response of POST /analyze (Contract C).",
+        "example": {
+          "analytics_source": "bryan",
+          "annotated_image": "<base64 text of the annotated JPEG>",
+          "annotated_image_media_type": "image/jpeg",
+          "brand_distribution": [
+            {
+              "brand": "Nestle",
+              "facing_count": 1,
+              "sos_percentage": 100.0
+            }
+          ],
+          "detections": [
+            {
+              "bbox": {
+                "x1": 120.5,
+                "x2": 260.25,
+                "y1": 80.0,
+                "y2": 310.75
+              },
+              "bbox_norm": {
+                "x1": 0.0301,
+                "x2": 0.0651,
+                "y1": 0.0267,
+                "y2": 0.1036
+              },
+              "brand": "Nestle",
+              "class_id": 2,
+              "class_name": "nestle_milo",
+              "confidence": 0.8123,
+              "counted": true,
+              "product_name": "Milo Cereal",
+              "sku_key": "nestle_milo"
+            }
+          ],
+          "image_height": 3000,
+          "image_width": 4000,
+          "model": {
+            "agnostic_nms": true,
+            "conf": 0.5,
+            "imgsz": 800,
+            "iou": 0.45,
+            "model_variant": "yolo11s",
+            "num_classes": 43,
+            "ultralytics_version": "8.4.230",
+            "weights_file": "best.pt"
+          },
+          "processing_time_ms": 850,
+          "sku_counts": [
+            {
+              "avg_confidence": 0.8123,
+              "brand": "Nestle",
+              "count": 1,
+              "product_name": "Milo Cereal",
+              "sku_key": "nestle_milo"
+            }
+          ],
+          "summary": {
+            "confidence_threshold_used": 0.5,
+            "total_facings": 1,
+            "unique_skus_detected": 1
+          }
+        }
+      },
+      "Body_analyze_analyze_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "description": "Shelf photo (JPEG or PNG)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_analyze_analyze_post"
+      },
+      "Body_analyze_image_analyze_image_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "description": "Shelf photo (JPEG or PNG)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_analyze_image_analyze_image_post"
+      },
+      "Body_detect_detect_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "description": "Shelf photo (JPEG or PNG)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_detect_detect_post"
+      },
+      "BoundingBoxNormalized": {
+        "properties": {
+          "x1": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "X1",
+            "description": "Left edge (0-1)."
+          },
+          "y1": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Y1",
+            "description": "Top edge (0-1)."
+          },
+          "x2": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "X2",
+            "description": "Right edge (0-1)."
+          },
+          "y2": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Y2",
+            "description": "Bottom edge (0-1)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "x1",
+          "y1",
+          "x2",
+          "y2"
+        ],
+        "title": "BoundingBoxNormalized",
+        "description": "A box with every value between 0 and 1 (fraction of image width/height).",
+        "example": {
+          "x1": 0.1,
+          "x2": 0.22,
+          "y1": 0.08,
+          "y2": 0.31
+        }
+      },
+      "BoundingBoxPixels": {
+        "properties": {
+          "x1": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "X1",
+            "description": "Left edge (pixels)."
+          },
+          "y1": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Y1",
+            "description": "Top edge (pixels)."
+          },
+          "x2": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "X2",
+            "description": "Right edge (pixels)."
+          },
+          "y2": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Y2",
+            "description": "Bottom edge (pixels)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "x1",
+          "y1",
+          "x2",
+          "y2"
+        ],
+        "title": "BoundingBoxPixels",
+        "description": "A box in pixel coordinates of the ORIGINAL uploaded image.",
+        "example": {
+          "x1": 120.5,
+          "x2": 260.25,
+          "y1": 80.0,
+          "y2": 310.75
+        }
+      },
+      "BrandDistribution": {
+        "properties": {
+          "brand": {
+            "type": "string",
+            "title": "Brand",
+            "description": "[BRYAN] Brand name."
+          },
+          "facing_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Facing Count",
+            "description": "[BRYAN] Facings for this brand."
+          },
+          "sos_percentage": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Sos Percentage",
+            "description": "[BRYAN] Share of Shelf = brand facings / total facings * 100."
+          }
+        },
+        "type": "object",
+        "required": [
+          "brand",
+          "facing_count",
+          "sos_percentage"
+        ],
+        "title": "BrandDistribution",
+        "description": "Share of shelf for one brand. [BRYAN] All fields come from Bryan's engine.",
+        "example": {
+          "brand": "Nestle",
+          "facing_count": 7,
+          "sos_percentage": 58.33
+        }
+      },
+      "ClassInfo": {
+        "properties": {
+          "class_id": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Class Id",
+            "description": "Class number."
+          },
+          "sku_key": {
+            "type": "string",
+            "title": "Sku Key",
+            "description": "Canonical SKU key, e.g. 'nestle_milo'."
+          },
+          "brand": {
+            "type": "string",
+            "title": "Brand",
+            "description": "Brand from the catalog ('Unknown' if not in the catalog)."
+          },
+          "product_name": {
+            "type": "string",
+            "title": "Product Name",
+            "description": "Product name from the catalog."
+          },
+          "flavour": {
+            "type": "string",
+            "title": "Flavour",
+            "description": "Flavour from the catalog (empty if not in the catalog).",
+            "default": ""
+          },
+          "in_model": {
+            "type": "boolean",
+            "title": "In Model",
+            "description": "True if the loaded model can output this class id."
+          },
+          "in_catalog": {
+            "type": "boolean",
+            "title": "In Catalog",
+            "description": "True if the class is in sku_catalog.json."
+          }
+        },
+        "type": "object",
+        "required": [
+          "class_id",
+          "sku_key",
+          "brand",
+          "product_name",
+          "in_model",
+          "in_catalog"
+        ],
+        "title": "ClassInfo",
+        "description": "One product class (SKU) known to the catalog and/or the model.",
+        "example": {
+          "brand": "Nestle",
+          "class_id": 2,
+          "flavour": "Chocolate Malt",
+          "in_catalog": true,
+          "in_model": true,
+          "product_name": "Milo Cereal",
+          "sku_key": "nestle_milo"
+        }
+      },
+      "ClassesResponse": {
+        "properties": {
+          "model_class_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Model Class Count",
+            "description": "Number of classes inside best.pt."
+          },
+          "catalog_class_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Catalog Class Count",
+            "description": "Number of classes in sku_catalog.json."
+          },
+          "class_check_ok": {
+            "type": "boolean",
+            "title": "Class Check Ok",
+            "description": "True if the model and the catalog match exactly."
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "description": "Class-check warnings."
+          },
+          "classes": {
+            "items": {
+              "$ref": "#/components/schemas/ClassInfo"
+            },
+            "type": "array",
+            "title": "Classes",
+            "description": "All classes, sorted by class_id."
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_class_count",
+          "catalog_class_count",
+          "class_check_ok"
+        ],
+        "title": "ClassesResponse",
+        "description": "Response of GET /classes: the SKU list for the mobile app.",
+        "example": {
+          "catalog_class_count": 18,
+          "class_check_ok": false,
+          "classes": [
+            {
+              "brand": "Nestle",
+              "class_id": 2,
+              "flavour": "Chocolate Malt",
+              "in_catalog": true,
+              "in_model": true,
+              "product_name": "Milo Cereal",
+              "sku_key": "nestle_milo"
+            },
+            {
+              "brand": "Other",
+              "class_id": 17,
+              "flavour": "Unlisted",
+              "in_catalog": true,
+              "in_model": false,
+              "product_name": "Other Cereal",
+              "sku_key": "other_cereal"
+            }
+          ],
+          "model_class_count": 17,
+          "warnings": [
+            "Class id 17 ('other_cereal') is in the catalog but NOT in the model; the model can never output it."
+          ]
+        }
+      },
+      "DetectResponse": {
+        "properties": {
+          "image_width": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Image Width",
+            "description": "Image width in pixels (after the EXIF rotation fix)."
+          },
+          "image_height": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Image Height",
+            "description": "Image height in pixels (after the EXIF rotation fix)."
+          },
+          "detection_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Detection Count",
+            "description": "Number of detections."
+          },
+          "detections": {
+            "items": {
+              "$ref": "#/components/schemas/RawDetection"
+            },
+            "type": "array",
+            "title": "Detections",
+            "description": "Real model detections."
+          },
+          "confidence_threshold_used": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence Threshold Used",
+            "description": "conf used for this request."
+          },
+          "iou_threshold_used": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Iou Threshold Used",
+            "description": "iou used for this request."
+          },
+          "annotated_image": {
+            "type": "string",
+            "title": "Annotated Image",
+            "description": "Annotated JPEG as base64 text (no 'data:' prefix)."
+          },
+          "annotated_image_media_type": {
+            "type": "string",
+            "title": "Annotated Image Media Type",
+            "description": "Media type of annotated_image."
+          },
+          "processing_time_ms": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Processing Time Ms",
+            "description": "Time to process the request, in milliseconds."
+          }
+        },
+        "type": "object",
+        "required": [
+          "image_width",
+          "image_height",
+          "detection_count",
+          "confidence_threshold_used",
+          "iou_threshold_used",
+          "annotated_image",
+          "annotated_image_media_type",
+          "processing_time_ms"
+        ],
+        "title": "DetectResponse",
+        "description": "Response of POST /detect: raw detections (Contract B style) plus the annotated image.",
+        "example": {
+          "annotated_image": "<base64 text of the annotated JPEG>",
+          "annotated_image_media_type": "image/jpeg",
+          "confidence_threshold_used": 0.35,
+          "detection_count": 1,
+          "detections": [
+            {
+              "bbox": {
+                "x1": 120.5,
+                "x2": 260.25,
+                "y1": 80.0,
+                "y2": 310.75
+              },
+              "class_id": 2,
+              "class_name": "nestle_milo",
+              "confidence": 0.8123
+            }
+          ],
+          "image_height": 3000,
+          "image_width": 4000,
+          "iou_threshold_used": 0.45,
+          "processing_time_ms": 850
+        }
+      },
+      "Detection": {
+        "properties": {
+          "bbox": {
+            "$ref": "#/components/schemas/BoundingBoxPixels",
+            "description": "Box in pixels of the original image (same as /detect)."
+          },
+          "bbox_norm": {
+            "$ref": "#/components/schemas/BoundingBoxNormalized",
+            "description": "Same box as 0-1 values (x/width, y/height), clipped to 0-1."
+          },
+          "class_id": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Class Id",
+            "description": "Class number from the model."
+          },
+          "class_name": {
+            "type": "string",
+            "title": "Class Name",
+            "description": "Class name from the model."
+          },
+          "sku_key": {
+            "type": "string",
+            "title": "Sku Key",
+            "description": "[BRYAN] SKU key (normally the same as class_name)."
+          },
+          "brand": {
+            "type": "string",
+            "title": "Brand",
+            "description": "[BRYAN] Brand from the SKU catalog ('Unknown' if the id is not in it)."
+          },
+          "product_name": {
+            "type": "string",
+            "title": "Product Name",
+            "description": "[BRYAN] Product name from the SKU catalog."
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "description": "Model confidence, 0.0 to 1.0."
+          },
+          "counted": {
+            "type": "boolean",
+            "title": "Counted",
+            "description": "[BRYAN] False only if this detection was left out of facings/SOS (other_cereal while include_other_cereal=false).",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "bbox",
+          "bbox_norm",
+          "class_id",
+          "class_name",
+          "sku_key",
+          "brand",
+          "product_name",
+          "confidence"
+        ],
+        "title": "Detection",
+        "description": "One enriched detection for the app to draw (used by /analyze).",
+        "example": {
+          "bbox": {
+            "x1": 120.5,
+            "x2": 260.25,
+            "y1": 80.0,
+            "y2": 310.75
+          },
+          "bbox_norm": {
+            "x1": 0.0301,
+            "x2": 0.0651,
+            "y1": 0.0267,
+            "y2": 0.1036
+          },
+          "brand": "Nestle",
+          "class_id": 2,
+          "class_name": "nestle_milo",
+          "confidence": 0.8123,
+          "counted": true,
+          "product_name": "Milo Cereal",
+          "sku_key": "nestle_milo"
+        }
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "title": "Error",
+            "description": "Short error code, e.g. 'invalid_image_type'."
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "Human-readable explanation."
+          }
+        },
+        "type": "object",
+        "required": [
+          "error",
+          "message"
+        ],
+        "title": "ErrorResponse",
+        "description": "Shape of every error the API returns.",
+        "example": {
+          "error": "invalid_image_type",
+          "message": "Only JPEG and PNG images are allowed."
+        }
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "'ok' if the model is loaded, 'degraded' if it is not."
+          },
+          "model_loaded": {
+            "type": "boolean",
+            "title": "Model Loaded",
+            "description": "True if best.pt is loaded."
+          },
+          "class_check_ok": {
+            "type": "boolean",
+            "title": "Class Check Ok",
+            "description": "True if the model's classes exactly match sku_catalog.json."
+          },
+          "model_class_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Model Class Count",
+            "description": "Number of classes inside best.pt."
+          },
+          "catalog_class_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Catalog Class Count",
+            "description": "Number of classes in sku_catalog.json."
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "description": "Problems found at startup."
+          },
+          "model_info": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelInfo"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Model details (null if not loaded)."
+          },
+          "load_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Load Error",
+            "description": "Why the model failed to load, if it did."
+          },
+          "analytics_engine": {
+            "type": "string",
+            "title": "Analytics Engine",
+            "description": "Which analytics engine is configured.",
+            "default": "bryan"
+          },
+          "warmup_done": {
+            "type": "boolean",
+            "title": "Warmup Done",
+            "description": "True if the startup warm-up prediction succeeded.",
+            "default": false
+          },
+          "warmup_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warmup Ms",
+            "description": "How long the warm-up took (null if it did not run)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "model_loaded",
+          "class_check_ok",
+          "model_class_count",
+          "catalog_class_count"
+        ],
+        "title": "HealthResponse",
+        "description": "Response of the health-check endpoint.",
+        "example": {
+          "analytics_engine": "bryan",
+          "catalog_class_count": 43,
+          "class_check_ok": true,
+          "model_class_count": 43,
+          "model_info": {
+            "agnostic_nms": true,
+            "conf": 0.5,
+            "imgsz": 800,
+            "iou": 0.45,
+            "model_variant": "yolo11s",
+            "num_classes": 43,
+            "ultralytics_version": "8.4.230",
+            "weights_file": "best.pt"
+          },
+          "model_loaded": true,
+          "status": "ok",
+          "warmup_done": true,
+          "warmup_ms": 1200,
+          "warnings": []
+        }
+      },
+      "ModelInfo": {
+        "properties": {
+          "model_variant": {
+            "type": "string",
+            "title": "Model Variant",
+            "description": "YOLO variant, e.g. 'yolo11s'."
+          },
+          "weights_file": {
+            "type": "string",
+            "title": "Weights File",
+            "description": "Weights file name, e.g. 'best.pt'."
+          },
+          "ultralytics_version": {
+            "type": "string",
+            "title": "Ultralytics Version",
+            "description": "Ultralytics version the model was trained with."
+          },
+          "imgsz": {
+            "type": "integer",
+            "title": "Imgsz",
+            "description": "Image size used for inference."
+          },
+          "conf": {
+            "type": "number",
+            "title": "Conf",
+            "description": "Confidence threshold used."
+          },
+          "iou": {
+            "type": "number",
+            "title": "Iou",
+            "description": "NMS IoU threshold used."
+          },
+          "agnostic_nms": {
+            "type": "boolean",
+            "title": "Agnostic Nms",
+            "description": "True = one box per object even if classes overlap.",
+            "default": true
+          },
+          "num_classes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Num Classes",
+            "description": "Number of classes the model knows."
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_variant",
+          "weights_file",
+          "ultralytics_version",
+          "imgsz",
+          "conf",
+          "iou",
+          "num_classes"
+        ],
+        "title": "ModelInfo",
+        "description": "Which model produced the result.",
+        "example": {
+          "conf": 0.35,
+          "imgsz": 640,
+          "iou": 0.45,
+          "model_variant": "yolo11s",
+          "num_classes": 18,
+          "ultralytics_version": "8.4.230",
+          "weights_file": "best.pt"
+        }
+      },
+      "RawDetection": {
+        "properties": {
+          "class_id": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Class Id",
+            "description": "Class number from the model (0-17)."
+          },
+          "class_name": {
+            "type": "string",
+            "title": "Class Name",
+            "description": "Canonical SKU key from the model, e.g. 'nestle_milo'."
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "description": "Model confidence, 0.0 to 1.0."
+          },
+          "bbox": {
+            "$ref": "#/components/schemas/BoundingBoxPixels",
+            "description": "Box in pixel coordinates."
+          }
+        },
+        "type": "object",
+        "required": [
+          "class_id",
+          "class_name",
+          "confidence",
+          "bbox"
+        ],
+        "title": "RawDetection",
+        "description": "One detection straight from the YOLO model (Contract B).",
+        "example": {
+          "bbox": {
+            "x1": 120.5,
+            "x2": 260.25,
+            "y1": 80.0,
+            "y2": 310.75
+          },
+          "class_id": 2,
+          "class_name": "nestle_milo",
+          "confidence": 0.8123
+        }
+      },
+      "SkuCount": {
+        "properties": {
+          "sku_key": {
+            "type": "string",
+            "title": "Sku Key",
+            "description": "[BRYAN] SKU key, e.g. 'nestle_milo'."
+          },
+          "product_name": {
+            "type": "string",
+            "title": "Product Name",
+            "description": "[BRYAN] Human-readable product name."
+          },
+          "brand": {
+            "type": "string",
+            "title": "Brand",
+            "description": "[BRYAN] Brand name."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Count",
+            "description": "[BRYAN] Number of facings of this SKU."
+          },
+          "avg_confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Avg Confidence",
+            "description": "[BRYAN] Average confidence for this SKU."
+          }
+        },
+        "type": "object",
+        "required": [
+          "sku_key",
+          "product_name",
+          "brand",
+          "count",
+          "avg_confidence"
+        ],
+        "title": "SkuCount",
+        "description": "Count for one SKU. [BRYAN] All fields come from Bryan's engine.",
+        "example": {
+          "avg_confidence": 0.8123,
+          "brand": "Nestle",
+          "count": 5,
+          "product_name": "Milo Cereal",
+          "sku_key": "nestle_milo"
+        }
+      },
+      "Summary": {
+        "properties": {
+          "total_facings": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Facings",
+            "description": "[BRYAN] Total product facings counted."
+          },
+          "unique_skus_detected": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Unique Skus Detected",
+            "description": "[BRYAN] Number of different SKUs found."
+          },
+          "confidence_threshold_used": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence Threshold Used",
+            "description": "Confidence threshold used for this analysis (Ryan's config)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_facings",
+          "unique_skus_detected",
+          "confidence_threshold_used"
+        ],
+        "title": "Summary",
+        "description": "Overall numbers for the shelf. [BRYAN] total_facings and unique_skus_detected.",
+        "example": {
+          "confidence_threshold_used": 0.35,
+          "total_facings": 12,
+          "unique_skus_detected": 4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "review_status": "AI_visual_review_provisional",
+  "weights": "E:\\ShelfAI\\ShelfAI\\ShelfAI\\01_Keanu_AI_Dataset_Training\\models\\best.pt",
+  "truth_count": 12,
+  "predicted_count": 7,
+  "correct_identities": 7,
+  "localized_fronts": 7,
+  "absolute_count_error": 5,
+  "brand_sos_error_points": {
+    "Kellogg's": 4.76,
+    "Nestle": -4.76
+  },
+  "predictions": [
+    {
+      "class_id": 2,
+      "confidence": 0.9702551960945129,
+      "xyxy": [
+        826.4564819335938,
+        1046.3289794921875,
+        1491.65478515625,
+        1991.2362060546875
+      ],
+      "sku_key": "froot_loops"
+    },
+    {
+      "class_id": 2,
+      "confidence": 0.963774561882019,
+      "xyxy": [
+        10.618945121765137,
+        995.2777709960938,
+        864.649169921875,
+        1976.506591796875
+      ],
+      "sku_key": "froot_loops"
+    },
+    {
+      "class_id": 23,
+      "confidence": 0.9443020224571228,
+      "xyxy": [
+        1477.705322265625,
+        1127.7353515625,
+        2070.559326171875,
+        2011.32080078125
+      ],
+      "sku_key": "gold_corn_flakes"
+    },
+    {
+      "class_id": 17,
+      "confidence": 0.9249325394630432,
+      "xyxy": [
+        1732.443115234375,
+        35.03544235229492,
+        2314.135986328125,
+        1054.6376953125
+      ],
+      "sku_key": "trix"
+    },
+    {
+      "class_id": 20,
+      "confidence": 0.7517552971839905,
+      "xyxy": [
+        2842.180419921875,
+        316.1860046386719,
+        3259.521484375,
+        1151.1029052734375
+      ],
+      "sku_key": "corn_flakes_honey_crunch"
+    },
+    {
+      "class_id": 20,
+      "confidence": 0.6805357933044434,
+      "xyxy": [
+        2748.902099609375,
+        1246.139404296875,
+        3217.54833984375,
+        2059.1826171875
+      ],
+      "sku_key": "corn_flakes_honey_crunch"
+    },
+    {
+      "class_id": 20,
+      "confidence": 0.6585150957107544,
+      "xyxy": [
+        2332.885986328125,
+        89.29557800292969,
+        2824.278076171875,
+        1115.6407470703125
+      ],
+      "sku_key": "corn_flakes_honey_crunch"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "source_images": 61,
+  "unique_training_crops": 906,
+  "supported_model_classes": 43,
+  "checks": [
+    "source hashes and exact inventory",
+    "shelf groups and duplicate hashes separated",
+    "all training crops represented",
+    "no holdout crops in composites",
+    "partial scenes never full training backgrounds",
+    "class remapping and YOLO geometry",
+    "one-to-one matching and unknown identity semantics"
+  ]
+}

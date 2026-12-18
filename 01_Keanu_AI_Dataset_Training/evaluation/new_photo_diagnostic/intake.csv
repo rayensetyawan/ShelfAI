@@ -1,0 +1,9 @@
+image,sha256,width,height,source_type,group,annotation_status,split
+WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg,7d153f7cabe9b99e70a578ecc14a811b7db111a2a4dd1d81051f294d13fd9413,4032,2268,user_confirmed_real,whatsapp_2026_12_17_session,user_accepted_partial_crops,train_crops_only
+WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg,46fe27edb2c098d40b74b5cb99a08d21ba4e530837c30cae7198ed08c46ff54c,4032,2268,user_confirmed_real,whatsapp_2026_12_17_session,user_accepted_partial_crops,train_crops_only
+WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg,e2d2b54ac781dadc2aee0c0cc0c0a8271945504d7cfb4d02a483edf1ee73a3e2,4032,2268,user_confirmed_real,whatsapp_2026_12_17_session,user_accepted_partial_crops,train_crops_only
+WhatsApp Image 2026-12-17 at 12.30.24 AM (1).jpeg,4195a24142e5750e4f09a57a10b2c739d733fe10c2bb124f610c55850e5cbc51,4032,2268,user_confirmed_real,whatsapp_2026_12_17_session,unreviewed,unassigned
+WhatsApp Image 2026-12-17 at 12.30.24 AM (2).jpeg,318dafc0a24c4da0397b8edc9da368a642c033314d063989eb01146d70346ee7,4032,2268,user_confirmed_real,whatsapp_2026_12_17_session,AI_visual_review_provisional,diagnostic_only
+WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg,3fcb07c9c9323c14a7f5b795a2cf031b047471527f801462db1fb14422572b35,4032,2268,user_confirmed_real,whatsapp_2026_12_17_session,user_accepted_partial_crops,train_crops_only
+WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg,fc70baaaba99677c7eca196353a21e237b1e4075d86f3999ec55bf9e749e2bdd,4032,2268,user_confirmed_real,whatsapp_2026_12_17_session,user_accepted_partial_crops,train_crops_only
+WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg,03b72ba7281782164553f806995cc477b374b0b3d0d6141c9726b6ef06a1da01,3024,4032,user_confirmed_real,whatsapp_2026_12_17_session,user_accepted_partial_crops,train_crops_only

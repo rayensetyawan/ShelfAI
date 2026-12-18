@@ -1,0 +1,75 @@
+{
+  "image": "IMG_20261203_194659.jpg",
+  "reviewed": true,
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "boxes": [
+    {
+      "class_id": 1,
+      "xyxy": [
+        81,
+        138,
+        531,
+        834
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        547,
+        125,
+        1043,
+        837
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        1068,
+        125,
+        1575,
+        837
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        1593,
+        138,
+        2098,
+        837
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        2106,
+        146,
+        2607,
+        842
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        2629,
+        138,
+        3127,
+        842
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        3146,
+        135,
+        3664,
+        845
+      ]
+    }
+  ],
+  "unsupported_products": [],
+  "source_sha256": "0440e71cf8625e2ff040ce624a7de8ad83f4ba1eed31e807fcbc4a782871ce22",
+  "reviewer": "AI visual review",
+  "review_status": "reviewed_complete",
+  "full_image_training_allowed": true
+}

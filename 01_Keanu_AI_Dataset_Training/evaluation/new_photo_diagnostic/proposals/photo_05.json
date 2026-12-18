@@ -1,0 +1,267 @@
+{
+  "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+  "sha256": "3fcb07c9c9323c14a7f5b795a2cf031b047471527f801462db1fb14422572b35",
+  "status": "unreviewed_model_proposals_do_not_train",
+  "proposals": [
+    {
+      "id": 1,
+      "class_id": 2,
+      "sku_key": "froot_loops",
+      "confidence": 0.9766,
+      "xyxy": [
+        2607.5,
+        26.0,
+        3304.2,
+        1039.7
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 2,
+      "class_id": 2,
+      "sku_key": "froot_loops",
+      "confidence": 0.9724,
+      "xyxy": [
+        3292.6,
+        3.9,
+        3916.3,
+        1023.1
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 3,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.9688,
+      "xyxy": [
+        1419.3,
+        659.9,
+        1742.7,
+        1050.4
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 4,
+      "class_id": 2,
+      "sku_key": "froot_loops",
+      "confidence": 0.9676,
+      "xyxy": [
+        2008.0,
+        126.4,
+        2542.8,
+        1056.6
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 5,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.9049,
+      "xyxy": [
+        194.9,
+        676.5,
+        528.4,
+        1067.9
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 6,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.8169,
+      "xyxy": [
+        1339.9,
+        185.1,
+        1639.9,
+        516.5
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 7,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.5887,
+      "xyxy": [
+        1733.6,
+        1401.3,
+        2313.8,
+        2219.3
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 8,
+      "class_id": 40,
+      "sku_key": "quaker_rolled_oats",
+      "confidence": 0.5742,
+      "xyxy": [
+        0.0,
+        654.3,
+        185.0,
+        1077.6
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 9,
+      "class_id": 8,
+      "sku_key": "koko_krunch",
+      "confidence": 0.476,
+      "xyxy": [
+        0.0,
+        201.2,
+        297.5,
+        617.4
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 10,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.4714,
+      "xyxy": [
+        295.0,
+        226.0,
+        613.4,
+        592.2
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 11,
+      "class_id": 16,
+      "sku_key": "koko_krunch_strawberry",
+      "confidence": 0.4142,
+      "xyxy": [
+        3001.9,
+        1183.5,
+        3730.9,
+        2190.8
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 12,
+      "class_id": 40,
+      "sku_key": "quaker_rolled_oats",
+      "confidence": 0.2539,
+      "xyxy": [
+        1.1,
+        1438.6,
+        133.6,
+        2224.4
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 13,
+      "class_id": 5,
+      "sku_key": "frosties",
+      "confidence": 0.2326,
+      "xyxy": [
+        171.4,
+        1817.8,
+        499.6,
+        2223.4
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 14,
+      "class_id": 1,
+      "sku_key": "honey_stars",
+      "confidence": 0.2289,
+      "xyxy": [
+        1682.8,
+        182.2,
+        1977.7,
+        567.5
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 15,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.2069,
+      "xyxy": [
+        1013.2,
+        676.2,
+        1387.7,
+        1052.5
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 16,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.1884,
+      "xyxy": [
+        583.3,
+        695.3,
+        900.8,
+        1057.7
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 17,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.1735,
+      "xyxy": [
+        994.9,
+        175.6,
+        1326.0,
+        768.8
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 18,
+      "class_id": 16,
+      "sku_key": "koko_krunch_strawberry",
+      "confidence": 0.1728,
+      "xyxy": [
+        2304.5,
+        1201.1,
+        3019.1,
+        2197.7
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 19,
+      "class_id": 15,
+      "sku_key": "cookie_crisp",
+      "confidence": 0.1378,
+      "xyxy": [
+        879.2,
+        1246.6,
+        1721.5,
+        2268.0
+      ],
+      "reviewed": false
+    },
+    {
+      "id": 20,
+      "class_id": 0,
+      "sku_key": "milo",
+      "confidence": 0.1245,
+      "xyxy": [
+        1228.7,
+        182.8,
+        1539.9,
+        690.2
+      ],
+      "reviewed": false
+    }
+  ]
+}

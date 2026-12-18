@@ -1,0 +1,307 @@
+{
+  "version": "2.0-experimental",
+  "notes": "43-class catalog converted from full_rebuild_experimental/sku_catalog.json (experimental_not_approved)",
+  "skus": {
+    "milo": {
+      "class_id": 0,
+      "brand": "Nestle",
+      "product_name": "Milo",
+      "flavour": "",
+      "source_catalog_id": 0
+    },
+    "honey_stars": {
+      "class_id": 1,
+      "brand": "Nestle",
+      "product_name": "Honey Stars",
+      "flavour": "",
+      "source_catalog_id": 1
+    },
+    "froot_loops": {
+      "class_id": 2,
+      "brand": "Kellogg's",
+      "product_name": "Froot Loops",
+      "flavour": "",
+      "source_catalog_id": 2
+    },
+    "corn_flakes": {
+      "class_id": 3,
+      "brand": "Kellogg's",
+      "product_name": "Corn Flakes Original",
+      "flavour": "",
+      "source_catalog_id": 3
+    },
+    "coco_pops": {
+      "class_id": 4,
+      "brand": "Kellogg's",
+      "product_name": "Coco Pops",
+      "flavour": "",
+      "source_catalog_id": 4
+    },
+    "frosties": {
+      "class_id": 5,
+      "brand": "Kellogg's",
+      "product_name": "Frosties",
+      "flavour": "",
+      "source_catalog_id": 5
+    },
+    "special_k": {
+      "class_id": 6,
+      "brand": "Kellogg's",
+      "product_name": "Special K Original",
+      "flavour": "",
+      "source_catalog_id": 6
+    },
+    "rice_krispies": {
+      "class_id": 7,
+      "brand": "Kellogg's",
+      "product_name": "Rice Krispies",
+      "flavour": "",
+      "source_catalog_id": 7
+    },
+    "koko_krunch": {
+      "class_id": 8,
+      "brand": "Nestle",
+      "product_name": "Koko Krunch",
+      "flavour": "",
+      "source_catalog_id": 8
+    },
+    "golden_grahams": {
+      "class_id": 9,
+      "brand": "Nestle",
+      "product_name": "Golden Grahams",
+      "flavour": "",
+      "source_catalog_id": 9
+    },
+    "fitness": {
+      "class_id": 10,
+      "brand": "Nestle",
+      "product_name": "Fitness Original",
+      "flavour": "",
+      "source_catalog_id": 10
+    },
+    "quaker_instant": {
+      "class_id": 11,
+      "brand": "Quaker",
+      "product_name": "Instant Oatmeal",
+      "flavour": "",
+      "source_catalog_id": 11
+    },
+    "nestle_cheerios": {
+      "class_id": 12,
+      "brand": "Nestle",
+      "product_name": "Cheerios 4 Whole Grains",
+      "flavour": "",
+      "source_catalog_id": 12
+    },
+    "fruity_pebbles": {
+      "class_id": 13,
+      "brand": "Post",
+      "product_name": "Fruity Pebbles",
+      "flavour": "",
+      "source_catalog_id": 13
+    },
+    "cocoa_pebbles": {
+      "class_id": 14,
+      "brand": "Post",
+      "product_name": "Cocoa Pebbles",
+      "flavour": "",
+      "source_catalog_id": 14
+    },
+    "cookie_crisp": {
+      "class_id": 15,
+      "brand": "Nestle",
+      "product_name": "Cookie Crisp",
+      "flavour": "",
+      "source_catalog_id": 15
+    },
+    "koko_krunch_strawberry": {
+      "class_id": 16,
+      "brand": "Nestle",
+      "product_name": "Koko Krunch Strawberry",
+      "flavour": "",
+      "source_catalog_id": 16
+    },
+    "trix": {
+      "class_id": 17,
+      "brand": "Nestle",
+      "product_name": "Trix",
+      "flavour": "",
+      "source_catalog_id": 17
+    },
+    "coco_chex": {
+      "class_id": 18,
+      "brand": "Kellogg's",
+      "product_name": "Coco Chex",
+      "flavour": "",
+      "source_catalog_id": 18
+    },
+    "unicorn_froot_loops": {
+      "class_id": 19,
+      "brand": "Kellogg's",
+      "product_name": "Unicorn Froot Loops",
+      "flavour": "",
+      "source_catalog_id": 19
+    },
+    "corn_flakes_honey_crunch": {
+      "class_id": 20,
+      "brand": "Kellogg's",
+      "product_name": "Corn Flakes Honey Crunch",
+      "flavour": "",
+      "source_catalog_id": 20
+    },
+    "corn_flakes_strawberry": {
+      "class_id": 21,
+      "brand": "Kellogg's",
+      "product_name": "Corn Flakes Strawberry",
+      "flavour": "",
+      "source_catalog_id": 21
+    },
+    "gold_honey_flakes": {
+      "class_id": 22,
+      "brand": "Nestle",
+      "product_name": "Gold Honey Flakes",
+      "flavour": "",
+      "source_catalog_id": 22
+    },
+    "gold_corn_flakes": {
+      "class_id": 23,
+      "brand": "Nestle",
+      "product_name": "Gold Corn Flakes",
+      "flavour": "",
+      "source_catalog_id": 23
+    },
+    "koko_krunch_duo": {
+      "class_id": 24,
+      "brand": "Nestle",
+      "product_name": "Koko Krunch Duo",
+      "flavour": "",
+      "source_catalog_id": 25
+    },
+    "special_k_red_berries": {
+      "class_id": 25,
+      "brand": "Kellogg's",
+      "product_name": "Special K Red Berries",
+      "flavour": "",
+      "source_catalog_id": 28
+    },
+    "post_honey_bunches_almonds": {
+      "class_id": 26,
+      "brand": "Post",
+      "product_name": "Honey Bunches of Oats with Almonds",
+      "flavour": "",
+      "source_catalog_id": 31
+    },
+    "nestle_corn_flakes": {
+      "class_id": 27,
+      "brand": "Nestle",
+      "product_name": "Corn Flakes",
+      "flavour": "",
+      "source_catalog_id": 33
+    },
+    "kelloggs_coco_loops": {
+      "class_id": 28,
+      "brand": "Kellogg's",
+      "product_name": "Coco Loops",
+      "flavour": "",
+      "source_catalog_id": 36
+    },
+    "general_mills_cheerios": {
+      "class_id": 29,
+      "brand": "General Mills",
+      "product_name": "Cheerios 100% Whole Grain Oats",
+      "flavour": "",
+      "source_catalog_id": 37
+    },
+    "general_mills_honey_nut_cheerios": {
+      "class_id": 30,
+      "brand": "General Mills",
+      "product_name": "Honey Nut Cheerios",
+      "flavour": "",
+      "source_catalog_id": 38
+    },
+    "nature_valley_crunchy": {
+      "class_id": 31,
+      "brand": "Nature Valley",
+      "product_name": "Crunchy Oats n Honey",
+      "flavour": "",
+      "source_catalog_id": 39
+    },
+    "quaker_rolled_oats": {
+      "class_id": 32,
+      "brand": "Quaker",
+      "product_name": "Rolled Oats",
+      "flavour": "",
+      "source_catalog_id": 40
+    },
+    "quaker_quick_cook": {
+      "class_id": 33,
+      "brand": "Quaker",
+      "product_name": "Quick Cook Oats",
+      "flavour": "",
+      "source_catalog_id": 41
+    },
+    "nestle_nestum_grains_more": {
+      "class_id": 34,
+      "brand": "Nestle",
+      "product_name": "Nestum Grains and More",
+      "flavour": "",
+      "source_catalog_id": 42
+    },
+    "kelloggs_crunchy_nut": {
+      "class_id": 35,
+      "brand": "Kellogg's",
+      "product_name": "Crunchy Nut",
+      "flavour": "",
+      "source_catalog_id": 43
+    },
+    "lotus_corn_flakes": {
+      "class_id": 36,
+      "brand": "Lotus's",
+      "product_name": "Corn Flakes",
+      "flavour": "",
+      "source_catalog_id": 44
+    },
+    "post_oreo_os": {
+      "class_id": 37,
+      "brand": "Post",
+      "product_name": "Oreo O's",
+      "flavour": "",
+      "source_catalog_id": 45
+    },
+    "general_mills_cinnamon_toast_crunch": {
+      "class_id": 38,
+      "brand": "General Mills",
+      "product_name": "Cinnamon Toast Crunch",
+      "flavour": "",
+      "source_catalog_id": 46
+    },
+    "nestle_chocapic": {
+      "class_id": 39,
+      "brand": "Nestle",
+      "product_name": "Chocapic",
+      "flavour": "",
+      "source_catalog_id": 47
+    },
+    "nestle_nesquik": {
+      "class_id": 40,
+      "brand": "Nestle",
+      "product_name": "Nesquik Cereal",
+      "flavour": "",
+      "source_catalog_id": 48
+    },
+    "kelloggs_raisin_bran": {
+      "class_id": 41,
+      "brand": "Kellogg's",
+      "product_name": "Raisin Bran",
+      "flavour": "",
+      "source_catalog_id": 49
+    },
+    "post_honey_bunches_roasted": {
+      "class_id": 42,
+      "brand": "Post",
+      "product_name": "Honey Bunches of Oats Honey Roasted",
+      "flavour": "",
+      "source_catalog_id": 50
+    }
+  }
+}

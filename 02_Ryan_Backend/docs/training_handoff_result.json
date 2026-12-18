@@ -1,0 +1,37 @@
+{
+  "health": {
+    "model_loaded": true,
+    "model_class_count": 17,
+    "catalog_class_count": 18,
+    "class_check_ok": false,
+    "warnings": [
+      "Class id 17 ('other_cereal') is in the catalog but NOT in the model; the model can never output it."
+    ]
+  },
+  "images": [
+    {
+      "image": "heagan_002.png",
+      "ground_truth_boxes": 19,
+      "annotated_image": "docs\\training_handoff_images\\heagan_002_backend_detection.jpg",
+      "api_detections": 6,
+      "box_matches_iou_0_5_any_class": 6,
+      "correct_class_and_box_iou_0_5": 1,
+      "missed_or_wrong_sku": 18,
+      "unmatched_detections": 5,
+      "analytics_source": "temporary_standin",
+      "facings": 6
+    },
+    {
+      "image": "richie_020.png",
+      "ground_truth_boxes": 26,
+      "annotated_image": "docs\\training_handoff_images\\richie_020_backend_detection.jpg",
+      "api_detections": 6,
+      "box_matches_iou_0_5_any_class": 5,
+      "correct_class_and_box_iou_0_5": 0,
+      "missed_or_wrong_sku": 26,
+      "unmatched_detections": 6,
+      "analytics_source": "temporary_standin",
+      "facings": 6
+    }
+  ]
+}

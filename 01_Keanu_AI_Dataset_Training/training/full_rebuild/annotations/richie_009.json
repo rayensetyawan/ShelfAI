@@ -1,0 +1,259 @@
+{
+  "image": "richie_009.jpeg",
+  "reviewed": true,
+  "boxes": [
+    {
+      "class_id": 0,
+      "xyxy": [
+        80,
+        58,
+        189,
+        230
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        198,
+        58,
+        306,
+        230
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        315,
+        58,
+        421,
+        230
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        534,
+        58,
+        656,
+        230
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        665,
+        58,
+        791,
+        230
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        800,
+        58,
+        924,
+        230
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        936,
+        58,
+        1055,
+        230
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        1064,
+        58,
+        1178,
+        230
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        1187,
+        58,
+        1301,
+        230
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        97,
+        281,
+        222,
+        445
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        230,
+        281,
+        347,
+        445
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        355,
+        281,
+        470,
+        445
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        480,
+        281,
+        606,
+        445
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        616,
+        281,
+        738,
+        445
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        748,
+        281,
+        870,
+        445
+      ]
+    },
+    {
+      "class_id": 6,
+      "xyxy": [
+        111,
+        503,
+        233,
+        669
+      ]
+    },
+    {
+      "class_id": 6,
+      "xyxy": [
+        241,
+        503,
+        358,
+        669
+      ]
+    },
+    {
+      "class_id": 6,
+      "xyxy": [
+        367,
+        503,
+        485,
+        669
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        495,
+        503,
+        616,
+        669
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        626,
+        503,
+        745,
+        669
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        756,
+        503,
+        878,
+        669
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        887,
+        503,
+        1008,
+        669
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        1017,
+        503,
+        1135,
+        669
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        1144,
+        503,
+        1261,
+        669
+      ]
+    }
+  ],
+  "unsupported_products": [
+    {
+      "identity": "cheerios_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        881,
+        281,
+        1001,
+        445
+      ]
+    },
+    {
+      "identity": "cheerios_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1011,
+        281,
+        1129,
+        445
+      ]
+    },
+    {
+      "identity": "cheerios_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1139,
+        281,
+        1256,
+        445
+      ]
+    }
+  ],
+  "source_sha256": "e032935fc05ca0f7d5a5d03f6b9c30bb59b5d288bbe9aa9a21f9f8bd812c6755",
+  "reviewer": "AI visual review",
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "review_status": "reviewed_with_unresolved",
+  "full_image_training_allowed": false
+}

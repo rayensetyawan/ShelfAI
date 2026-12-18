@@ -1,0 +1,114 @@
+{
+  "version": "1.0",
+  "notes": "Canonical SKU metadata mapping shared across AI (01), Backend (02), Analytics (03), and QA (04).",
+  "skus": {
+    "nestle_koko_krunch": {
+      "class_id": 0,
+      "brand": "Nestle",
+      "product_name": "Koko Krunch",
+      "flavour": "Chocolate"
+    },
+    "nestle_koko_krunch_strawberry": {
+      "class_id": 1,
+      "brand": "Nestle",
+      "product_name": "Koko Krunch",
+      "flavour": "Strawberry"
+    },
+    "nestle_milo": {
+      "class_id": 2,
+      "brand": "Nestle",
+      "product_name": "Milo Cereal",
+      "flavour": "Chocolate Malt"
+    },
+    "nestle_trix": {
+      "class_id": 3,
+      "brand": "Nestle",
+      "product_name": "Trix",
+      "flavour": "Fruity Shapes"
+    },
+    "nestle_honey_stars": {
+      "class_id": 4,
+      "brand": "Nestle",
+      "product_name": "Honey Stars",
+      "flavour": "Honey"
+    },
+    "nestle_gold_corn_flakes": {
+      "class_id": 5,
+      "brand": "Nestle",
+      "product_name": "Gold Corn Flakes",
+      "flavour": "Original"
+    },
+    "nestle_gold_honey_flakes": {
+      "class_id": 6,
+      "brand": "Nestle",
+      "product_name": "Gold Honey Flakes",
+      "flavour": "Honey"
+    },
+    "kelloggs_coco_pops": {
+      "class_id": 7,
+      "brand": "Kellogg's",
+      "product_name": "Coco Pops",
+      "flavour": "Chocolate"
+    },
+    "kelloggs_coco_chex": {
+      "class_id": 8,
+      "brand": "Kellogg's",
+      "product_name": "Coco Chex",
+      "flavour": "Chocolate"
+    },
+    "kelloggs_frosties": {
+      "class_id": 9,
+      "brand": "Kellogg's",
+      "product_name": "Frosties",
+      "flavour": "Frosted Corn"
+    },
+    "kelloggs_froot_loops": {
+      "class_id": 10,
+      "brand": "Kellogg's",
+      "product_name": "Froot Loops",
+      "flavour": "Original"
+    },
+    "kelloggs_unicorn_froot_loops": {
+      "class_id": 11,
+      "brand": "Kellogg's",
+      "product_name": "Unicorn Froot Loops",
+      "flavour": "Fruity"
+    },
+    "kelloggs_corn_flakes": {
+      "class_id": 12,
+      "brand": "Kellogg's",
+      "product_name": "Corn Flakes",
+      "flavour": "Original"
+    },
+    "kelloggs_corn_flakes_honey_crunch": {
+      "class_id": 13,
+      "brand": "Kellogg's",
+      "product_name": "Corn Flakes",
+      "flavour": "Honey Crunch"
+    },
+    "kelloggs_corn_flakes_strawberry": {
+      "class_id": 14,
+      "brand": "Kellogg's",
+      "product_name": "Corn Flakes",
+      "flavour": "Strawberry"
+    },
+    "nestle_koko_krunch_duo": {
+      "class_id": 15,
+      "brand": "Nestle",
+      "product_name": "Koko Krunch Duo",
+      "flavour": "Chocolate & White Chocolate"
+    },
+    "nestle_kitkat": {
+      "class_id": 16,
+      "brand": "Nestle",
+      "product_name": "KitKat Cereal",
+      "flavour": "Chocolate Wafer"
+    },
+    "other_cereal": {
+      "class_id": 17,
+      "brand": "Other",
+      "product_name": "Other Cereal",
+      "flavour": "Unlisted"
+    }
+  }
+}

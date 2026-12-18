@@ -1,0 +1,192 @@
+{
+  "image": "heagan_016.jpeg",
+  "reviewed": true,
+  "boxes": [
+    {
+      "class_id": 8,
+      "xyxy": [
+        348,
+        0,
+        506,
+        206
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        520,
+        0,
+        671,
+        206
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        685,
+        0,
+        839,
+        206
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        853,
+        0,
+        999,
+        206
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        1017,
+        0,
+        1172,
+        206
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        39,
+        123,
+        130,
+        200
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        141,
+        123,
+        222,
+        200
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        234,
+        123,
+        335,
+        200
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        11,
+        270,
+        179,
+        498
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        195,
+        270,
+        347,
+        498
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        363,
+        270,
+        507,
+        498
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        524,
+        270,
+        673,
+        498
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        690,
+        270,
+        839,
+        498
+      ]
+    },
+    {
+      "class_id": 20,
+      "xyxy": [
+        858,
+        270,
+        1007,
+        498
+      ]
+    },
+    {
+      "class_id": 21,
+      "xyxy": [
+        1025,
+        270,
+        1172,
+        498
+      ]
+    },
+    {
+      "class_id": 22,
+      "xyxy": [
+        74,
+        558,
+        215,
+        755
+      ]
+    },
+    {
+      "class_id": 22,
+      "xyxy": [
+        231,
+        558,
+        364,
+        755
+      ]
+    },
+    {
+      "class_id": 22,
+      "xyxy": [
+        379,
+        558,
+        519,
+        755
+      ]
+    },
+    {
+      "class_id": 22,
+      "xyxy": [
+        535,
+        558,
+        674,
+        755
+      ]
+    },
+    {
+      "class_id": 23,
+      "xyxy": [
+        693,
+        558,
+        840,
+        755
+      ]
+    }
+  ],
+  "unsupported_products": [],
+  "source_sha256": "40775b328e7b51decd7bd433825a0d59a1cb00bcc661135031968da10d346916",
+  "reviewer": "AI visual review",
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "review_status": "reviewed_complete",
+  "full_image_training_allowed": true
+}

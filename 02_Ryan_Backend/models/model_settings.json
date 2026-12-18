@@ -1,0 +1,11 @@
+{
+  "model_variant": "yolo11s (full_rebuild_experimental)",
+  "weights_file": "best.pt",
+  "imgsz": 800,
+  "recommended_conf": 0.5,
+  "recommended_iou": 0.45,
+  "agnostic_nms": true,
+  "ultralytics_version": "8.4.230",
+  "release_status": "experimental_not_approved",
+  "note": "Experimental 43-class rebuild model (seed2026_800 / best) set as default at user request."
+}

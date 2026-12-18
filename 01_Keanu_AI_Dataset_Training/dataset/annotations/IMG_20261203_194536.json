@@ -1,0 +1,210 @@
+{
+  "image": "IMG_20261203_194536.jpg",
+  "reviewed": true,
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "boxes": [
+    {
+      "class_id": 1,
+      "xyxy": [
+        28,
+        350,
+        307,
+        574
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        304,
+        338,
+        556,
+        578
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        556,
+        341,
+        860,
+        578
+      ]
+    },
+    {
+      "class_id": 18,
+      "xyxy": [
+        906,
+        0,
+        1367,
+        590
+      ]
+    },
+    {
+      "class_id": 18,
+      "xyxy": [
+        1385,
+        0,
+        1831,
+        593
+      ]
+    },
+    {
+      "class_id": 19,
+      "xyxy": [
+        1852,
+        0,
+        2288,
+        590
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        2307,
+        0,
+        2761,
+        593
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        0,
+        762,
+        473,
+        1536
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        491,
+        759,
+        921,
+        1536
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        943,
+        765,
+        1373,
+        1542
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        1398,
+        771,
+        1815,
+        1539
+      ]
+    },
+    {
+      "class_id": 20,
+      "xyxy": [
+        1840,
+        771,
+        2285,
+        1542
+      ]
+    },
+    {
+      "class_id": 21,
+      "xyxy": [
+        2304,
+        774,
+        2737,
+        1542
+      ]
+    },
+    {
+      "class_id": 22,
+      "xyxy": [
+        144,
+        1582,
+        516,
+        2215
+      ]
+    },
+    {
+      "class_id": 22,
+      "xyxy": [
+        538,
+        1597,
+        934,
+        2212
+      ]
+    },
+    {
+      "class_id": 22,
+      "xyxy": [
+        964,
+        1610,
+        1398,
+        2215
+      ]
+    },
+    {
+      "class_id": 23,
+      "xyxy": [
+        1425,
+        1610,
+        1849,
+        2215
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        135,
+        2375,
+        670,
+        3011
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        691,
+        2369,
+        1192,
+        3011
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        1216,
+        2372,
+        1714,
+        3011
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        1735,
+        2378,
+        2218,
+        3007
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        2251,
+        2375,
+        2731,
+        3007
+      ]
+    }
+  ],
+  "unsupported_products": [],
+  "source_sha256": "340bf4ccb8adf199325892c357937df2aa6b812de3fa0b74eb66063647d34a5e",
+  "reviewer": "AI visual review",
+  "review_status": "reviewed_complete",
+  "full_image_training_allowed": true
+}

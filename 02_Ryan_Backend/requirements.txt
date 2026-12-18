@@ -1,0 +1,22 @@
+# ShelfAI backend dependencies (Member 2 - Ryan). Python 3.12.
+
+# FastAPI: the web framework that builds our REST API and the /docs page
+fastapi>=0.115,<1.0
+# Uvicorn: the server that runs the FastAPI app ([standard] adds speed extras)
+uvicorn[standard]>=0.30,<1.0
+# python-multipart: lets FastAPI receive uploaded files (the shelf photo)
+python-multipart>=0.0.9,<1.0
+# Ultralytics: loads and runs the YOLO model (same version as Keanu's training)
+ultralytics==8.4.230
+# Pillow: opens and checks images, draws boxes on the annotated image
+pillow>=10.0.0,<13.0
+# OpenCV: image handling used by Ultralytics (also usable for drawing)
+opencv-python>=4.9.0,<5.0
+# pydantic-settings: reads settings from defaults and the .env file
+pydantic-settings>=2.3,<3.0
+# PyYAML: reads YAML files if needed
+pyyaml>=6.0.1,<7.0
+# pytest: runs our automated tests
+pytest>=8.0,<9.0
+# httpx: lets tests call the API (needed by FastAPI's TestClient)
+httpx>=0.27,<1.0

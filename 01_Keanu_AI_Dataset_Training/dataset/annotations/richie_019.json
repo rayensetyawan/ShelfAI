@@ -1,0 +1,291 @@
+{
+  "image": "richie_019.png",
+  "reviewed": true,
+  "boxes": [
+    {
+      "class_id": 0,
+      "xyxy": [
+        35,
+        68,
+        187,
+        290
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        202,
+        68,
+        348,
+        290
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        361,
+        68,
+        510,
+        290
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        522,
+        68,
+        667,
+        290
+      ]
+    },
+    {
+      "class_id": 25,
+      "xyxy": [
+        682,
+        68,
+        840,
+        290
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        857,
+        68,
+        1016,
+        290
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        1030,
+        68,
+        1199,
+        290
+      ]
+    },
+    {
+      "class_id": 17,
+      "xyxy": [
+        1213,
+        68,
+        1402,
+        290
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        47,
+        337,
+        209,
+        521
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        222,
+        337,
+        374,
+        521
+      ]
+    },
+    {
+      "class_id": 26,
+      "xyxy": [
+        391,
+        337,
+        527,
+        521
+      ]
+    },
+    {
+      "class_id": 26,
+      "xyxy": [
+        542,
+        337,
+        681,
+        521
+      ]
+    },
+    {
+      "class_id": 23,
+      "xyxy": [
+        699,
+        337,
+        852,
+        521
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        869,
+        337,
+        1026,
+        521
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        1045,
+        337,
+        1209,
+        521
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        1227,
+        337,
+        1391,
+        521
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        53,
+        566,
+        212,
+        755
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        229,
+        566,
+        378,
+        755
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        392,
+        566,
+        535,
+        755
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        550,
+        566,
+        687,
+        755
+      ]
+    },
+    {
+      "class_id": 6,
+      "xyxy": [
+        703,
+        566,
+        854,
+        755
+      ]
+    },
+    {
+      "class_id": 6,
+      "xyxy": [
+        869,
+        566,
+        1026,
+        755
+      ]
+    },
+    {
+      "class_id": 35,
+      "xyxy": [
+        1046,
+        566,
+        1204,
+        755
+      ]
+    },
+    {
+      "class_id": 35,
+      "xyxy": [
+        1224,
+        566,
+        1389,
+        755
+      ]
+    },
+    {
+      "class_id": 34,
+      "xyxy": [
+        53,
+        810,
+        194,
+        989
+      ]
+    },
+    {
+      "class_id": 34,
+      "xyxy": [
+        212,
+        810,
+        356,
+        989
+      ]
+    },
+    {
+      "class_id": 27,
+      "xyxy": [
+        373,
+        810,
+        514,
+        989
+      ]
+    },
+    {
+      "class_id": 27,
+      "xyxy": [
+        529,
+        810,
+        668,
+        989
+      ]
+    },
+    {
+      "class_id": 15,
+      "xyxy": [
+        685,
+        810,
+        804,
+        989
+      ]
+    },
+    {
+      "class_id": 15,
+      "xyxy": [
+        822,
+        810,
+        929,
+        989
+      ]
+    },
+    {
+      "class_id": 7,
+      "xyxy": [
+        1260,
+        810,
+        1397,
+        989
+      ]
+    }
+  ],
+  "unsupported_products": [],
+  "source_sha256": "4cd5b3b0a03fed5658481e9a5e97f72b701ded870ab4b1431a690420ede42f87",
+  "reviewer": "AI visual review",
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "review_status": "reviewed_complete",
+  "full_image_training_allowed": true
+}

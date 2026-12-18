@@ -1,0 +1,1362 @@
+[
+  {
+    "composite": "new_store_composite_000",
+    "sources": [
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 16,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 13,
+        "model_class_id": 17
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 6,
+        "model_class_id": 5
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 17,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 17,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 8,
+        "model_class_id": 5
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 13,
+        "model_class_id": 17
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 13,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 6,
+        "model_class_id": 5
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 8,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 1,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 3,
+        "model_class_id": 16
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 1,
+        "model_class_id": 4
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 5,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      }
+    ]
+  },
+  {
+    "composite": "new_store_composite_001",
+    "sources": [
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 9,
+        "model_class_id": 11
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 16,
+        "model_class_id": 33
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 18,
+        "model_class_id": 20
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 14,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 8,
+        "model_class_id": 33
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 29,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 17,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 6,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 10,
+        "model_class_id": 8
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 16,
+        "model_class_id": 18
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+        "proposal_id": 1,
+        "model_class_id": 2
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 10,
+        "model_class_id": 8
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 24,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 4,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 20,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      }
+    ]
+  },
+  {
+    "composite": "new_store_composite_002",
+    "sources": [
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 4,
+        "model_class_id": 11
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 5,
+        "model_class_id": 16
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 16,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 9,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 12,
+        "model_class_id": 16
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 16,
+        "model_class_id": 18
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 13,
+        "model_class_id": 33
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 31,
+        "model_class_id": 17
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 3,
+        "model_class_id": 11
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 16,
+        "model_class_id": 18
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 4,
+        "model_class_id": 4
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 6,
+        "model_class_id": 5
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 6,
+        "model_class_id": 5
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 9,
+        "model_class_id": 11
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 6,
+        "model_class_id": 5
+      }
+    ]
+  },
+  {
+    "composite": "new_store_composite_003",
+    "sources": [
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 4,
+        "model_class_id": 4
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 2,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 7,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 7,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 4,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 24,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 10,
+        "model_class_id": 16
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 15,
+        "model_class_id": 22
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 17,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 5,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 7,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+        "proposal_id": 4,
+        "model_class_id": 2
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 23,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 9,
+        "model_class_id": 11
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      }
+    ]
+  },
+  {
+    "composite": "new_store_composite_004",
+    "sources": [
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 4,
+        "model_class_id": 4
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 31,
+        "model_class_id": 17
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 19,
+        "model_class_id": 8
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 6,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 13,
+        "model_class_id": 33
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 18,
+        "model_class_id": 20
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 3,
+        "model_class_id": 23
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 1,
+        "model_class_id": 11
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 18,
+        "model_class_id": 20
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 1,
+        "model_class_id": 11
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 18,
+        "model_class_id": 20
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 4,
+        "model_class_id": 16
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 21,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 14,
+        "model_class_id": 22
+      }
+    ]
+  },
+  {
+    "composite": "new_store_composite_005",
+    "sources": [
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 15,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 3,
+        "model_class_id": 2
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+        "proposal_id": 2,
+        "model_class_id": 2
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 16,
+        "model_class_id": 18
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+        "proposal_id": 4,
+        "model_class_id": 2
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 31,
+        "model_class_id": 17
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 10,
+        "model_class_id": 16
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 14,
+        "model_class_id": 22
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 13,
+        "model_class_id": 33
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 3,
+        "model_class_id": 11
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 13,
+        "model_class_id": 17
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 5,
+        "model_class_id": 16
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 31,
+        "model_class_id": 17
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 8,
+        "model_class_id": 5
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+        "proposal_id": 1,
+        "model_class_id": 2
+      }
+    ]
+  },
+  {
+    "composite": "new_store_composite_006",
+    "sources": [
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 8,
+        "model_class_id": 5
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 3,
+        "model_class_id": 23
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 7,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 6,
+        "model_class_id": 5
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 8,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 5,
+        "model_class_id": 16
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 13,
+        "model_class_id": 33
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 6,
+        "model_class_id": 5
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 2,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 1,
+        "model_class_id": 4
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 18,
+        "model_class_id": 20
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 17,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 14,
+        "model_class_id": 11
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 1,
+        "model_class_id": 4
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 16,
+        "model_class_id": 1
+      }
+    ]
+  },
+  {
+    "composite": "new_store_composite_007",
+    "sources": [
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 2,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 3,
+        "model_class_id": 2
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 16,
+        "model_class_id": 18
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 7,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 2,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 8,
+        "model_class_id": 5
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 16,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 3,
+        "model_class_id": 11
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 4,
+        "model_class_id": 4
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 3,
+        "model_class_id": 11
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 3,
+        "model_class_id": 16
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 6,
+        "model_class_id": 5
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 18,
+        "model_class_id": 20
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+        "proposal_id": 2,
+        "model_class_id": 2
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 11,
+        "model_class_id": 1
+      }
+    ]
+  },
+  {
+    "composite": "new_store_composite_008",
+    "sources": [
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 18,
+        "model_class_id": 20
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 31,
+        "model_class_id": 17
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 8,
+        "model_class_id": 33
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 10,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 15,
+        "model_class_id": 8
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 5,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 5,
+        "model_class_id": 5
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 5,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 13,
+        "model_class_id": 23
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 6,
+        "model_class_id": 5
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 3,
+        "model_class_id": 23
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 4,
+        "model_class_id": 16
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 13,
+        "model_class_id": 33
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 8,
+        "model_class_id": 33
+      }
+    ]
+  },
+  {
+    "composite": "new_store_composite_009",
+    "sources": [
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 11,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 11,
+        "model_class_id": 8
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 31,
+        "model_class_id": 17
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+        "proposal_id": 1,
+        "model_class_id": 2
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 1,
+        "model_class_id": 11
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 7,
+        "model_class_id": 8
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 14,
+        "model_class_id": 22
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 4,
+        "model_class_id": 4
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 16,
+        "model_class_id": 33
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 1,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+        "proposal_id": 4,
+        "model_class_id": 2
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 12,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+        "proposal_id": 19,
+        "model_class_id": 8
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 16,
+        "model_class_id": 18
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 15,
+        "model_class_id": 22
+      }
+    ]
+  },
+  {
+    "composite": "new_store_composite_010",
+    "sources": [
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 3,
+        "model_class_id": 23
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 14,
+        "model_class_id": 22
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 1,
+        "model_class_id": 4
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 10,
+        "model_class_id": 8
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 31,
+        "model_class_id": 17
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 13,
+        "model_class_id": 17
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 11,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 10,
+        "model_class_id": 8
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 5,
+        "model_class_id": 16
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 13,
+        "model_class_id": 23
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+        "proposal_id": 2,
+        "model_class_id": 2
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 8,
+        "model_class_id": 0
+      }
+    ]
+  },
+  {
+    "composite": "new_store_composite_011",
+    "sources": [
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 21,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 14,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 4,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 8,
+        "model_class_id": 5
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 11,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 18,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 12,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 8,
+        "model_class_id": 5
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 16,
+        "model_class_id": 18
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 1,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 5,
+        "model_class_id": 5
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 2,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 15,
+        "model_class_id": 22
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+        "proposal_id": 18,
+        "model_class_id": 8
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 11,
+        "model_class_id": 1
+      }
+    ]
+  },
+  {
+    "composite": "new_store_composite_012",
+    "sources": [
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 2,
+        "model_class_id": 4
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 3,
+        "model_class_id": 2
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 13,
+        "model_class_id": 33
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+        "proposal_id": 2,
+        "model_class_id": 2
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+        "proposal_id": 1,
+        "model_class_id": 2
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 16,
+        "model_class_id": 33
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 10,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 3,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 16,
+        "model_class_id": 18
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 10,
+        "model_class_id": 16
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 15,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 1,
+        "model_class_id": 11
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 18,
+        "model_class_id": 20
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 8,
+        "model_class_id": 33
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 4,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+        "proposal_id": 7,
+        "model_class_id": 8
+      }
+    ]
+  },
+  {
+    "composite": "new_store_composite_013",
+    "sources": [
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 8,
+        "model_class_id": 33
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 2,
+        "model_class_id": 16
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 13,
+        "model_class_id": 17
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 13,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 13,
+        "model_class_id": 33
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 10,
+        "model_class_id": 16
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 14,
+        "model_class_id": 11
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 1,
+        "model_class_id": 11
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 9,
+        "model_class_id": 21
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 9,
+        "model_class_id": 8
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 4,
+        "model_class_id": 4
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 15,
+        "model_class_id": 22
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 1,
+        "model_class_id": 4
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+        "proposal_id": 11,
+        "model_class_id": 8
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 16,
+        "model_class_id": 18
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 13,
+        "model_class_id": 33
+      }
+    ]
+  },
+  {
+    "composite": "new_store_composite_014",
+    "sources": [
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 14,
+        "model_class_id": 22
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 12,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 14,
+        "model_class_id": 11
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 7,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 3,
+        "model_class_id": 23
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 5,
+        "model_class_id": 16
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 12,
+        "model_class_id": 16
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 14,
+        "model_class_id": 22
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM.jpeg",
+        "proposal_id": 4,
+        "model_class_id": 11
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 13,
+        "model_class_id": 23
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 13,
+        "model_class_id": 17
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 18,
+        "model_class_id": 20
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 14,
+        "model_class_id": 22
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 18,
+        "model_class_id": 8
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 31,
+        "model_class_id": 17
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 7,
+        "model_class_id": 8
+      }
+    ]
+  },
+  {
+    "composite": "new_store_composite_015",
+    "sources": [
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 14,
+        "model_class_id": 22
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+        "proposal_id": 4,
+        "model_class_id": 2
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 21,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 1,
+        "model_class_id": 0
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 31,
+        "model_class_id": 17
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 6,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 21,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 20,
+        "model_class_id": 3
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 15,
+        "model_class_id": 8
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 4,
+        "model_class_id": 16
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 8,
+        "model_class_id": 5
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (1).jpeg",
+        "proposal_id": 3,
+        "model_class_id": 23
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.25 AM.jpeg",
+        "proposal_id": 19,
+        "model_class_id": 1
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM (2).jpeg",
+        "proposal_id": 4,
+        "model_class_id": 4
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.23 AM.jpeg",
+        "proposal_id": 13,
+        "model_class_id": 17
+      },
+      {
+        "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (3).jpeg",
+        "proposal_id": 2,
+        "model_class_id": 2
+      }
+    ]
+  }
+]

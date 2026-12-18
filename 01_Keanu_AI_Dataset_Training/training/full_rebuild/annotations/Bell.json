@@ -1,0 +1,39 @@
+{
+  "image": "Bell.jpg",
+  "reviewed": true,
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "boxes": [
+    {
+      "class_id": 8,
+      "xyxy": [
+        257,
+        822,
+        1390,
+        2417
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        1633,
+        1012,
+        2422,
+        2177
+      ]
+    },
+    {
+      "class_id": 17,
+      "xyxy": [
+        2613,
+        822,
+        3707,
+        2393
+      ]
+    }
+  ],
+  "unsupported_products": [],
+  "source_sha256": "ad690b46926f99ed1c9edcb2157ed386ee81228a8ad99fde5d5a9f83e0b1e5a8",
+  "reviewer": "AI visual review",
+  "review_status": "reviewed_complete",
+  "full_image_training_allowed": true
+}

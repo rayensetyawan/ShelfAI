@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "test": 3,
+    "resolved": 1515,
+    "unresolved": 529,
+    "train": 33,
+    "val": 25
+  },
+  "catalog_classes": 51,
+  "limitations": [
+    "AI visual review, not independently verified ground truth",
+    "Product families distinguish brand/variant, not package size SKUs",
+    "Source provenance follows user confirmation for heagan/richie",
+    "Val is one related family; test is three related historical diagnostic photos, not an independent deployment benchmark"
+  ]
+}

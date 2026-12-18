@@ -1,0 +1,11 @@
+{
+  "heagan_*": {
+    "source_type": "real",
+    "evidence": "User explicitly confirmed original store photos in this conversation"
+  },
+  "richie_*": {
+    "source_type": "real",
+    "evidence": "User explicitly confirmed original store photos in this conversation"
+  },
+  "note": "This supersedes earlier assistant visual guesses of synthetic origin. Related shelf views still require grouped splits."
+}

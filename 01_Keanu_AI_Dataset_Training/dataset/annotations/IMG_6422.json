@@ -1,0 +1,76 @@
+{
+  "image": "IMG_6422.jpg",
+  "reviewed": true,
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "boxes": [
+    {
+      "class_id": 0,
+      "xyxy": [
+        832,
+        393,
+        1691,
+        1527
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        1679,
+        278,
+        2508,
+        1512
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        2556,
+        212,
+        3442,
+        1506
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        1319,
+        1657,
+        2087,
+        2818
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        2108,
+        1636,
+        2822,
+        2722
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        2834,
+        1624,
+        3575,
+        2728
+      ]
+    },
+    {
+      "class_id": 24,
+      "xyxy": [
+        563,
+        1781,
+        1325,
+        2818
+      ]
+    }
+  ],
+  "unsupported_products": [],
+  "training_support_warning": "KitKat has no reviewed training example; do not train or claim supported until resolved",
+  "source_sha256": "59932bcc69920da8f61e618cf3730df53159a438a583ae1845ca010668a30d97",
+  "reviewer": "AI visual review",
+  "review_status": "reviewed_complete",
+  "full_image_training_allowed": true
+}

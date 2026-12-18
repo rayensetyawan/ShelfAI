@@ -1,0 +1,195 @@
+{
+  "image_width": 3794,
+  "image_height": 994,
+  "summary": {
+    "total_facings": 7,
+    "unique_skus_detected": 2,
+    "confidence_threshold_used": 0.35
+  },
+  "sku_counts": [
+    {
+      "sku_key": "nestle_honey_stars",
+      "product_name": "Honey Stars",
+      "brand": "Nestle",
+      "count": 5,
+      "avg_confidence": 0.7445
+    },
+    {
+      "sku_key": "nestle_trix",
+      "product_name": "Trix",
+      "brand": "Nestle",
+      "count": 2,
+      "avg_confidence": 0.6996
+    }
+  ],
+  "brand_distribution": [
+    {
+      "brand": "Nestle",
+      "facing_count": 7,
+      "sos_percentage": 100.0
+    }
+  ],
+  "detections": [
+    {
+      "bbox": {
+        "x1": 536.7,
+        "y1": 116.65,
+        "x2": 1077.21,
+        "y2": 838.34
+      },
+      "bbox_norm": {
+        "x1": 0.14146,
+        "y1": 0.117354,
+        "x2": 0.283925,
+        "y2": 0.8434
+      },
+      "class_id": 3,
+      "class_name": "nestle_trix",
+      "sku_key": "nestle_trix",
+      "brand": "Nestle",
+      "product_name": "Trix",
+      "confidence": 0.6427,
+      "counted": true
+    },
+    {
+      "bbox": {
+        "x1": 74.88,
+        "y1": 122.79,
+        "x2": 543.2,
+        "y2": 830.4
+      },
+      "bbox_norm": {
+        "x1": 0.019736,
+        "y1": 0.123531,
+        "x2": 0.143173,
+        "y2": 0.835412
+      },
+      "class_id": 4,
+      "class_name": "nestle_honey_stars",
+      "sku_key": "nestle_honey_stars",
+      "brand": "Nestle",
+      "product_name": "Honey Stars",
+      "confidence": 0.7427,
+      "counted": true
+    },
+    {
+      "bbox": {
+        "x1": 1053.55,
+        "y1": 125.62,
+        "x2": 1595.43,
+        "y2": 833.47
+      },
+      "bbox_norm": {
+        "x1": 0.277688,
+        "y1": 0.126378,
+        "x2": 0.420514,
+        "y2": 0.838501
+      },
+      "class_id": 4,
+      "class_name": "nestle_honey_stars",
+      "sku_key": "nestle_honey_stars",
+      "brand": "Nestle",
+      "product_name": "Honey Stars",
+      "confidence": 0.6585,
+      "counted": true
+    },
+    {
+      "bbox": {
+        "x1": 2592.5,
+        "y1": 129.15,
+        "x2": 3151.1,
+        "y2": 850.27
+      },
+      "bbox_norm": {
+        "x1": 0.683316,
+        "y1": 0.12993,
+        "x2": 0.830548,
+        "y2": 0.855402
+      },
+      "class_id": 3,
+      "class_name": "nestle_trix",
+      "sku_key": "nestle_trix",
+      "brand": "Nestle",
+      "product_name": "Trix",
+      "confidence": 0.7565,
+      "counted": true
+    },
+    {
+      "bbox": {
+        "x1": 2093.32,
+        "y1": 130.95,
+        "x2": 2616.89,
+        "y2": 838.99
+      },
+      "bbox_norm": {
+        "x1": 0.551745,
+        "y1": 0.13174,
+        "x2": 0.689744,
+        "y2": 0.844054
+      },
+      "class_id": 4,
+      "class_name": "nestle_honey_stars",
+      "sku_key": "nestle_honey_stars",
+      "brand": "Nestle",
+      "product_name": "Honey Stars",
+      "confidence": 0.6991,
+      "counted": true
+    },
+    {
+      "bbox": {
+        "x1": 3132.97,
+        "y1": 132.54,
+        "x2": 3663.11,
+        "y2": 856.89
+      },
+      "bbox_norm": {
+        "x1": 0.82577,
+        "y1": 0.13334,
+        "x2": 0.965501,
+        "y2": 0.862062
+      },
+      "class_id": 4,
+      "class_name": "nestle_honey_stars",
+      "sku_key": "nestle_honey_stars",
+      "brand": "Nestle",
+      "product_name": "Honey Stars",
+      "confidence": 0.7115,
+      "counted": true
+    },
+    {
+      "bbox": {
+        "x1": 1579.96,
+        "y1": 136.52,
+        "x2": 2113.87,
+        "y2": 835.84
+      },
+      "bbox_norm": {
+        "x1": 0.416436,
+        "y1": 0.137344,
+        "x2": 0.557161,
+        "y2": 0.840885
+      },
+      "class_id": 4,
+      "class_name": "nestle_honey_stars",
+      "sku_key": "nestle_honey_stars",
+      "brand": "Nestle",
+      "product_name": "Honey Stars",
+      "confidence": 0.9107,
+      "counted": true
+    }
+  ],
+  "annotated_image": "<base64 JPEG text omitted>",
+  "annotated_image_media_type": "image/jpeg",
+  "model": {
+    "model_variant": "yolo11s",
+    "weights_file": "best.pt",
+    "ultralytics_version": "8.4.230",
+    "imgsz": 640,
+    "conf": 0.35,
+    "iou": 0.45,
+    "agnostic_nms": true,
+    "num_classes": 17
+  },
+  "analytics_source": "temporary_standin",
+  "processing_time_ms": 274
+}

@@ -1,0 +1,30 @@
+# Environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+pytest-cache-files-*/
+.ultralytics/
+node_modules/
+
+# Local settings and secrets
+.env
+
+# Training output and downloadable weights (the models in use are in */models/)
+runs/
+**/experiments/**/weights/
+yolo11s.pt
+*.log
+*.cache
+*.zip
+
+# Generated copies of the dataset (rebuilt by the training scripts)
+**/experiments/pseudo_all54/
+**/label_rebuild/box_detector_dataset/
+**/evaluation/label_previews/
+**/evaluation/predictions_*/
+
+.env.*
+.DS_Store
+Thumbs.db

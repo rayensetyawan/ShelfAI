@@ -1,0 +1,21 @@
+{
+  "image": "WhatsApp Image 2026-12-17 at 12.30.24 AM (2).jpeg",
+  "source_sha256": "318dafc0a24c4da0397b8edc9da368a642c033314d063989eb01146d70346ee7",
+  "review_status": "AI_visual_review_provisional",
+  "split": "diagnostic_only_unseen_store_family",
+  "policy": "Visible front facings on the two complete shelves. Excludes side-facing packages, cartons on top, and products cut off at the bottom.",
+  "boxes": [
+    {"class_id": 24, "sku_key": "kitkat", "xyxy": [449, 105, 1154, 988]},
+    {"class_id": 24, "sku_key": "kitkat", "xyxy": [1139, 176, 1777, 1004]},
+    {"class_id": 17, "sku_key": "trix", "xyxy": [1760, 195, 2310, 1044]},
+    {"class_id": 20, "sku_key": "corn_flakes_honey_crunch", "xyxy": [2303, 264, 2820, 1083]},
+    {"class_id": 20, "sku_key": "corn_flakes_honey_crunch", "xyxy": [2824, 318, 3347, 1106]},
+    {"class_id": 20, "sku_key": "corn_flakes_honey_crunch", "xyxy": [3340, 393, 3783, 1129]},
+    {"class_id": 2, "sku_key": "froot_loops", "xyxy": [26, 982, 772, 1993]},
+    {"class_id": 2, "sku_key": "froot_loops", "xyxy": [762, 1035, 1456, 2017]},
+    {"class_id": 23, "sku_key": "gold_corn_flakes", "xyxy": [1442, 1114, 2177, 2053]},
+    {"class_id": 3, "sku_key": "corn_flakes", "xyxy": [2170, 1146, 2708, 2056]},
+    {"class_id": 20, "sku_key": "corn_flakes_honey_crunch", "xyxy": [2692, 1199, 3271, 2067]},
+    {"class_id": 20, "sku_key": "corn_flakes_honey_crunch", "xyxy": [3255, 1233, 3757, 2072]}
+  ]
+}

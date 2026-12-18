@@ -1,0 +1,255 @@
+{
+  "image": "richie_023.png",
+  "reviewed": true,
+  "boxes": [
+    {
+      "class_id": 0,
+      "xyxy": [
+        82,
+        111,
+        241,
+        308
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        259,
+        111,
+        415,
+        308
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        433,
+        111,
+        583,
+        308
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        600,
+        111,
+        747,
+        308
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        767,
+        111,
+        938,
+        308
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        956,
+        111,
+        1132,
+        308
+      ]
+    },
+    {
+      "class_id": 17,
+      "xyxy": [
+        1152,
+        111,
+        1376,
+        308
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        75,
+        356,
+        252,
+        542
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        270,
+        356,
+        445,
+        542
+      ]
+    },
+    {
+      "class_id": 23,
+      "xyxy": [
+        463,
+        356,
+        611,
+        542
+      ]
+    },
+    {
+      "class_id": 23,
+      "xyxy": [
+        627,
+        356,
+        784,
+        542
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        804,
+        356,
+        963,
+        542
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        980,
+        356,
+        1138,
+        542
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        1156,
+        356,
+        1380,
+        542
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        512,
+        590,
+        643,
+        760
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        655,
+        590,
+        798,
+        760
+      ]
+    },
+    {
+      "class_id": 6,
+      "xyxy": [
+        817,
+        590,
+        1020,
+        760
+      ]
+    },
+    {
+      "class_id": 35,
+      "xyxy": [
+        1038,
+        590,
+        1208,
+        760
+      ]
+    },
+    {
+      "class_id": 35,
+      "xyxy": [
+        1226,
+        590,
+        1385,
+        760
+      ]
+    },
+    {
+      "class_id": 27,
+      "xyxy": [
+        74,
+        805,
+        243,
+        981
+      ]
+    },
+    {
+      "class_id": 27,
+      "xyxy": [
+        261,
+        805,
+        433,
+        981
+      ]
+    },
+    {
+      "class_id": 15,
+      "xyxy": [
+        454,
+        805,
+        606,
+        981
+      ]
+    },
+    {
+      "class_id": 15,
+      "xyxy": [
+        623,
+        805,
+        783,
+        981
+      ]
+    },
+    {
+      "class_id": 7,
+      "xyxy": [
+        801,
+        805,
+        952,
+        981
+      ]
+    },
+    {
+      "class_id": 7,
+      "xyxy": [
+        969,
+        805,
+        1108,
+        981
+      ]
+    },
+    {
+      "class_id": 34,
+      "xyxy": [
+        1128,
+        805,
+        1253,
+        981
+      ]
+    },
+    {
+      "class_id": 34,
+      "xyxy": [
+        1266,
+        805,
+        1395,
+        981
+      ]
+    }
+  ],
+  "unsupported_products": [],
+  "source_sha256": "102ddec93697eda8b7726b057851df03365bf19a052719d2fcb25fff719dd18d",
+  "reviewer": "AI visual review",
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "review_status": "reviewed_complete",
+  "full_image_training_allowed": true
+}

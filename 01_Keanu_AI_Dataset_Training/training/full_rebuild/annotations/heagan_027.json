@@ -1,0 +1,470 @@
+{
+  "image": "heagan_027.jpeg",
+  "reviewed": true,
+  "boxes": [
+    {
+      "class_id": 1,
+      "xyxy": [
+        32,
+        104,
+        91,
+        165
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        106,
+        104,
+        164,
+        165
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        184,
+        104,
+        232,
+        165
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        251,
+        26,
+        348,
+        171
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        365,
+        26,
+        452,
+        171
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        473,
+        26,
+        561,
+        171
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        580,
+        26,
+        666,
+        171
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        690,
+        26,
+        773,
+        171
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        794,
+        26,
+        879,
+        171
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        903,
+        26,
+        986,
+        171
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        1009,
+        26,
+        1086,
+        171
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        1113,
+        26,
+        1196,
+        171
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        1221,
+        26,
+        1297,
+        171
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        32,
+        225,
+        132,
+        377
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        153,
+        225,
+        245,
+        377
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        268,
+        225,
+        356,
+        377
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        379,
+        225,
+        461,
+        377
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        485,
+        225,
+        567,
+        377
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        589,
+        225,
+        666,
+        377
+      ]
+    },
+    {
+      "class_id": 20,
+      "xyxy": [
+        691,
+        225,
+        769,
+        377
+      ]
+    },
+    {
+      "class_id": 20,
+      "xyxy": [
+        894,
+        225,
+        973,
+        377
+      ]
+    },
+    {
+      "class_id": 20,
+      "xyxy": [
+        998,
+        225,
+        1077,
+        377
+      ]
+    },
+    {
+      "class_id": 20,
+      "xyxy": [
+        1101,
+        225,
+        1184,
+        377
+      ]
+    },
+    {
+      "class_id": 21,
+      "xyxy": [
+        1212,
+        225,
+        1288,
+        377
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        58,
+        430,
+        150,
+        558
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        170,
+        430,
+        256,
+        558
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        278,
+        430,
+        363,
+        558
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        385,
+        430,
+        464,
+        558
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        488,
+        430,
+        566,
+        558
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        589,
+        430,
+        666,
+        558
+      ]
+    },
+    {
+      "class_id": 15,
+      "xyxy": [
+        691,
+        430,
+        767,
+        558
+      ]
+    },
+    {
+      "class_id": 15,
+      "xyxy": [
+        791,
+        430,
+        867,
+        558
+      ]
+    },
+    {
+      "class_id": 15,
+      "xyxy": [
+        892,
+        430,
+        968,
+        558
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        993,
+        430,
+        1072,
+        558
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        1098,
+        430,
+        1178,
+        558
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        1204,
+        430,
+        1279,
+        558
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        74,
+        616,
+        164,
+        747
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        189,
+        616,
+        298,
+        747
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        323,
+        616,
+        428,
+        747
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        457,
+        616,
+        548,
+        747
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        578,
+        616,
+        669,
+        747
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        697,
+        616,
+        786,
+        747
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        814,
+        616,
+        904,
+        747
+      ]
+    }
+  ],
+  "unsupported_products": [
+    {
+      "identity": "corn_flakes_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        793,
+        225,
+        871,
+        377
+      ]
+    },
+    {
+      "identity": "oatmeal_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        926,
+        616,
+        971,
+        747
+      ]
+    },
+    {
+      "identity": "oatmeal_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        992,
+        616,
+        1034,
+        747
+      ]
+    },
+    {
+      "identity": "granola_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1054,
+        616,
+        1108,
+        747
+      ]
+    },
+    {
+      "identity": "granola_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1129,
+        616,
+        1179,
+        747
+      ]
+    },
+    {
+      "identity": "nestum_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1206,
+        616,
+        1264,
+        747
+      ]
+    },
+    {
+      "identity": "nestum_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1289,
+        616,
+        1343,
+        747
+      ]
+    }
+  ],
+  "source_sha256": "bdcaa4b13762600503fc7de43dee598fe62a6d3d0bc9d24a3ca170a5ad3c5450",
+  "reviewer": "AI visual review",
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "review_status": "reviewed_with_unresolved",
+  "full_image_training_allowed": false
+}

@@ -1,0 +1,506 @@
+{
+  "image": "heagan_012.jpeg",
+  "reviewed": true,
+  "boxes": [
+    {
+      "class_id": 6,
+      "xyxy": [
+        54,
+        39,
+        166,
+        205
+      ]
+    },
+    {
+      "class_id": 6,
+      "xyxy": [
+        179,
+        39,
+        277,
+        205
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        291,
+        39,
+        384,
+        205
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        398,
+        39,
+        491,
+        205
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        506,
+        39,
+        592,
+        205
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        607,
+        39,
+        696,
+        205
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        712,
+        39,
+        793,
+        205
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        809,
+        39,
+        895,
+        205
+      ]
+    },
+    {
+      "class_id": 7,
+      "xyxy": [
+        1108,
+        39,
+        1194,
+        205
+      ]
+    },
+    {
+      "class_id": 7,
+      "xyxy": [
+        1210,
+        39,
+        1295,
+        205
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        62,
+        258,
+        152,
+        389
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        165,
+        258,
+        250,
+        389
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        264,
+        258,
+        349,
+        389
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        364,
+        258,
+        444,
+        389
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        460,
+        258,
+        540,
+        389
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        556,
+        258,
+        634,
+        389
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        650,
+        258,
+        728,
+        389
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        745,
+        258,
+        821,
+        389
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        838,
+        258,
+        912,
+        389
+      ]
+    },
+    {
+      "class_id": 15,
+      "xyxy": [
+        931,
+        258,
+        1008,
+        389
+      ]
+    },
+    {
+      "class_id": 15,
+      "xyxy": [
+        1024,
+        258,
+        1098,
+        389
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        1114,
+        258,
+        1192,
+        389
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        1210,
+        258,
+        1282,
+        389
+      ]
+    },
+    {
+      "class_id": 40,
+      "xyxy": [
+        222,
+        452,
+        284,
+        573
+      ]
+    },
+    {
+      "class_id": 40,
+      "xyxy": [
+        299,
+        452,
+        373,
+        573
+      ]
+    },
+    {
+      "class_id": 44,
+      "xyxy": [
+        905,
+        628,
+        981,
+        755
+      ]
+    },
+    {
+      "class_id": 44,
+      "xyxy": [
+        998,
+        628,
+        1079,
+        755
+      ]
+    }
+  ],
+  "unsupported_products": [
+    {
+      "identity": "cocoa_pops_identity",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        912,
+        39,
+        992,
+        205
+      ]
+    },
+    {
+      "identity": "cocoa_pops_identity",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1007,
+        39,
+        1092,
+        205
+      ]
+    },
+    {
+      "identity": "oatmeal_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        83,
+        452,
+        146,
+        573
+      ]
+    },
+    {
+      "identity": "oatmeal_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        159,
+        452,
+        206,
+        573
+      ]
+    },
+    {
+      "identity": "oat_crisp",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        391,
+        452,
+        464,
+        573
+      ]
+    },
+    {
+      "identity": "oat_crisp",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        483,
+        452,
+        556,
+        573
+      ]
+    },
+    {
+      "identity": "honey_bunches_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        573,
+        452,
+        647,
+        573
+      ]
+    },
+    {
+      "identity": "honey_bunches_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        665,
+        452,
+        738,
+        573
+      ]
+    },
+    {
+      "identity": "cheerios_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        756,
+        452,
+        829,
+        573
+      ]
+    },
+    {
+      "identity": "cheerios_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        846,
+        452,
+        922,
+        573
+      ]
+    },
+    {
+      "identity": "honey_nut_cheerios",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        941,
+        452,
+        1011,
+        573
+      ]
+    },
+    {
+      "identity": "honey_nut_cheerios",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1028,
+        452,
+        1100,
+        573
+      ]
+    },
+    {
+      "identity": "cinnamon_toast_crunch",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1120,
+        452,
+        1189,
+        573
+      ]
+    },
+    {
+      "identity": "cinnamon_toast_crunch",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1210,
+        452,
+        1279,
+        573
+      ]
+    },
+    {
+      "identity": "weetabix_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        81,
+        628,
+        169,
+        755
+      ]
+    },
+    {
+      "identity": "weetabix_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        183,
+        628,
+        261,
+        755
+      ]
+    },
+    {
+      "identity": "oreo_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        276,
+        628,
+        357,
+        755
+      ]
+    },
+    {
+      "identity": "oreo_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        374,
+        628,
+        452,
+        755
+      ]
+    },
+    {
+      "identity": "nestum_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        470,
+        628,
+        540,
+        755
+      ]
+    },
+    {
+      "identity": "nestum_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        554,
+        628,
+        622,
+        755
+      ]
+    },
+    {
+      "identity": "nestum_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        637,
+        628,
+        703,
+        755
+      ]
+    },
+    {
+      "identity": "cap_koko",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        722,
+        628,
+        795,
+        755
+      ]
+    },
+    {
+      "identity": "cap_koko",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        812,
+        628,
+        886,
+        755
+      ]
+    },
+    {
+      "identity": "nature_valley_granola",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1095,
+        628,
+        1185,
+        755
+      ]
+    },
+    {
+      "identity": "nature_valley_granola",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1201,
+        628,
+        1273,
+        755
+      ]
+    }
+  ],
+  "source_sha256": "762a15f73092ab43842e6ed43bf56bb7e8798de9b349d9176323b54ea0c55318",
+  "reviewer": "AI visual review",
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "review_status": "reviewed_with_unresolved",
+  "full_image_training_allowed": false
+}

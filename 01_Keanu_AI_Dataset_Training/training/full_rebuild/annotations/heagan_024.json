@@ -1,0 +1,442 @@
+{
+  "image": "heagan_024.jpeg",
+  "reviewed": true,
+  "boxes": [
+    {
+      "class_id": 1,
+      "xyxy": [
+        72,
+        94,
+        134,
+        152
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        148,
+        94,
+        204,
+        152
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        220,
+        94,
+        274,
+        152
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        290,
+        27,
+        376,
+        157
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        393,
+        27,
+        474,
+        157
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        492,
+        27,
+        572,
+        157
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        591,
+        27,
+        669,
+        157
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        689,
+        27,
+        778,
+        157
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        799,
+        27,
+        888,
+        157
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        909,
+        27,
+        998,
+        157
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        1019,
+        27,
+        1109,
+        157
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        1131,
+        27,
+        1228,
+        157
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        1245,
+        27,
+        1343,
+        157
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        69,
+        207,
+        184,
+        367
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        203,
+        207,
+        307,
+        367
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        326,
+        207,
+        427,
+        367
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        447,
+        207,
+        549,
+        367
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        571,
+        207,
+        668,
+        367
+      ]
+    },
+    {
+      "class_id": 20,
+      "xyxy": [
+        690,
+        207,
+        787,
+        367
+      ]
+    },
+    {
+      "class_id": 20,
+      "xyxy": [
+        809,
+        207,
+        904,
+        367
+      ]
+    },
+    {
+      "class_id": 20,
+      "xyxy": [
+        930,
+        207,
+        1025,
+        367
+      ]
+    },
+    {
+      "class_id": 21,
+      "xyxy": [
+        1051,
+        207,
+        1142,
+        367
+      ]
+    },
+    {
+      "class_id": 21,
+      "xyxy": [
+        1167,
+        207,
+        1257,
+        367
+      ]
+    },
+    {
+      "class_id": 21,
+      "xyxy": [
+        1278,
+        207,
+        1343,
+        367
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        88,
+        420,
+        200,
+        558
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        220,
+        420,
+        321,
+        558
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        343,
+        420,
+        444,
+        558
+      ]
+    },
+    {
+      "class_id": 15,
+      "xyxy": [
+        466,
+        420,
+        553,
+        558
+      ]
+    },
+    {
+      "class_id": 15,
+      "xyxy": [
+        576,
+        420,
+        664,
+        558
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        689,
+        420,
+        783,
+        558
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        806,
+        420,
+        899,
+        558
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        923,
+        420,
+        1011,
+        558
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        1038,
+        420,
+        1126,
+        558
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        1151,
+        420,
+        1231,
+        558
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        1258,
+        420,
+        1337,
+        558
+      ]
+    },
+    {
+      "class_id": 11,
+      "xyxy": [
+        56,
+        617,
+        132,
+        749
+      ]
+    },
+    {
+      "class_id": 11,
+      "xyxy": [
+        150,
+        617,
+        220,
+        749
+      ]
+    },
+    {
+      "class_id": 40,
+      "xyxy": [
+        241,
+        617,
+        320,
+        749
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        563,
+        617,
+        666,
+        749
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        690,
+        617,
+        788,
+        749
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        814,
+        617,
+        905,
+        749
+      ]
+    }
+  ],
+  "unsupported_products": [
+    {
+      "identity": "granola_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        345,
+        617,
+        428,
+        749
+      ]
+    },
+    {
+      "identity": "granola_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        456,
+        617,
+        539,
+        749
+      ]
+    },
+    {
+      "identity": "oreo_brand_conflict",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        932,
+        617,
+        1018,
+        749
+      ]
+    },
+    {
+      "identity": "oreo_brand_conflict",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1044,
+        617,
+        1126,
+        749
+      ]
+    },
+    {
+      "identity": "weetabix_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1152,
+        617,
+        1239,
+        749
+      ]
+    },
+    {
+      "identity": "weetabix_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1259,
+        617,
+        1343,
+        749
+      ]
+    }
+  ],
+  "source_sha256": "c0189eece2dc01db4bfcc1004e3359bac7b88211de8346c581aa72b446ad6cd5",
+  "reviewer": "AI visual review",
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "review_status": "reviewed_with_unresolved",
+  "full_image_training_allowed": false
+}

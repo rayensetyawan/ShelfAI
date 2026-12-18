@@ -1,0 +1,22 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets / local settings
+.env
+
+# Ultralytics settings folder created at runtime
+.ultralytics/
+
+# Uploaded and temporary files
+uploads/
+temp/
+tmp/
+*.tmp
+
+# NOTE: models/best.pt (about 19 MB) is NOT ignored on purpose. Decide with the team
+# whether to commit it to Git, use Git LFS, or share it another way.

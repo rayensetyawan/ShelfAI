@@ -1,0 +1,52 @@
+source_catalog_id,sku_key,brand,train,val,test,training_support
+0,milo,Nestle,103,62,3,present
+1,honey_stars,Nestle,120,50,1,present
+2,froot_loops,Kellogg's,76,51,2,present
+3,corn_flakes,Kellogg's,74,35,3,present
+4,coco_pops,Kellogg's,62,52,0,present
+5,frosties,Kellogg's,69,15,0,present
+6,special_k,Kellogg's,27,39,0,present
+7,rice_krispies,Kellogg's,21,22,0,present
+8,koko_krunch,Nestle,94,61,2,present
+9,golden_grahams,Nestle,9,0,0,present
+10,fitness,Nestle,48,41,0,present
+11,quaker_instant,Quaker,9,0,0,present
+12,nestle_cheerios,Nestle,1,5,0,very_sparse
+13,fruity_pebbles,Post,6,0,0,present
+14,cocoa_pebbles,Post,4,0,0,very_sparse
+15,cookie_crisp,Nestle,61,24,0,present
+16,koko_krunch_strawberry,Nestle,5,0,1,present
+17,trix,Nestle,1,12,2,very_sparse
+18,coco_chex,Kellogg's,4,0,0,very_sparse
+19,unicorn_froot_loops,Kellogg's,1,0,0,very_sparse
+20,corn_flakes_honey_crunch,Kellogg's,19,0,0,present
+21,corn_flakes_strawberry,Kellogg's,9,0,0,present
+22,gold_honey_flakes,Nestle,14,0,1,present
+23,gold_corn_flakes,Nestle,4,22,1,very_sparse
+24,kitkat,Nestle,0,0,1,unsupported
+25,koko_krunch_duo,Nestle,2,12,1,very_sparse
+26,fitness_honey_almond,Nestle,0,10,0,unsupported
+27,corn_flakes_less_sugar,Nestle,0,25,0,unsupported
+28,special_k_red_berries,Kellogg's,1,4,0,very_sparse
+29,nestle_cheerios_5_grains,Nestle,0,5,0,unsupported
+30,quaker_oat_crunch,Quaker,0,3,0,unsupported
+31,post_honey_bunches_almonds,Post,3,3,0,very_sparse
+32,nestle_gofree,Nestle,0,3,0,unsupported
+33,nestle_corn_flakes,Nestle,4,5,0,very_sparse
+34,kelloggs_nutri_grain,Kellogg's,0,19,0,unsupported
+35,nestle_cheerios_whole_oats,Nestle,0,11,0,unsupported
+36,kelloggs_coco_loops,Kellogg's,2,0,0,very_sparse
+37,general_mills_cheerios,General Mills,2,0,0,very_sparse
+38,general_mills_honey_nut_cheerios,General Mills,1,0,0,very_sparse
+39,nature_valley_crunchy,Nature Valley,1,0,0,very_sparse
+40,quaker_rolled_oats,Quaker,12,0,0,present
+41,quaker_quick_cook,Quaker,1,0,0,very_sparse
+42,nestle_nestum_grains_more,Nestle,2,0,0,very_sparse
+43,kelloggs_crunchy_nut,Kellogg's,5,0,0,present
+44,lotus_corn_flakes,Lotus's,10,0,0,present
+45,post_oreo_os,Post,13,0,0,present
+46,general_mills_cinnamon_toast_crunch,General Mills,1,0,0,very_sparse
+47,nestle_chocapic,Nestle,1,0,0,very_sparse
+48,nestle_nesquik,Nestle,2,0,0,very_sparse
+49,kelloggs_raisin_bran,Kellogg's,1,0,0,very_sparse
+50,post_honey_bunches_roasted,Post,1,0,0,very_sparse

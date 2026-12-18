@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>ShelfAI — Retail Shelf Audit</title>
+<link rel="icon" href="data:,">
+<script>
+  /* Pick the first view before paint so "/" never flashes the dashboard (app.js route() takes over). */
+  document.documentElement.dataset.boot = ["", "#", "#landing"].includes(location.hash) ? "landing" : "app";
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400..700&family=Noto+Serif+SC:wght@400;500&display=swap">
+<link rel="stylesheet" href="web/styles.css">
+<link rel="stylesheet" href="web/dashboard-polish.css">
+<link rel="stylesheet" href="web/landing.css">
+<script src="web/landing-i18n.js" defer></script>
+<script src="web/landing.js" defer></script>
+<script src="web/logic.js" defer></script>
+<script src="web/app.js" defer></script>
+<script src="web/motion.bundle.js" defer></script>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-flash" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5M8 11h6M11 8v6"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v7h14v-7M10 20v-4h4v4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M9 16v-5M13 16V8M17 16v-3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <!-- Landing icons: paths copied from the installed lucide-react package (ISC licence). -->
+  <symbol id="l-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="l-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+  <symbol id="l-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="l-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+  <symbol id="l-file-spreadsheet" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></symbol>
+  <symbol id="l-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="l-store" viewBox="0 0 24 24"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></symbol>
+  <symbol id="l-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="l-scan-search" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></symbol>
+  <symbol id="l-chart-pie" viewBox="0 0 24 24"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></symbol>
+  <symbol id="l-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></symbol>
+  <symbol id="l-cloud-off" viewBox="0 0 24 24"><path d="M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057"/><path d="M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="l-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="l-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol>
+  <symbol id="l-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol>
+  <symbol id="l-braces" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></symbol>
+  <symbol id="l-scan-eye" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></symbol>
+  <symbol id="l-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol>
+  <symbol id="l-layout-template" viewBox="0 0 24 24"><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></symbol>
+  <symbol id="l-move" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="m15 19-3 3-3-3"/><path d="m19 9 3 3-3 3"/><path d="M2 12h20"/><path d="m5 9-3 3 3 3"/><path d="m9 5 3-3 3 3"/></symbol>
+  <symbol id="l-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
+  <symbol id="l-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+  <symbol id="l-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+  <symbol id="l-keyboard" viewBox="0 0 24 24"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></symbol>
+  <symbol id="l-upload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
+  <symbol id="l-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></symbol>
+  <symbol id="l-flashlight" viewBox="0 0 24 24"><path d="M12 13v1"/><path d="M17 2a1 1 0 0 1 1 1v4a3 3 0 0 1-.6 1.8l-.6.8A4 4 0 0 0 16 12v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a4 4 0 0 0-.8-2.4l-.6-.8A3 3 0 0 1 6 7V3a1 1 0 0 1 1-1z"/><path d="M6 6h12"/></symbol>
+  <symbol id="l-cpu" viewBox="0 0 24 24"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+<symbol id="l-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+  <symbol id="l-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+  <symbol id="l-scan-line" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <a class="logo" href="#landing" title="Back to the ShelfAI overview"><span class="logo-mark" aria-hidden="true"><svg><use href="#i-scan"/></svg></span><span>ShelfAI</span></a>
+    <nav aria-label="Main">
+      <a href="#home"><svg aria-hidden="true"><use href="#i-store"/></svg><span>Audits</span></a>
+      <a href="#scan"><svg aria-hidden="true"><use href="#i-camera"/></svg><span>Scan</span></a>
+      <a href="#analysis"><svg aria-hidden="true"><use href="#i-chart"/></svg><span>Analytics</span></a>
+    </nav>
+    <button class="btn wide" data-store title="Search or change store (Ctrl+K)"><span id="store-btn-name"></span><kbd>Ctrl K</kbd></button>
+    <span id="route" class="wide muted num" title="Stores audited today on your route" hidden></span>
+    <span id="sync" class="status" role="status" title="Server and upload status">Checking…</span>
+    <button id="theme" class="iconbtn" aria-label="Switch between light and dark mode" title="Light / dark"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+  </header>
+  <p id="toast" class="toast" role="alert" hidden></p>
+
+  <!-- Landing (default view). Styles: landing.css. Behaviour: landing.js. Text: landing-i18n.js. -->
+  <main id="landing" class="view landing-page" hidden>
+    <header class="lp-header">
+      <div class="lp-header-inner">
+        <a class="lp-logo" href="#landing" data-lp-top data-i18n-aria="nav.homeAria" aria-label="ShelfAI overview">
+          <span class="lp-logo-mark" aria-hidden="true"><svg><use href="#i-scan"/></svg></span><span>ShelfAI</span>
+        </a>
+        <div class="lp-links" role="navigation" data-i18n-aria="nav.sectionsAria" aria-label="Page sections">
+          <a href="#landing" data-lp-scroll="lp-problem" data-i18n="nav.problem">Problem</a>
+          <a href="#landing" data-lp-scroll="lp-how" data-i18n="nav.how">How it Works</a>
+          <a href="#landing" data-lp-scroll="lp-why" data-i18n="nav.why">Why ShelfAI</a>
+          <a href="#landing" data-lp-scroll="lp-stack" data-i18n="nav.stack">Tech Stack</a>
+        </div>
+        <div class="lp-header-actions">
+          <div class="lp-lang" role="group" data-i18n-aria="nav.langAria" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+            <button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+          </div>
+          <a class="lp-btn lp-btn-secondary lp-hide-sm" href="#home" data-i18n="cta.openDashboard">Open Dashboard</a>
+          <a class="lp-btn lp-btn-primary lp-nav-cta" href="#scan"><svg class="lp-nav-cta-icon" aria-hidden="true"><use href="#l-camera"/></svg><span class="lp-nav-cta-full" data-i18n="cta.startScanning">Start Scanning</span><span class="lp-nav-cta-short" data-i18n="cta.scanShort">Scan</span></a>
+          <button class="lp-menu-btn" type="button" aria-expanded="false" aria-controls="lp-menu" data-i18n-aria="nav.menuOpen" aria-label="Open menu">
+            <svg class="lp-icon-open" aria-hidden="true"><use href="#l-menu"/></svg><svg class="lp-icon-close" aria-hidden="true"><use href="#l-x"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="lp-menu" class="lp-menu" hidden>
+        <a href="#landing" data-lp-scroll="lp-problem" data-i18n="nav.problem">Problem</a>
+        <a href="#landing" data-lp-scroll="lp-how" data-i18n="nav.how">How it Works</a>
+        <a href="#landing" data-lp-scroll="lp-why" data-i18n="nav.why">Why ShelfAI</a>
+        <a href="#landing" data-lp-scroll="lp-stack" data-i18n="nav.stack">Tech Stack</a>
+        <div class="lp-menu-actions">
+          <a class="lp-btn lp-btn-secondary" href="#home" data-i18n="cta.openDashboard">Open Dashboard</a>
+          <a class="lp-btn lp-btn-primary" href="#scan" data-i18n="cta.startScanning">Start Scanning</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. Hero: typed headline and interactive vector shelf demo -->
+    <section class="lp-hero" aria-labelledby="lp-title">
+      <div class="lp-frame lp-hero-copy">
+        <div class="lp-hero-stack" data-lp-copy>
+          <p class="lp-badge" data-lp-hero>
+            <span class="lp-badge-icon" aria-hidden="true"><svg><use href="#l-sparkles"/></svg></span>
+            <span data-i18n="hero.badge">Smart Retail Shelf Intelligence</span>
+          </p>
+          <h1 id="lp-title" class="lp-h1" data-lp-hero>
+            <span class="lp-sr" data-i18n="hero.title">Audit cereal shelves in seconds.</span>
+            <span class="lp-h1-visual" aria-hidden="true"><span data-i18n="hero.titleA">Audit cereal shelves</span><span class="lp-gap"> </span><span class="lp-type" data-lp-type>in seconds.</span></span>
+          </h1>
+          <p class="lp-lead" data-lp-hero data-i18n="hero.subtitle">Turn a single front-on aisle photo into verified product facings, brand Share of Shelf, and confidence-scored retail audits.</p>
+          <div class="lp-cta-row" data-lp-hero>
+            <a class="lp-btn lp-btn-primary lp-btn-lg" href="#home"><span data-i18n="cta.openDashboard">Open Dashboard</span><svg aria-hidden="true"><use href="#l-arrow-right"/></svg></a>
+            <a class="lp-btn lp-btn-secondary lp-btn-lg" href="#scan"><svg aria-hidden="true"><use href="#l-camera"/></svg><span data-i18n="cta.tryCamera">Try Live Camera</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lp-demo-band">
+        <div class="lp-frame lp-demo-frame">
+          <div class="lp-demo" data-i18n-aria="demo.aria" aria-label="Interactive detection demo" role="region">
+            <div class="lp-window lp-demo-main" data-lp-demo-main>
+              <div class="lp-window-bar">
+                <span class="lp-traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="lp-window-title"><svg aria-hidden="true"><use href="#l-store"/></svg><span data-i18n="demo.aisle">Aisle 4: Breakfast Cereals</span></span>
+                <a class="lp-btn lp-btn-primary lp-btn-sm lp-scan-cta" href="#home"><span data-i18n="demo.scanCta">Scan a Shelf</span><svg aria-hidden="true"><use href="#l-arrow-right"/></svg></a>
+              </div>
+              <div class="lp-demo-toolbar">
+                <div class="lp-chips" role="group" data-i18n-aria="demo.filterAria" aria-label="Filter boxes by brand">
+                  <button type="button" class="lp-chip" data-brand="all" aria-pressed="true"><span data-i18n="demo.all">All</span><b class="lp-chip-count" data-count="all">12</b></button>
+                  <button type="button" class="lp-chip" data-brand="Nestle" aria-pressed="false" style="--c:#D64545"><i class="lp-swatch" aria-hidden="true"></i>Nestlé<b class="lp-chip-count" data-count="Nestle">4</b></button>
+                  <button type="button" class="lp-chip" data-brand="Kellogg's" aria-pressed="false" style="--c:#2F6FED"><i class="lp-swatch" aria-hidden="true"></i>Kellogg's<b class="lp-chip-count" data-count="Kellogg's">5</b></button>
+                  <button type="button" class="lp-chip" data-brand="Post" aria-pressed="false" style="--c:#E08A00"><i class="lp-swatch" aria-hidden="true"></i>Post<b class="lp-chip-count" data-count="Post">3</b></button>
+                </div>
+                <div class="lp-seg" role="group" data-i18n-aria="demo.modeAria" aria-label="Overlay mode">
+                  <button type="button" data-mode="boxes" aria-pressed="true" data-i18n="demo.boxes">Boxes</button>
+                  <button type="button" data-mode="scores" aria-pressed="false" data-i18n="demo.scores">Scores</button>
+                </div>
+              </div>
+              <div class="lp-canvas" id="lp-canvas">
+                <!-- Vector shelf: fixtures here, product boxes drawn by landing.js from the same data as the detections. -->
+                <svg class="lp-shelf" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="lp-shelf-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F9FC"/><stop offset="1" stop-color="#E9EEF5"/></linearGradient>
+                    <linearGradient id="lp-shelf-board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4E9F0"/><stop offset="1" stop-color="#CDD5E0"/></linearGradient>
+                  </defs>
+                  <rect width="1200" height="720" fill="#F3F5F9"/>
+                  <rect x="64" y="28" width="1072" height="640" rx="6" fill="url(#lp-shelf-back)"/>
+                  <rect x="46" y="20" width="18" height="676" rx="3" fill="#D6DDE7"/>
+                  <rect x="1136" y="20" width="18" height="676" rx="3" fill="#D6DDE7"/>
+                  <g id="lp-shelf-products"></g>
+                  <rect x="46" y="330" width="1108" height="16" fill="url(#lp-shelf-board)"/>
+                  <rect x="46" y="346" width="1108" height="12" fill="#C3CCD8"/>
+                  <rect x="46" y="640" width="1108" height="16" fill="url(#lp-shelf-board)"/>
+                  <rect x="46" y="656" width="1108" height="12" fill="#C3CCD8"/>
+                  <g fill="#FFFFFF"><rect x="170" y="347" width="50" height="10" rx="2"/><rect x="500" y="347" width="50" height="10" rx="2"/><rect x="820" y="347" width="50" height="10" rx="2"/><rect x="180" y="657" width="50" height="10" rx="2"/><rect x="510" y="657" width="50" height="10" rx="2"/><rect x="830" y="657" width="50" height="10" rx="2"/></g>
+                  <rect x="0" y="696" width="1200" height="24" fill="#E6EBF2"/>
+                </svg>
+                <div class="lp-sweep" aria-hidden="true"><span class="lp-sweep-beam"></span></div>
+                <svg class="lp-boxes" id="lp-boxes" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid meet" role="group" data-i18n-aria="demo.boxesAria" aria-label="Detected products"></svg>
+              </div>
+              <div class="lp-readout">
+                <span id="lp-readout" class="lp-readout-text" aria-live="polite" data-i18n="demo.hint">Tap a box to inspect SKU and confidence</span>
+                <span class="lp-source" data-i18n="demo.source">Illustrative shelf. Share of Shelf is calculated from the boxes shown.</span>
+              </div>
+            </div>
+
+            <div class="lp-float lp-float-mini" data-lp-float-wrap data-from-x="-40" data-from-y="-16" data-lp-parallax="-14">
+              <div class="lp-window lp-mini" data-lp-float="mini" role="group" aria-labelledby="lp-mini-title">
+                <span class="lp-mini-icon" aria-hidden="true"><svg><use href="#l-camera"/></svg></span>
+                <span class="lp-mini-text"><b id="lp-mini-title" data-i18n="demo.capturedTitle">Shelf photo captured</b><span data-i18n="demo.capturedSub">Demo Store, Aisle 4</span></span>
+                <svg class="lp-mini-check" aria-hidden="true"><use href="#l-circle-check"/></svg>
+              </div>
+            </div>
+
+            <div class="lp-float lp-float-left" data-lp-float-wrap data-from-x="-56" data-from-y="28" data-lp-parallax="-28">
+              <div class="lp-window lp-window-dark lp-telemetry" data-lp-float="left" role="group" aria-labelledby="lp-tele-title">
+                <div class="lp-window-bar lp-window-bar-dark">
+                  <span class="lp-live-dot" aria-hidden="true"></span>
+                  <span class="lp-window-title" id="lp-tele-title"><span data-i18n="tele.title">Live Shelf Analysis</span></span>
+                  <svg class="lp-tele-icon" aria-hidden="true"><use href="#l-scan-line"/></svg>
+                </div>
+                <ul class="lp-live">
+                  <li><svg aria-hidden="true"><use href="#l-circle-check"/></svg><span data-i18n="tele.facings">Instant facing count</span><b id="lp-live-facings" class="lp-num">12</b></li>
+                  <li><svg aria-hidden="true"><use href="#l-circle-check"/></svg><span data-i18n="tele.sos">Auto Share of Shelf</span><b id="lp-live-brands" class="lp-num">3 brands</b></li>
+                  <li><svg aria-hidden="true"><use href="#l-circle-check"/></svg><span data-i18n="tele.check">Confidence check</span><b id="lp-live-avg" class="lp-num">Avg 81%</b></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="lp-float lp-float-right" data-lp-float-wrap data-from-x="56" data-from-y="20" data-lp-parallax="-56">
+              <div class="lp-window lp-sos" data-lp-float="right" role="group" aria-labelledby="lp-sos-title">
+                <div class="lp-sos-head">
+                  <h2 id="lp-sos-title" data-i18n="sos.title">Share of Shelf</h2>
+                  <span id="lp-sos-status" class="lp-status lp-status-good" data-i18n="sos.high">High confidence</span>
+                </div>
+                <div class="lp-sos-total">
+                  <strong id="lp-sos-total" class="lp-num">12</strong>
+                  <span><span id="lp-sos-label" data-i18n="sos.total">Total facings</span><span id="lp-sos-avg" class="lp-sos-avg">Avg confidence 81%</span></span>
+                </div>
+                <ul class="lp-sos-rows" id="lp-sos-rows">
+                  <li data-brand="Nestle" style="--c:#D64545"><span class="lp-sos-name">Nestlé</span><span class="lp-num lp-sos-pct">33.3%</span><span class="lp-sos-bar"><i></i></span></li>
+                  <li data-brand="Kellogg's" style="--c:#2F6FED"><span class="lp-sos-name">Kellogg's</span><span class="lp-num lp-sos-pct">41.7%</span><span class="lp-sos-bar"><i></i></span></li>
+                  <li data-brand="Post" style="--c:#E08A00"><span class="lp-sos-name">Post</span><span class="lp-num lp-sos-pct">25%</span><span class="lp-sos-bar"><i></i></span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Problem statement (dark): bordered flag, scroll-lit quote, pain cards -->
+    <section id="lp-problem" class="lp-section lp-dark lp-problem" aria-labelledby="lp-problem-title">
+      <div class="lp-frame lp-problem-inner">
+        <p class="lp-flag" data-lp-reveal><span class="lp-flag-dot" aria-hidden="true"></span><span data-i18n="problem.pill">The Problem</span></p>
+        <h2 id="lp-problem-title" class="lp-quote">
+          <span class="lp-sr" data-i18n="problem.quote">Manual shelf audits are slow, inconsistent, and invisible by the time spreadsheets reach headquarters.</span>
+          <span class="lp-words" data-lp-words="problem.quote" aria-hidden="true">Manual shelf audits are slow, inconsistent, and invisible by the time spreadsheets reach headquarters.</span>
+        </h2>
+        <ul class="lp-pains" data-lp-stagger>
+          <li>
+            <span class="lp-pain-icon"><svg aria-hidden="true"><use href="#l-clipboard-list"/></svg></span>
+            <h3 data-i18n="problem.p1t">Miscounted facings</h3>
+            <p data-i18n="problem.p1d">Counting boxes by hand drifts between auditors, so the same bay returns different numbers.</p>
+          </li>
+          <li>
+            <span class="lp-pain-icon"><svg aria-hidden="true"><use href="#l-file-spreadsheet"/></svg></span>
+            <h3 data-i18n="problem.p2t">Unverified Share of Shelf</h3>
+            <p data-i18n="problem.p2d">SOS lands in spreadsheets with no photo or box-level evidence behind it.</p>
+          </li>
+          <li>
+            <span class="lp-pain-icon"><svg aria-hidden="true"><use href="#l-wifi-off"/></svg></span>
+            <h3 data-i18n="problem.p3t">Lost field photos</h3>
+            <p data-i18n="problem.p3d">Weak signal in store aisles drops uploads before the photo ever reaches a report.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. How it works -->
+    <section id="lp-how" class="lp-section lp-how" aria-labelledby="lp-how-title">
+      <div class="lp-frame lp-how-head" data-lp-stagger>
+        <p class="lp-pill" data-i18n="how.eyebrow">How it works</p>
+        <h2 id="lp-how-title" class="lp-h2"><span data-i18n="how.titleA">From one photo to a verified audit.</span> <span class="lp-muted" data-i18n="how.titleB">Four steps from aisle to report.</span></h2>
+      </div>
+      <div class="lp-frame lp-split">
+        <div class="lp-steps" data-lp-stagger role="tablist" aria-orientation="vertical" data-i18n-aria="how.tabsAria" aria-label="How ShelfAI works">
+          <span class="lp-step-bar" aria-hidden="true"></span>
+          <button type="button" class="lp-step" role="tab" id="lp-tab-0" aria-controls="lp-panel-0" aria-selected="true" tabindex="0">
+            <span class="lp-step-num">01</span>
+            <span class="lp-step-body"><span class="lp-step-title" data-i18n="how.s1t">Set store and cereal aisle</span><span class="lp-step-desc" data-i18n="how.s1d">Choose the region, store code and aisle: Aisle 4 cereals, the endcap promo or oats. Press Ctrl+K to switch stores.</span></span>
+          </button>
+          <button type="button" class="lp-step" role="tab" id="lp-tab-1" aria-controls="lp-panel-1" aria-selected="false" tabindex="-1">
+            <span class="lp-step-num">02</span>
+            <span class="lp-step-body"><span class="lp-step-title" data-i18n="how.s2t">Capture or upload a bay photo</span><span class="lp-step-desc" data-i18n="how.s2d">Shoot with the rear camera (1920 px ideal, flash and zoom) or drop a JPEG or PNG up to 10 MB. Offline captures queue in localStorage.</span></span>
+          </button>
+          <button type="button" class="lp-step" role="tab" id="lp-tab-2" aria-controls="lp-panel-2" aria-selected="false" tabindex="-1">
+            <span class="lp-step-num">03</span>
+            <span class="lp-step-body"><span class="lp-step-title" data-i18n="how.s3t">Detect SKUs with YOLO11s</span><span class="lp-step-desc" data-i18n="how.s3d">FastAPI /analyze runs the 43-class cereal detector and returns pixel and normalized boxes plus SKU counts. Tune the threshold from 5% to 95%.</span></span>
+          </button>
+          <button type="button" class="lp-step" role="tab" id="lp-tab-3" aria-controls="lp-panel-3" aria-selected="false" tabindex="-1">
+            <span class="lp-step-num">04</span>
+            <span class="lp-step-body"><span class="lp-step-title" data-i18n="how.s4t">Review Share of Shelf and print</span><span class="lp-step-desc" data-i18n="how.s4d">Filter boxes by brand, check facing-weighted confidence (under 60% is flagged Needs review), compare SOS with the last audit and print a report.</span></span>
+          </button>
+        </div>
+
+        <div class="lp-stage" data-lp-reveal>
+          <!-- Step 1: store and aisle -->
+          <div class="lp-panel" role="tabpanel" id="lp-panel-0" aria-labelledby="lp-tab-0" tabindex="0">
+            <div class="lp-mock lp-mock-store">
+              <div class="lp-mock-head"><svg aria-hidden="true"><use href="#l-store"/></svg><b data-i18n="mock.storeTitle">Store details</b><span class="lp-kbd"><svg aria-hidden="true"><use href="#l-keyboard"/></svg>Ctrl K<span class="lp-kbd-label" data-i18n="mock.switchStore">Switch store</span></span></div>
+              <div class="lp-field"><span class="lp-field-label" data-i18n="mock.storeName">Store name</span><span class="lp-field-value" data-i18n="mock.storeNameVal">Demo Store</span></div>
+              <div class="lp-field-row">
+                <div class="lp-field"><span class="lp-field-label" data-i18n="mock.storeCode">Store code</span><span class="lp-field-value lp-num">#0142</span></div>
+                <div class="lp-field"><span class="lp-field-label" data-i18n="mock.region">Region</span><span class="lp-field-value" data-i18n="mock.regionVal">Central region</span></div>
+              </div>
+              <div class="lp-field">
+                <span class="lp-field-label" data-i18n="mock.aisle">Aisle</span>
+                <ul class="lp-options">
+                  <li aria-current="true" data-i18n="demo.aisle">Aisle 4: Breakfast Cereals</li>
+                  <li data-i18n="mock.aisle2">Aisle 4 Endcap Promo</li>
+                  <li data-i18n="mock.aisle3">Aisle 5: Cereals &amp; Oats</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: capture -->
+          <div class="lp-panel" role="tabpanel" id="lp-panel-1" aria-labelledby="lp-tab-1" tabindex="0" hidden>
+            <div class="lp-mock lp-mock-capture">
+              <div class="lp-viewfinder">
+                <img src="web/assets/hero-shelf-sample.jpg" width="1200" height="900" alt="" loading="lazy" decoding="async">
+                <span class="lp-corner lp-c1"></span><span class="lp-corner lp-c2"></span><span class="lp-corner lp-c3"></span><span class="lp-corner lp-c4"></span>
+                <span class="lp-vf-zoom"><svg aria-hidden="true"><use href="#l-zoom-in"/></svg><span data-i18n="mock.zoom">Zoom</span></span>
+              </div>
+              <div class="lp-capture-controls">
+                <span class="lp-mini-chip"><svg aria-hidden="true"><use href="#l-upload"/></svg><span data-i18n="mock.gallery">Gallery</span></span>
+                <span class="lp-shutter" role="img" data-i18n-aria="mock.shutterAria" aria-label="Shutter"></span>
+                <span class="lp-mini-chip"><svg aria-hidden="true"><use href="#l-flashlight"/></svg><span data-i18n="mock.flash">Flash</span></span>
+              </div>
+              <div class="lp-queue"><span class="lp-queue-dot" aria-hidden="true"></span><span data-i18n="mock.queue">1 capture waiting to upload</span><span class="lp-queue-btn" data-i18n="mock.retry">Retry now</span></div>
+              <p class="lp-mock-note" data-i18n="mock.fileRule">JPEG or PNG up to 10 MB</p>
+            </div>
+          </div>
+
+          <!-- Step 3: detection -->
+          <div class="lp-panel" role="tabpanel" id="lp-panel-2" aria-labelledby="lp-tab-2" tabindex="0" hidden>
+            <div class="lp-mock lp-mock-detect">
+              <div class="lp-mini-canvas">
+                <img src="web/assets/hero-shelf-sample.jpg" width="1200" height="900" alt="" loading="lazy" decoding="async">
+                <svg class="lp-mini-boxes" viewBox="0 0 1200 900" aria-hidden="true"></svg>
+              </div>
+              <div class="lp-code">
+                <div class="lp-code-head"><code>POST /analyze</code><span data-i18n="mock.response">Response, one detection</span></div>
+<pre><code>{
+  "sku_key": "froot_loops",
+  "brand": "Kellogg's",
+  "confidence": 0.7985,
+  "bbox_norm": {
+    "x1": 0.634048, "y1": 0.064339,
+    "x2": 0.851992, "y2": 0.500073
+  },
+  "counted": true
+}</code></pre>
+              </div>
+              <div class="lp-range" aria-hidden="true"><span class="lp-range-track"><i></i></span><span class="lp-range-label lp-num" data-i18n="mock.thresholdRange">Threshold 5% to 95%</span></div>
+            </div>
+          </div>
+
+          <!-- Step 4: review and report -->
+          <div class="lp-panel" role="tabpanel" id="lp-panel-3" aria-labelledby="lp-tab-3" tabindex="0" hidden>
+            <div class="lp-mock lp-mock-review">
+              <div class="lp-mock-head"><svg aria-hidden="true"><use href="#l-chart-pie"/></svg><b data-i18n="sos.title">Share of Shelf</b><span class="lp-status lp-status-warn" data-i18n="sos.review">Needs review</span></div>
+              <div class="lp-donut-row">
+                <svg class="lp-donut" viewBox="0 0 120 120" role="img" data-i18n-aria="mock.chartAria" aria-label="Share of Shelf at 35% threshold: Kellogg's 66.7%, Nestlé 33.3%">
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#EEF1F6" stroke-width="16"/>
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#2F6FED" stroke-width="16" pathLength="100" stroke-dasharray="66.67 100" transform="rotate(-90 60 60)"/>
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#D64545" stroke-width="16" pathLength="100" stroke-dasharray="33.33 100" stroke-dashoffset="-66.67" transform="rotate(-90 60 60)"/>
+                  <text x="60" y="58" text-anchor="middle" class="lp-donut-num">6</text>
+                  <text x="60" y="74" text-anchor="middle" class="lp-donut-label" data-i18n="mock.facings">facings</text>
+                </svg>
+                <ul class="lp-legend">
+                  <li style="--c:#2F6FED"><i aria-hidden="true"></i>Kellogg's<b class="lp-num">66.7%</b></li>
+                  <li style="--c:#D64545"><i aria-hidden="true"></i>Nestlé<b class="lp-num">33.3%</b></li>
+                  <li style="--c:#E08A00"><i aria-hidden="true"></i>Post<b class="lp-num">0%</b></li>
+                </ul>
+              </div>
+              <p class="lp-review-note" data-i18n="mock.reviewNote">Avg confidence 56% is under 60%</p>
+              <span class="lp-mini-chip lp-mini-chip-wide"><svg aria-hidden="true"><use href="#l-printer"/></svg><span data-i18n="mock.report">Report</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Why ShelfAI (dark): blur-to-sharp headline over a luminous horizon arc -->
+    <section id="lp-why" class="lp-section lp-dark lp-why" aria-labelledby="lp-why-title">
+      <div class="lp-frame lp-why-head">
+        <p class="lp-kicker" data-lp-reveal data-i18n="nav.why">Why ShelfAI</p>
+        <h2 id="lp-why-title" class="lp-why-title" data-lp-focus data-i18n="why.title">Built for real retail aisles.</h2>
+        <p class="lp-why-lead" data-lp-reveal data-i18n="why.lead">Every number on the report traces back to a box on the photo.</p>
+        <div class="lp-horizon" aria-hidden="true">
+          <svg class="lp-arc" viewBox="0 -180 1600 600" preserveAspectRatio="xMidYMax slice">
+            <defs>
+              <linearGradient id="lp-arc-stroke" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1600" y2="0">
+                <stop offset="0" stop-color="#FF6A13" stop-opacity="0"/>
+                <stop offset=".1" stop-color="#FF6A13"/>
+                <stop offset=".27" stop-color="#FFA43A"/>
+                <stop offset=".42" stop-color="#FFD98C"/>
+                <stop offset=".5" stop-color="#FFF6E3"/>
+                <stop offset=".6" stop-color="#9FE8FF"/>
+                <stop offset=".72" stop-color="#38BDF8"/>
+                <stop offset=".84" stop-color="#3D6BFF"/>
+                <stop offset=".92" stop-color="#2347D6"/>
+                <stop offset="1" stop-color="#2347D6" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="lp-arc-planet" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#141A2A"/>
+                <stop offset=".35" stop-color="#0D1119"/>
+                <stop offset="1" stop-color="#0B0D12"/>
+              </linearGradient>
+              <radialGradient id="lp-arc-bloom-warm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFB45C" stop-opacity=".55"/><stop offset="1" stop-color="#FFB45C" stop-opacity="0"/></radialGradient>
+              <radialGradient id="lp-arc-bloom-core" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF1D6" stop-opacity=".5"/><stop offset="1" stop-color="#FFF1D6" stop-opacity="0"/></radialGradient>
+              <radialGradient id="lp-arc-bloom-cool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3D7BFF" stop-opacity=".6"/><stop offset="1" stop-color="#3D7BFF" stop-opacity="0"/></radialGradient>
+              <linearGradient id="lp-arc-reveal-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+              <filter id="lp-arc-blur-xl" filterUnits="userSpaceOnUse" x="-300" y="-300" width="2200" height="1100"><feGaussianBlur stdDeviation="34"/></filter>
+              <filter id="lp-arc-blur-md" filterUnits="userSpaceOnUse" x="-300" y="-300" width="2200" height="1100"><feGaussianBlur stdDeviation="9"/></filter>
+              <filter id="lp-arc-blur-sm" filterUnits="userSpaceOnUse" x="-300" y="-300" width="2200" height="1100"><feGaussianBlur stdDeviation="2.5"/></filter>
+              <mask id="lp-arc-mask" maskUnits="userSpaceOnUse" x="-300" y="-300" width="2200" height="1100">
+                <rect class="lp-arc-reveal" x="-200" y="-300" width="2400" height="1100" fill="url(#lp-arc-reveal-fill)"/>
+              </mask>
+            </defs>
+            <g class="lp-arc-glow" mask="url(#lp-arc-mask)">
+              <ellipse cx="560" cy="250" rx="420" ry="190" fill="url(#lp-arc-bloom-warm)" filter="url(#lp-arc-blur-xl)"/>
+              <ellipse cx="800" cy="190" rx="460" ry="170" fill="url(#lp-arc-bloom-core)" filter="url(#lp-arc-blur-xl)"/>
+              <ellipse cx="1060" cy="250" rx="420" ry="190" fill="url(#lp-arc-bloom-cool)" filter="url(#lp-arc-blur-xl)"/>
+            </g>
+            <path d="M7 420A1340 1340 0 0 1 1593 420Z" fill="url(#lp-arc-planet)" stroke="none"/>
+            <g mask="url(#lp-arc-mask)" fill="none" stroke="url(#lp-arc-stroke)" stroke-linecap="round">
+              <path class="lp-arc-bloom" d="M7 420A1340 1340 0 0 1 1593 420" stroke-width="46" opacity=".5" filter="url(#lp-arc-blur-xl)"/>
+              <path d="M7 420A1340 1340 0 0 1 1593 420" stroke-width="16" opacity=".85" filter="url(#lp-arc-blur-md)"/>
+              <path d="M7 420A1340 1340 0 0 1 1593 420" stroke-width="5" filter="url(#lp-arc-blur-sm)"/>
+              <path d="M7 420A1340 1340 0 0 1 1593 420" stroke-width="2.4"/>
+              <path class="lp-arc-shimmer" d="M7 420A1340 1340 0 0 1 1593 420" pathLength="1" stroke="#FFFFFF" stroke-width="4" filter="url(#lp-arc-blur-sm)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="lp-frame">
+        <ul class="lp-pillars" data-lp-stagger>
+          <li><svg aria-hidden="true"><use href="#l-ruler"/></svg><h3 data-i18n="why.p1t">Consistent SOS math</h3><p data-i18n="why.p1d">One formula for every audit: brand facings ÷ total facings × 100, across Nestlé, Kellogg's and Post.</p></li>
+          <li><svg aria-hidden="true"><use href="#l-cloud-off"/></svg><h3 data-i18n="why.p2t">Offline-resilient capture</h3><p data-i18n="why.p2d">Failed uploads wait in shelfai.queue and retry on reconnect or every 30 seconds.</p></li>
+          <li><svg aria-hidden="true"><use href="#l-eye"/></svg><h3 data-i18n="why.p3t">Human in the loop</h3><p data-i18n="why.p3d">Move the confidence slider (35, 50 or 75% presets), inspect every box, and see audits under 60% flagged for review.</p></li>
+          <li><svg aria-hidden="true"><use href="#l-flask-conical"/></svg><h3 data-i18n="why.p4t">Honest benchmarks</h3><p data-i18n="why.p4d">The YOLO11s model is experimental. On 25 validation images: 0.81 SKU F1, 0.82 localization recall, 5.6 pp brand SOS error.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Tech stack (dark): seamless right-to-left marquee of glass tiles (landing.js clones the track) -->
+    <section id="lp-stack" class="lp-section lp-dark lp-stack" aria-labelledby="lp-stack-title">
+      <div class="lp-frame lp-stack-head" data-lp-stagger>
+        <h2 id="lp-stack-title" class="lp-h2"><span data-i18n="stack.titleA">Built with a lean, transparent stack.</span> <span class="lp-muted" data-i18n="stack.titleB">Eight tools, each with one job.</span></h2>
+      </div>
+      <div class="lp-marquee" data-lp-marquee data-lp-reveal>
+        <div class="lp-marquee-inner">
+          <ul class="lp-marquee-track">
+            <li class="lp-tool"><span class="lp-tool-tile"><svg aria-hidden="true"><use href="#l-server"/></svg></span><span class="lp-tool-name">FastAPI</span><span class="lp-tool-tip" data-i18n="stack.fastapi">REST API (/health, /classes, /detect, /analyze) and static file serving</span></li>
+            <li class="lp-tool"><span class="lp-tool-tile"><svg aria-hidden="true"><use href="#l-braces"/></svg></span><span class="lp-tool-name">Python &amp; Pydantic</span><span class="lp-tool-tip" data-i18n="stack.python">Inference pipeline and strict payload validation</span></li>
+            <li class="lp-tool"><span class="lp-tool-tile"><svg aria-hidden="true"><use href="#l-scan-eye"/></svg></span><span class="lp-tool-name">Ultralytics YOLO11s</span><span class="lp-tool-tip" data-i18n="stack.yolo">43-class cereal SKU detection at imgsz 800</span></li>
+            <li class="lp-tool"><span class="lp-tool-tile"><svg aria-hidden="true"><use href="#l-code-xml"/></svg></span><span class="lp-tool-name" data-i18n="stack.jsName">Vanilla JavaScript</span><span class="lp-tool-tip" data-i18n="stack.js">Zero-framework SPA router and audit state</span></li>
+            <li class="lp-tool"><span class="lp-tool-tile"><svg aria-hidden="true"><use href="#l-layout-template"/></svg></span><span class="lp-tool-name">HTML5, CSS3 &amp; SVG</span><span class="lp-tool-tip" data-i18n="stack.html">Responsive UI, SVG box overlays and print reports</span></li>
+            <li class="lp-tool"><span class="lp-tool-tile"><svg aria-hidden="true"><use href="#l-move"/></svg></span><span class="lp-tool-name">Motion</span><span class="lp-tool-tip" data-i18n="stack.motion">View transitions and scroll-linked animation</span></li>
+            <li class="lp-tool"><span class="lp-tool-tile"><svg aria-hidden="true"><use href="#l-package"/></svg></span><span class="lp-tool-name">esbuild</span><span class="lp-tool-tip" data-i18n="stack.esbuild">Bundles motion.bundle.js as a fast IIFE</span></li>
+            <li class="lp-tool"><span class="lp-tool-tile"><svg aria-hidden="true"><use href="#l-database"/></svg></span><span class="lp-tool-name">WebRTC &amp; localStorage</span><span class="lp-tool-tip" data-i18n="stack.webrtc">Live rear camera capture and the offline upload queue</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Final CTA and footer -->
+    <section class="lp-section lp-dark lp-final" aria-labelledby="lp-final-title">
+      <div class="lp-frame lp-final-inner" data-lp-stagger>
+        <h2 id="lp-final-title" class="lp-final-title" data-i18n="final.title">Audit your next cereal aisle in seconds.</h2>
+        <p class="lp-final-sub" data-i18n="final.sub">Open the dashboard on a phone or laptop. The FastAPI server does the rest.</p>
+        <div class="lp-cta-row">
+          <a class="lp-btn lp-btn-light lp-btn-lg" href="#home"><span data-i18n="cta.openDashboard">Open Dashboard</span><svg aria-hidden="true"><use href="#l-arrow-right"/></svg></a>
+          <a class="lp-btn lp-btn-ghost-dark lp-btn-lg" href="#scan"><svg aria-hidden="true"><use href="#l-camera"/></svg><span data-i18n="cta.startScanning">Start Scanning</span></a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="lp-footer lp-dark">
+      <div class="lp-frame lp-footer-grid" data-lp-stagger>
+        <div class="lp-footer-brand">
+          <a class="lp-logo lp-logo-dark" href="#landing" data-lp-top data-i18n-aria="nav.homeAria" aria-label="ShelfAI overview"><span class="lp-logo-mark" aria-hidden="true"><svg><use href="#i-scan"/></svg></span><span>ShelfAI</span></a>
+          <p data-i18n="footer.desc">An academic and portfolio project: a breakfast cereal shelf audit system that turns aisle photos into facings and Share of Shelf.</p>
+        </div>
+        <div>
+          <h3 data-i18n="footer.product">Product</h3>
+          <ul>
+            <li><a href="#home" data-i18n="footer.audits">Audits Dashboard</a></li>
+            <li><a href="#scan" data-i18n="footer.scanner">Camera Scanner</a></li>
+            <li><a href="#analysis" data-i18n="footer.analytics">Analytics View</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-i18n="footer.page">On this page</h3>
+          <ul>
+            <li><a href="#landing" data-lp-scroll="lp-problem" data-i18n="nav.problem">Problem</a></li>
+            <li><a href="#landing" data-lp-scroll="lp-how" data-i18n="nav.how">How it Works</a></li>
+            <li><a href="#landing" data-lp-scroll="lp-why" data-i18n="nav.why">Why ShelfAI</a></li>
+            <li><a href="#landing" data-lp-scroll="lp-stack" data-i18n="nav.stack">Tech Stack</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-i18n="footer.brands">Supported brands</h3>
+          <ul class="lp-brand-list">
+            <li style="--c:#D64545"><i aria-hidden="true"></i>Nestlé</li>
+            <li style="--c:#2F6FED"><i aria-hidden="true"></i>Kellogg's</li>
+            <li style="--c:#E08A00"><i aria-hidden="true"></i>Post</li>
+            <li style="--c:#64748B"><i aria-hidden="true"></i><span data-i18n="footer.other">Other cereals</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="lp-frame lp-footer-base">
+        <span data-i18n="footer.system">Breakfast Cereal Shelf Audit System</span>
+        <span data-i18n="footer.status">Model status: experimental, not approved for production use.</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Home -->
+  <main id="home" class="view">
+    <header class="page-head">
+      <div>
+        <h1><svg class="title-icon" aria-hidden="true"><use href="#i-store"/></svg>Shelf Audits</h1>
+        <p class="subline" id="home-sub">Verify product facings and Share of Shelf from a front-on bay photo.</p>
+      </div>
+      <div class="model-pill" id="model-badge" hidden>
+        <svg aria-hidden="true"><use href="#i-shield"/></svg>
+        <span id="model">Checking model…</span>
+      </div>
+    </header>
+
+    <div class="context">
+      <ol class="crumbs" aria-label="Location">
+        <li id="region"></li>
+        <li><b id="store-name"></b> <span id="store-code" class="muted num"></span></li>
+        <li><select id="location" aria-label="Aisle">
+          <option>Aisle 4: Breakfast Cereals</option>
+          <option>Aisle 4 Endcap Promo</option>
+          <option>Aisle 5: Cereals &amp; Oats</option>
+        </select></li>
+      </ol>
+      <button class="btn ghost" data-store>Change store</button>
+    </div>
+
+    <div id="banner" class="banner" role="status" hidden><span id="banner-text"></span><button id="retry" class="btn">Retry now</button></div>
+
+    <dl class="kpis" aria-label="Today's audit summary">
+      <div><dt><svg class="kpi-icon" aria-hidden="true"><use href="#i-store"/></svg>Stores done today</dt><dd id="k-stores" class="num"></dd></div>
+      <div><dt><svg class="kpi-icon" aria-hidden="true"><use href="#i-chart"/></svg>Avg leader SOS</dt><dd id="k-sos" class="num"></dd></div>
+      <button id="review-filter" type="button" aria-pressed="false" title="Show audits that need review"><dt><svg class="kpi-icon" aria-hidden="true"><use href="#i-shield"/></svg>Needs review <span class="review-view">View →</span></dt><dd id="k-review" class="num"></dd></button>
+      <div><dt><svg class="kpi-icon" aria-hidden="true"><use href="#i-upload"/></svg>Upload queue</dt><dd id="k-queue" class="num"></dd></div>
+    </dl>
+
+    <div class="columns">
+      <section id="dropzone" class="capture" aria-label="Capture or upload a shelf photo">
+        <div class="scan-icon" aria-hidden="true"><svg><use href="#i-camera"/></svg></div>
+        <div class="capture-copy">
+          <h2>Scan a cereal shelf bay</h2>
+          <p>Keep the full shelf level and readable, or drop a photo here.</p>
+        </div>
+        <div class="capture-actions">
+          <a class="btn primary" href="#scan"><svg aria-hidden="true"><use href="#i-camera"/></svg>Open Camera<kbd>C</kbd></a>
+          <button class="btn" data-pick="gallery" title="JPEG or PNG up to 10 MB"><svg aria-hidden="true"><use href="#i-upload"/></svg>Upload Photo</button>
+        </div>
+        <div class="meta">
+          <span id="last-capture"></span>
+          <span aria-hidden="true">·</span>
+          <span id="device"></span>
+          <span aria-hidden="true">·</span>
+          <button id="flash-pref" class="btn-inline" aria-pressed="false" title="Used when the camera supports a flash">Flash off</button>
+        </div>
+        <small class="capture-hint">JPEG or PNG up to 10 MB · Best accuracy on real store photos</small>
+      </section>
+
+      <section class="recent-panel" aria-labelledby="recent-title">
+        <div class="section-head">
+          <h2 id="recent-title">Recent store audits</h2>
+          <small id="recent-count" class="muted num"></small>
+        </div>
+        <div class="audit-scroll">
+          <div class="audit-columns" aria-hidden="true"><span>Photo</span><span>Time</span><span>Leader SOS</span><span>Facings</span><span>Confidence</span><span title="Leader SOS compared with the previous audit of this aisle">Delta <span class="delta-explain">vs last audit</span></span></div>
+          <div id="recent"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Scan -->
+  <main id="scan" class="view" hidden>
+    <header class="top">
+      <a href="#home" class="iconbtn" aria-label="Back to Audits"><svg aria-hidden="true"><use href="#i-back"/></svg></a>
+      <div><h1>Scan Shelf</h1><small>Hold camera level across the shelf bay</small></div>
+      <span class="spacer"></span>
+    </header>
+    <div class="finder">
+      <video id="video" autoplay playsinline muted aria-label="Camera preview"></video>
+      <p id="camera-note" hidden></p>
+      <button id="zoom" class="zoom" aria-pressed="false"><svg aria-hidden="true"><use href="#i-zoom"/></svg><span>Zoom In</span></button>
+    </div>
+    <div class="controls">
+      <button class="chip" data-pick="gallery"><svg aria-hidden="true"><use href="#i-image"/></svg>Gallery</button>
+      <button id="shutter" class="shutter" aria-label="Take photo"><svg aria-hidden="true"><use href="#i-camera"/></svg></button>
+      <button id="flash" class="chip" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-flash"/></svg>Flash</button>
+    </div>
+  </main>
+
+  <!-- Analysis -->
+  <main id="analysis" class="view" hidden>
+    <header class="top analysis-head">
+      <a href="#home" class="iconbtn" aria-label="Back to Audits"><svg aria-hidden="true"><use href="#i-back"/></svg></a>
+      <div class="title-wrap">
+        <div class="title-row">
+          <h1><svg class="title-icon" aria-hidden="true"><use href="#i-chart"/></svg>Audit Analysis</h1>
+          <span id="audit-badge" class="pill" hidden></span>
+        </div>
+        <small id="where"></small>
+      </div>
+      <div class="head-actions">
+        <button class="btn" data-pick="gallery"><svg aria-hidden="true"><use href="#i-upload"/></svg>New Photo</button>
+        <button id="report" class="soft"><svg aria-hidden="true"><use href="#i-doc"/></svg>Report</button>
+      </div>
+    </header>
+
+    <section id="empty" class="card empty-state">
+      <h2>No audit loaded yet</h2>
+      <p class="muted">Capture or upload a shelf photo to inspect detected SKUs, facing counts, and brand Share of Shelf.</p>
+      <div class="empty-actions">
+        <a class="btn primary" href="#scan"><svg aria-hidden="true"><use href="#i-camera"/></svg>Open Camera</a>
+        <button class="btn" data-pick="gallery"><svg aria-hidden="true"><use href="#i-upload"/></svg>Upload Photo</button>
+      </div>
+    </section>
+
+    <div id="result" hidden>
+      <figure class="photo card">
+        <div id="stage" class="stage"><img id="photo" alt="Analyzed shelf"><svg id="boxes" aria-label="Detected products"></svg></div>
+        <figcaption>
+          <div class="fig-controls" role="group" aria-label="Photo overlay mode">
+            <button id="t-boxes" class="toggle" aria-pressed="true">Boxes</button>
+            <button id="t-scores" class="toggle" aria-pressed="false">Scores</button>
+          </div>
+          <div class="box-legend" aria-label="Box colors"><span><i class="legend-nestle"></i>Nestle</span><span><i class="legend-kelloggs"></i>Kellogg's</span><span><i class="legend-post"></i>Post</span></div>
+        </figcaption>
+        <div class="photo-readout"><span id="hint" aria-live="polite">Tap any box to inspect SKU &amp; confidence</span><button id="filter-pill" class="filter-pill" hidden title="Clear active filter"><span id="filter-text"></span><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+        <div id="zero-hint" class="zero-hint" hidden>
+          <span id="zero-text"></span>
+          <button id="reset-conf" class="btn-inline-light" type="button">Reset to 50%</button>
+        </div>
+      </figure>
+
+      <section class="card">
+        <div class="head">
+          <label for="conf"><b>Confidence threshold: <output id="conf-out" class="num"></output></b></label>
+        </div>
+        <input id="conf" type="range" min="5" max="95" step="5">
+        <div class="conf-foot">
+          <div class="presets" role="group" aria-label="Confidence presets">
+            <button type="button" class="preset" data-conf="35">35%</button>
+            <button type="button" class="preset" data-conf="50">50%</button>
+            <button type="button" class="preset" data-conf="75">75%</button>
+          </div>
+        </div>
+        <div class="conf-labels"><small>More detections</small><small>Stricter</small></div>
+      </section>
+
+      <dl class="stats card" aria-label="Detected totals">
+        <div><dt><svg class="stat-icon" aria-hidden="true"><use href="#i-scan"/></svg>Total facings</dt><dd id="s-facings" class="num"></dd></div>
+        <div><dt><svg class="stat-icon" aria-hidden="true"><use href="#i-image"/></svg>SKUs</dt><dd id="s-skus" class="num"></dd></div>
+        <div><dt><svg class="stat-icon" aria-hidden="true"><use href="#i-chart"/></svg>Top SOS</dt><dd id="s-top" class="num"></dd></div>
+        <div><dt><svg class="stat-icon" aria-hidden="true"><use href="#i-shield"/></svg>Avg conf.</dt><dd id="s-conf" class="num"></dd></div>
+      </dl>
+
+      <section class="card">
+        <div class="head">
+          <div>
+            <h2>Share of Shelf (SOS)</h2>
+            <small id="sos-sub">Tap a brand below to isolate its boxes</small>
+          </div>
+          <div class="seg"><button data-chart="donut" aria-pressed="true">Donut</button><button data-chart="pie" aria-pressed="false">Pie</button></div>
+        </div>
+        <div class="chart">
+          <div class="pie-wrap">
+            <svg id="pie" viewBox="0 0 100 100" aria-hidden="true"></svg>
+            <div id="pie-center" class="pie-center">
+              <strong id="pie-total" class="num">0</strong>
+              <small id="pie-label">facings</small>
+            </div>
+          </div>
+          <div class="legend-col">
+            <button id="legend-all" type="button" class="legend-all" aria-pressed="true">
+              <span>All brands</span>
+              <span id="legend-all-count" class="pct num"></span>
+            </button>
+            <ul id="legend"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="breakdown-wrap card" aria-labelledby="breakdown-title">
+        <div class="section-head">
+          <h2 id="breakdown-title">Brand &amp; SKU breakdown</h2>
+          <small class="muted">Tap a SKU to highlight on photo</small>
+        </div>
+        <div id="brands"></div>
+      </section>
+
+      <p id="note" class="trust-note muted"></p>
+    </div>
+  </main>
+
+  <dialog id="store-dialog" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <h2 id="dialog-title">Store Details</h2>
+      <label>Store name (type to search)<input id="f-name" list="store-list" required autocomplete="off"></label>
+      <datalist id="store-list"></datalist>
+      <label>Store code<input id="f-code" autocomplete="off"></label>
+      <label>Region<input id="f-region" autocomplete="off"></label>
+      <label>Stores on today's route<input id="f-route" type="number" min="1" max="999"></label>
+      <div class="actions"><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="save">Save</button></div>
+    </form>
+  </dialog>
+
+  <div id="busy" class="busy" role="status" hidden><i></i>Analyzing shelf…</div>
+</div>
+
+<input id="gallery" type="file" accept="image/*" hidden>
+<input id="camera" type="file" accept="image/*" capture="environment" hidden>
+</body>
+</html>

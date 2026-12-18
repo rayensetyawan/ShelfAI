@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/motion-entry.js --bundle --minify --format=iife --outfile=src/motion.bundle.js"
+  },
+  "dependencies": {
+    "lucide-react": "^1.93.0",
+    "motion": "^15.0.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

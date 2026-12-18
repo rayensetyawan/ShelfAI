@@ -1,0 +1,179 @@
+{
+  "image": "richie_001.png",
+  "reviewed": true,
+  "boxes": [
+    {
+      "class_id": 2,
+      "xyxy": [
+        129,
+        97,
+        331,
+        374
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        338,
+        97,
+        536,
+        374
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        549,
+        97,
+        745,
+        374
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        755,
+        97,
+        952,
+        374
+      ]
+    },
+    {
+      "class_id": 12,
+      "xyxy": [
+        970,
+        97,
+        1168,
+        374
+      ]
+    },
+    {
+      "class_id": 12,
+      "xyxy": [
+        1176,
+        97,
+        1359,
+        374
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        135,
+        457,
+        304,
+        688
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        430,
+        457,
+        577,
+        688
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        979,
+        457,
+        1161,
+        688
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        1170,
+        457,
+        1348,
+        688
+      ]
+    },
+    {
+      "class_id": 29,
+      "xyxy": [
+        576,
+        765,
+        748,
+        1000
+      ]
+    },
+    {
+      "class_id": 29,
+      "xyxy": [
+        759,
+        765,
+        932,
+        1000
+      ]
+    },
+    {
+      "class_id": 7,
+      "xyxy": [
+        969,
+        765,
+        1157,
+        1000
+      ]
+    },
+    {
+      "class_id": 7,
+      "xyxy": [
+        1169,
+        765,
+        1350,
+        1000
+      ]
+    }
+  ],
+  "unsupported_products": [
+    {
+      "identity": "brand_conflict_honey_stars",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        590,
+        457,
+        770,
+        688
+      ]
+    },
+    {
+      "identity": "brand_conflict_honey_stars",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        783,
+        457,
+        953,
+        688
+      ]
+    },
+    {
+      "identity": "lucky_charms",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        152,
+        765,
+        340,
+        1000
+      ]
+    },
+    {
+      "identity": "lucky_charms",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        360,
+        765,
+        542,
+        1000
+      ]
+    }
+  ],
+  "source_sha256": "ab55b07e6ed57bb693fbf7148dac388f88b0ab1668bc26dd707dc915e84d57f9",
+  "reviewer": "AI visual review",
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "review_status": "reviewed_with_unresolved",
+  "full_image_training_allowed": false
+}

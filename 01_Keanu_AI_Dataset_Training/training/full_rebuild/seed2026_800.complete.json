@@ -1,0 +1,9 @@
+{
+  "trial": {
+    "name": "seed2026_800",
+    "seed": 2026,
+    "imgsz": 800
+  },
+  "best": "E:\\ShelfAI\\ShelfAI\\ShelfAI\\01_Keanu_AI_Dataset_Training\\training\\full_rebuild\\runs\\seed2026_800\\weights\\best.pt",
+  "last": "E:\\ShelfAI\\ShelfAI\\ShelfAI\\01_Keanu_AI_Dataset_Training\\training\\full_rebuild\\runs\\seed2026_800\\weights\\last.pt"
+}

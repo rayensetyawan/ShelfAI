@@ -1,0 +1,10 @@
+{
+  "model_variant": "01_Keanu_AI_Dataset_Training\\training\\yolo11s.pt",
+  "weights_file": "best.pt",
+  "imgsz": 640,
+  "recommended_conf": 0.35,
+  "recommended_iou": 0.45,
+  "ultralytics_version": "8.4.230",
+  "trained_at_utc": "2026-12-07T17:54:10.543127+00:00",
+  "run_dir": "C:\\Users\\keanu\\Documents\\XMUM\\LSemester 4\\Princples of AI\\FinalProject\\ShelfAI\\01_Keanu_AI_Dataset_Training\\training\\runs\\shelfai_yolo"
+}

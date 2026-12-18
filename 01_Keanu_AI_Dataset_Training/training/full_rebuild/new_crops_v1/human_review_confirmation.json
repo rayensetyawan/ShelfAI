@@ -1,0 +1,10 @@
+{
+  "review_status": "user_accepted_all_selected_crops",
+  "accepted_count": 86,
+  "source_photo_count": 6,
+  "confirmation_utc": "2026-12-17T07:21:15.435941+00:00",
+  "user_statement": "i already check, accept it and finalized",
+  "scope": "Selected crop identities and crop boxes only; not complete shelf annotations or independent model accuracy.",
+  "review_queue_sha256": "dab62c06ec2ac776125cfd51824b5dbd5be8ce45731ff8e9edd4e05c07c46ca3",
+  "contact_sheet_sha256": "48917a503ced58e4ba4da304aa4937a426472cfe4011cdb75f632a26cc9f73f0"
+}

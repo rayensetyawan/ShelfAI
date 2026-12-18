@@ -1,0 +1,105 @@
+set,image,source,sku_key,manual_count,verified_by_human,note
+normal,001.jpg,real,nestle_koko_krunch,1,yes,
+normal,001.jpg,real,nestle_milo,1,yes,
+normal,001.jpg,real,nestle_trix,1,yes,
+normal,004.jpg,real,nestle_milo,1,yes,same photo as test_images/IMG_6422.jpg
+normal,004.jpg,real,kelloggs_froot_loops,2,yes,same photo as test_images/IMG_6422.jpg
+normal,004.jpg,real,nestle_kitkat,1,yes,same photo as test_images/IMG_6422.jpg
+normal,004.jpg,real,kelloggs_corn_flakes,3,yes,same photo as test_images/IMG_6422.jpg
+normal,005.jpg,real,nestle_koko_krunch_strawberry,5,yes,Gold box cut at right edge and green Milo pack at bottom-right edge not counted
+normal,005.jpg,real,nestle_trix,1,yes,Gold box cut at right edge and green Milo pack at bottom-right edge not counted
+normal,005.jpg,real,nestle_honey_stars,6,yes,Gold box cut at right edge and green Milo pack at bottom-right edge not counted
+normal,005.jpg,real,nestle_milo,2,yes,Gold box cut at right edge and green Milo pack at bottom-right edge not counted
+normal,006.jpg,real,nestle_honey_stars,4,yes,Honey Stars = budget-pack bags; products cut at left/right edges not counted
+normal,006.jpg,real,kelloggs_coco_chex,2,yes,Honey Stars = budget-pack bags; products cut at left/right edges not counted
+normal,006.jpg,real,kelloggs_unicorn_froot_loops,1,yes,Honey Stars = budget-pack bags; products cut at left/right edges not counted
+normal,006.jpg,real,kelloggs_froot_loops,1,yes,Honey Stars = budget-pack bags; products cut at left/right edges not counted
+normal,006.jpg,real,kelloggs_coco_pops,3,yes,Honey Stars = budget-pack bags; products cut at left/right edges not counted
+normal,006.jpg,real,kelloggs_frosties,1,yes,Honey Stars = budget-pack bags; products cut at left/right edges not counted
+normal,006.jpg,real,kelloggs_corn_flakes_honey_crunch,1,yes,Honey Stars = budget-pack bags; products cut at left/right edges not counted
+normal,006.jpg,real,kelloggs_corn_flakes_strawberry,1,yes,Honey Stars = budget-pack bags; products cut at left/right edges not counted
+normal,006.jpg,real,nestle_gold_honey_flakes,3,yes,Honey Stars = budget-pack bags; products cut at left/right edges not counted
+normal,006.jpg,real,nestle_gold_corn_flakes,1,yes,Honey Stars = budget-pack bags; products cut at left/right edges not counted
+normal,006.jpg,real,nestle_milo,2,yes,Honey Stars = budget-pack bags; products cut at left/right edges not counted
+normal,006.jpg,real,kelloggs_corn_flakes,3,yes,Honey Stars = budget-pack bags; products cut at left/right edges not counted
+normal,007.jpg,real,nestle_honey_stars,4,yes,same photo as test_images/IMG_20261203_194659.jpg
+normal,007.jpg,real,nestle_milo,3,yes,same photo as test_images/IMG_20261203_194659.jpg
+normal,008.jpg,real,nestle_koko_krunch,1,yes,other_cereal = Nestle School Pack (mini boxes); red bag at left edge not counted (name not visible)
+normal,008.jpg,real,other_cereal,1,yes,other_cereal = Nestle School Pack (mini boxes); red bag at left edge not counted (name not visible)
+normal,heagan_005.jpg,real,other_cereal,8,yes,Original store photo; Nestle-branded 'Corn flakes' packs counted as other_cereal (not a catalog SKU)
+normal,heagan_005.jpg,real,kelloggs_froot_loops,1,yes,Original store photo; Nestle-branded 'Corn flakes' packs counted as other_cereal (not a catalog SKU)
+normal,heagan_005.jpg,real,kelloggs_coco_pops,1,yes,Original store photo; Nestle-branded 'Corn flakes' packs counted as other_cereal (not a catalog SKU)
+normal,heagan_005.jpg,real,kelloggs_coco_chex,1,yes,Original store photo; Nestle-branded 'Corn flakes' packs counted as other_cereal (not a catalog SKU)
+normal,heagan_005.jpg,real,kelloggs_frosties,1,yes,Original store photo; Nestle-branded 'Corn flakes' packs counted as other_cereal (not a catalog SKU)
+normal,heagan_005.jpg,real,nestle_koko_krunch,2,yes,Original store photo; Nestle-branded 'Corn flakes' packs counted as other_cereal (not a catalog SKU)
+normal,heagan_005.jpg,real,nestle_koko_krunch_duo,1,yes,Original store photo; Nestle-branded 'Corn flakes' packs counted as other_cereal (not a catalog SKU)
+normal,heagan_005.jpg,real,nestle_gold_honey_flakes,1,yes,Original store photo; Nestle-branded 'Corn flakes' packs counted as other_cereal (not a catalog SKU)
+normal,heagan_005.jpg,real,nestle_honey_stars,2,yes,Original store photo; Nestle-branded 'Corn flakes' packs counted as other_cereal (not a catalog SKU)
+normal,heagan_005.jpg,real,nestle_milo,2,yes,Original store photo; Nestle-branded 'Corn flakes' packs counted as other_cereal (not a catalog SKU)
+normal,heagan_006.jpg,real,other_cereal,10,yes,
+normal,heagan_006.jpg,real,kelloggs_froot_loops,1,yes,
+normal,heagan_006.jpg,real,kelloggs_frosties,1,yes,
+normal,heagan_006.jpg,real,kelloggs_coco_pops,1,yes,
+normal,heagan_006.jpg,real,kelloggs_corn_flakes,1,yes,
+normal,heagan_006.jpg,real,nestle_milo,2,yes,
+normal,heagan_006.jpg,real,nestle_koko_krunch,1,yes,
+normal,heagan_006.jpg,real,nestle_honey_stars,1,yes,
+normal,richie_001.jpg,real,kelloggs_froot_loops,2,yes,"Original store photo; Honey Stars packs carry a Kellogg's logo (AI mistake), counted as honey_stars"
+normal,richie_001.jpg,real,nestle_milo,4,yes,"Original store photo; Honey Stars packs carry a Kellogg's logo (AI mistake), counted as honey_stars"
+normal,richie_001.jpg,real,other_cereal,8,yes,"Original store photo; Honey Stars packs carry a Kellogg's logo (AI mistake), counted as honey_stars"
+normal,richie_001.jpg,real,nestle_honey_stars,2,yes,"Original store photo; Honey Stars packs carry a Kellogg's logo (AI mistake), counted as honey_stars"
+normal,richie_001.jpg,real,kelloggs_corn_flakes,2,yes,"Original store photo; Honey Stars packs carry a Kellogg's logo (AI mistake), counted as honey_stars"
+normal,richie_004.jpg,real,other_cereal,8,yes,Original store photo; yellow Kellogg's 'Honey Stars' counted as honey_stars; Nestle-branded Corn Flakes counted as other_cereal
+normal,richie_004.jpg,real,kelloggs_coco_pops,2,yes,Original store photo; yellow Kellogg's 'Honey Stars' counted as honey_stars; Nestle-branded Corn Flakes counted as other_cereal
+normal,richie_004.jpg,real,kelloggs_froot_loops,3,yes,Original store photo; yellow Kellogg's 'Honey Stars' counted as honey_stars; Nestle-branded Corn Flakes counted as other_cereal
+normal,richie_004.jpg,real,nestle_koko_krunch,2,yes,Original store photo; yellow Kellogg's 'Honey Stars' counted as honey_stars; Nestle-branded Corn Flakes counted as other_cereal
+normal,richie_004.jpg,real,nestle_honey_stars,2,yes,Original store photo; yellow Kellogg's 'Honey Stars' counted as honey_stars; Nestle-branded Corn Flakes counted as other_cereal
+normal,richie_022.jpg,real,nestle_milo,2,yes,Original store photo; Nestle 'Corn Flakes Less Sugar' counted as other_cereal
+normal,richie_022.jpg,real,nestle_koko_krunch,2,yes,Original store photo; Nestle 'Corn Flakes Less Sugar' counted as other_cereal
+normal,richie_022.jpg,real,nestle_honey_stars,2,yes,Original store photo; Nestle 'Corn Flakes Less Sugar' counted as other_cereal
+normal,richie_022.jpg,real,nestle_trix,1,yes,Original store photo; Nestle 'Corn Flakes Less Sugar' counted as other_cereal
+normal,richie_022.jpg,real,other_cereal,16,yes,Original store photo; Nestle 'Corn Flakes Less Sugar' counted as other_cereal
+normal,richie_022.jpg,real,kelloggs_corn_flakes,1,yes,Original store photo; Nestle 'Corn Flakes Less Sugar' counted as other_cereal
+normal,richie_022.jpg,real,kelloggs_frosties,2,yes,Original store photo; Nestle 'Corn Flakes Less Sugar' counted as other_cereal
+normal,richie_022.jpg,real,kelloggs_coco_pops,2,yes,Original store photo; Nestle 'Corn Flakes Less Sugar' counted as other_cereal
+occluded,oliver_occluded_01.jpg,ai_generated,nestle_milo,4,yes,"AI-generated image; Chocapic, Cheerios, Nestum = other_cereal; boxes at least half visible next to the person counted"
+occluded,oliver_occluded_01.jpg,ai_generated,nestle_koko_krunch,3,yes,"AI-generated image; Chocapic, Cheerios, Nestum = other_cereal; boxes at least half visible next to the person counted"
+occluded,oliver_occluded_01.jpg,ai_generated,nestle_honey_stars,4,yes,"AI-generated image; Chocapic, Cheerios, Nestum = other_cereal; boxes at least half visible next to the person counted"
+occluded,oliver_occluded_01.jpg,ai_generated,kelloggs_corn_flakes,3,yes,"AI-generated image; Chocapic, Cheerios, Nestum = other_cereal; boxes at least half visible next to the person counted"
+occluded,oliver_occluded_01.jpg,ai_generated,kelloggs_frosties,3,yes,"AI-generated image; Chocapic, Cheerios, Nestum = other_cereal; boxes at least half visible next to the person counted"
+occluded,oliver_occluded_01.jpg,ai_generated,kelloggs_froot_loops,2,yes,"AI-generated image; Chocapic, Cheerios, Nestum = other_cereal; boxes at least half visible next to the person counted"
+occluded,oliver_occluded_01.jpg,ai_generated,other_cereal,8,yes,"AI-generated image; Chocapic, Cheerios, Nestum = other_cereal; boxes at least half visible next to the person counted"
+occluded,oliver_occluded_01.jpg,ai_generated,kelloggs_coco_pops,5,yes,"AI-generated image; Chocapic, Cheerios, Nestum = other_cereal; boxes at least half visible next to the person counted"
+occluded,oliver_occluded_07.jpg,real,nestle_koko_krunch_strawberry,3,yes,top shelf (cut by the photo border) not counted; products hidden by the person not counted
+occluded,oliver_occluded_07.jpg,real,nestle_honey_stars,5,yes,top shelf (cut by the photo border) not counted; products hidden by the person not counted
+occluded,oliver_occluded_07.jpg,real,nestle_kitkat,1,yes,top shelf (cut by the photo border) not counted; products hidden by the person not counted
+occluded,oliver_occluded_07.jpg,real,kelloggs_coco_chex,1,yes,top shelf (cut by the photo border) not counted; products hidden by the person not counted
+occluded,oliver_occluded_07.jpg,real,kelloggs_coco_pops,1,yes,top shelf (cut by the photo border) not counted; products hidden by the person not counted
+occluded,oliver_occluded_07.jpg,real,kelloggs_frosties,1,yes,top shelf (cut by the photo border) not counted; products hidden by the person not counted
+occluded,oliver_occluded_07.jpg,real,nestle_milo,3,yes,top shelf (cut by the photo border) not counted; products hidden by the person not counted
+occluded,oliver_occluded_07.jpg,real,nestle_trix,1,yes,top shelf (cut by the photo border) not counted; products hidden by the person not counted
+occluded,oliver_occluded_07.jpg,real,nestle_gold_honey_flakes,3,yes,top shelf (cut by the photo border) not counted; products hidden by the person not counted
+occluded,oliver_occluded_07.jpg,real,nestle_gold_corn_flakes,2,yes,top shelf (cut by the photo border) not counted; products hidden by the person not counted
+occluded,oliver_occluded_08.jpg,real,nestle_koko_krunch_strawberry,3,yes,top shelf (cut by the photo border) not counted; boxes at least half visible next to the person counted
+occluded,oliver_occluded_08.jpg,real,nestle_honey_stars,5,yes,top shelf (cut by the photo border) not counted; boxes at least half visible next to the person counted
+occluded,oliver_occluded_08.jpg,real,nestle_kitkat,1,yes,top shelf (cut by the photo border) not counted; boxes at least half visible next to the person counted
+occluded,oliver_occluded_08.jpg,real,kelloggs_coco_chex,1,yes,top shelf (cut by the photo border) not counted; boxes at least half visible next to the person counted
+occluded,oliver_occluded_08.jpg,real,kelloggs_coco_pops,1,yes,top shelf (cut by the photo border) not counted; boxes at least half visible next to the person counted
+occluded,oliver_occluded_08.jpg,real,kelloggs_frosties,1,yes,top shelf (cut by the photo border) not counted; boxes at least half visible next to the person counted
+occluded,oliver_occluded_08.jpg,real,kelloggs_corn_flakes_honey_crunch,1,yes,top shelf (cut by the photo border) not counted; boxes at least half visible next to the person counted
+occluded,oliver_occluded_08.jpg,real,kelloggs_corn_flakes_strawberry,1,yes,top shelf (cut by the photo border) not counted; boxes at least half visible next to the person counted
+occluded,oliver_occluded_08.jpg,real,nestle_milo,3,yes,top shelf (cut by the photo border) not counted; boxes at least half visible next to the person counted
+occluded,oliver_occluded_08.jpg,real,nestle_trix,1,yes,top shelf (cut by the photo border) not counted; boxes at least half visible next to the person counted
+occluded,oliver_occluded_08.jpg,real,nestle_gold_honey_flakes,3,yes,top shelf (cut by the photo border) not counted; boxes at least half visible next to the person counted
+occluded,oliver_occluded_08.jpg,real,kelloggs_corn_flakes,4,yes,top shelf (cut by the photo border) not counted; boxes at least half visible next to the person counted
+occluded,oliver_occluded_08.jpg,real,nestle_gold_corn_flakes,2,yes,top shelf (cut by the photo border) not counted; boxes at least half visible next to the person counted
+occluded,oliver_occluded_09.jpg,real,nestle_koko_krunch,4,yes,boxes behind the basket counted when the name is readable; boxes cut at the right edge not counted
+occluded,oliver_occluded_09.jpg,real,nestle_koko_krunch_strawberry,3,yes,boxes behind the basket counted when the name is readable; boxes cut at the right edge not counted
+occluded,oliver_occluded_09.jpg,real,nestle_honey_stars,6,yes,boxes behind the basket counted when the name is readable; boxes cut at the right edge not counted
+occluded,oliver_occluded_09.jpg,real,nestle_kitkat,1,yes,boxes behind the basket counted when the name is readable; boxes cut at the right edge not counted
+occluded,oliver_occluded_09.jpg,real,kelloggs_coco_chex,1,yes,boxes behind the basket counted when the name is readable; boxes cut at the right edge not counted
+occluded,oliver_occluded_09.jpg,real,kelloggs_coco_pops,1,yes,boxes behind the basket counted when the name is readable; boxes cut at the right edge not counted
+occluded,oliver_occluded_09.jpg,real,nestle_milo,3,yes,boxes behind the basket counted when the name is readable; boxes cut at the right edge not counted
+occluded,oliver_occluded_09.jpg,real,nestle_trix,1,yes,boxes behind the basket counted when the name is readable; boxes cut at the right edge not counted
+occluded,oliver_occluded_09.jpg,real,nestle_gold_honey_flakes,2,yes,boxes behind the basket counted when the name is readable; boxes cut at the right edge not counted
+occluded,oliver_occluded_09.jpg,real,nestle_gold_corn_flakes,1,yes,boxes behind the basket counted when the name is readable; boxes cut at the right edge not counted

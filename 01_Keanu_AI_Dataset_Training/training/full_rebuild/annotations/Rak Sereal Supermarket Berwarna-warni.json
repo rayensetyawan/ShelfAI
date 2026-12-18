@@ -1,0 +1,239 @@
+{
+  "image": "Rak Sereal Supermarket Berwarna-warni.png",
+  "reviewed": true,
+  "boxes": [
+    {
+      "class_id": 46,
+      "xyxy": [
+        616,
+        4,
+        799,
+        278
+      ]
+    },
+    {
+      "class_id": 37,
+      "xyxy": [
+        819,
+        4,
+        1008,
+        278
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        23,
+        350,
+        201,
+        607
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        223,
+        350,
+        406,
+        607
+      ]
+    },
+    {
+      "class_id": 6,
+      "xyxy": [
+        828,
+        350,
+        1003,
+        607
+      ]
+    },
+    {
+      "class_id": 28,
+      "xyxy": [
+        1028,
+        350,
+        1190,
+        607
+      ]
+    },
+    {
+      "class_id": 7,
+      "xyxy": [
+        30,
+        674,
+        215,
+        927
+      ]
+    },
+    {
+      "class_id": 7,
+      "xyxy": [
+        239,
+        674,
+        407,
+        927
+      ]
+    },
+    {
+      "class_id": 47,
+      "xyxy": [
+        430,
+        674,
+        603,
+        927
+      ]
+    },
+    {
+      "class_id": 48,
+      "xyxy": [
+        627,
+        674,
+        795,
+        927
+      ]
+    },
+    {
+      "class_id": 48,
+      "xyxy": [
+        820,
+        674,
+        990,
+        927
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        1017,
+        674,
+        1190,
+        927
+      ]
+    },
+    {
+      "class_id": 49,
+      "xyxy": [
+        428,
+        996,
+        603,
+        1252
+      ]
+    },
+    {
+      "class_id": 50,
+      "xyxy": [
+        629,
+        996,
+        799,
+        1252
+      ]
+    }
+  ],
+  "unsupported_products": [
+    {
+      "identity": "kix_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        9,
+        4,
+        197,
+        278
+      ]
+    },
+    {
+      "identity": "kix_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        213,
+        4,
+        393,
+        278
+      ]
+    },
+    {
+      "identity": "lucky_charms_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        409,
+        4,
+        597,
+        278
+      ]
+    },
+    {
+      "identity": "honey_nut_cheerios_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1028,
+        4,
+        1203,
+        278
+      ]
+    },
+    {
+      "identity": "reeses_puffs_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        428,
+        350,
+        603,
+        607
+      ]
+    },
+    {
+      "identity": "crunch_berries_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        624,
+        350,
+        805,
+        607
+      ]
+    },
+    {
+      "identity": "corn_flakes_brand_conflict",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        25,
+        996,
+        197,
+        1252
+      ]
+    },
+    {
+      "identity": "corn_flakes_brand_conflict",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        223,
+        996,
+        401,
+        1252
+      ]
+    },
+    {
+      "identity": "frosted_flakes_brand_conflict",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        829,
+        996,
+        1000,
+        1252
+      ]
+    },
+    {
+      "identity": "frosted_flakes_brand_conflict",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1028,
+        996,
+        1193,
+        1252
+      ]
+    }
+  ],
+  "source_sha256": "71ff13350026ded28b250977007608a1f62ec4f3d4e20d166ef9273642cbb2ef",
+  "reviewer": "AI visual review",
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "review_status": "reviewed_with_unresolved",
+  "full_image_training_allowed": false
+}

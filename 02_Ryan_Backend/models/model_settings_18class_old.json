@@ -1,0 +1,10 @@
+{
+  "model_variant": "yolo11s",
+  "weights_file": "best.pt",
+  "imgsz": 640,
+  "recommended_conf": 0.35,
+  "recommended_iou": 0.45,
+  "agnostic_nms": true,
+  "ultralytics_version": "8.4.230",
+  "note": "Values came from Keanu's handover (01_Keanu_AI_Dataset_Training/models/model_config.json). This is Ryan's own clean copy; the copied model_config.json is kept untouched for reference and is NOT read by the backend."
+}

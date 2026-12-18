@@ -1,0 +1,325 @@
+{
+  "image": "richie_011.png",
+  "reviewed": true,
+  "boxes": [
+    {
+      "class_id": 0,
+      "xyxy": [
+        56,
+        90,
+        211,
+        297
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        221,
+        90,
+        369,
+        297
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        381,
+        90,
+        548,
+        297
+      ]
+    },
+    {
+      "class_id": 25,
+      "xyxy": [
+        561,
+        90,
+        722,
+        297
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        735,
+        90,
+        898,
+        297
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        907,
+        90,
+        1072,
+        297
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        59,
+        354,
+        218,
+        539
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        230,
+        354,
+        391,
+        539
+      ]
+    },
+    {
+      "class_id": 23,
+      "xyxy": [
+        413,
+        354,
+        560,
+        539
+      ]
+    },
+    {
+      "class_id": 23,
+      "xyxy": [
+        573,
+        354,
+        716,
+        539
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        731,
+        354,
+        888,
+        539
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        901,
+        354,
+        1061,
+        539
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        63,
+        589,
+        223,
+        776
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        234,
+        589,
+        389,
+        776
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        404,
+        589,
+        555,
+        776
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        567,
+        589,
+        719,
+        776
+      ]
+    },
+    {
+      "class_id": 6,
+      "xyxy": [
+        735,
+        589,
+        882,
+        776
+      ]
+    },
+    {
+      "class_id": 6,
+      "xyxy": [
+        894,
+        589,
+        1039,
+        776
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        70,
+        834,
+        212,
+        997
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        223,
+        834,
+        361,
+        997
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        375,
+        834,
+        501,
+        997
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        513,
+        834,
+        636,
+        997
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        648,
+        834,
+        772,
+        997
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        784,
+        834,
+        906,
+        997
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        926,
+        834,
+        1044,
+        997
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        1056,
+        834,
+        1179,
+        997
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        1190,
+        834,
+        1283,
+        997
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        1292,
+        834,
+        1382,
+        997
+      ]
+    }
+  ],
+  "unsupported_products": [
+    {
+      "identity": "trix_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1084,
+        90,
+        1232,
+        297
+      ]
+    },
+    {
+      "identity": "trix_brand",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1244,
+        90,
+        1388,
+        297
+      ]
+    },
+    {
+      "identity": "frosties_chocolate",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1079,
+        354,
+        1228,
+        539
+      ]
+    },
+    {
+      "identity": "frosties_chocolate",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1240,
+        354,
+        1386,
+        539
+      ]
+    },
+    {
+      "identity": "cheerios_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1065,
+        589,
+        1222,
+        776
+      ]
+    },
+    {
+      "identity": "cheerios_variant",
+      "reason": "Brand, variant or package text unresolved in visual review; no guessed class",
+      "xyxy": [
+        1233,
+        589,
+        1383,
+        776
+      ]
+    }
+  ],
+  "source_sha256": "c8502d3c671814b5f6bb12f61275d6ed5d5d85093729920c6274e5bdc376752a",
+  "reviewer": "AI visual review",
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "review_status": "reviewed_with_unresolved",
+  "full_image_training_allowed": false
+}

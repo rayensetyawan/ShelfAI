@@ -1,0 +1,47 @@
+names:
+  0: milo
+  1: honey_stars
+  2: froot_loops
+  3: corn_flakes
+  4: coco_pops
+  5: frosties
+  6: special_k
+  7: rice_krispies
+  8: koko_krunch
+  9: golden_grahams
+  10: fitness
+  11: quaker_instant
+  12: nestle_cheerios
+  13: fruity_pebbles
+  14: cocoa_pebbles
+  15: cookie_crisp
+  16: koko_krunch_strawberry
+  17: trix
+  18: coco_chex
+  19: unicorn_froot_loops
+  20: corn_flakes_honey_crunch
+  21: corn_flakes_strawberry
+  22: gold_honey_flakes
+  23: gold_corn_flakes
+  24: koko_krunch_duo
+  25: special_k_red_berries
+  26: post_honey_bunches_almonds
+  27: nestle_corn_flakes
+  28: kelloggs_coco_loops
+  29: general_mills_cheerios
+  30: general_mills_honey_nut_cheerios
+  31: nature_valley_crunchy
+  32: quaker_rolled_oats
+  33: quaker_quick_cook
+  34: nestle_nestum_grains_more
+  35: kelloggs_crunchy_nut
+  36: lotus_corn_flakes
+  37: post_oreo_os
+  38: general_mills_cinnamon_toast_crunch
+  39: nestle_chocapic
+  40: nestle_nesquik
+  41: kelloggs_raisin_bran
+  42: post_honey_bunches_roasted
+test: test/images
+train: train/images
+val: val/images

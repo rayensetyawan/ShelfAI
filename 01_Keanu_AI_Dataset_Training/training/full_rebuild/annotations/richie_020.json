@@ -1,0 +1,249 @@
+{
+  "image": "richie_020.png",
+  "reviewed": true,
+  "annotation_scope": "Front-facing cereal/oat products on the principal shelf; rear stock, adjacent racks, cups/non-cereal products and fronts less than half visible excluded. Box dimensions in EXIF-upright source pixels.",
+  "boxes": [
+    {
+      "class_id": 0,
+      "xyxy": [
+        52,
+        160,
+        204,
+        358
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        214,
+        160,
+        369,
+        358
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        377,
+        160,
+        528,
+        358
+      ]
+    },
+    {
+      "class_id": 8,
+      "xyxy": [
+        538,
+        160,
+        689,
+        358
+      ]
+    },
+    {
+      "class_id": 25,
+      "xyxy": [
+        699,
+        160,
+        853,
+        358
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        858,
+        160,
+        1032,
+        358
+      ]
+    },
+    {
+      "class_id": 1,
+      "xyxy": [
+        1035,
+        160,
+        1200,
+        358
+      ]
+    },
+    {
+      "class_id": 17,
+      "xyxy": [
+        1207,
+        160,
+        1394,
+        358
+      ]
+    },
+    {
+      "class_id": 10,
+      "xyxy": [
+        57,
+        392,
+        247,
+        583
+      ]
+    },
+    {
+      "class_id": 26,
+      "xyxy": [
+        255,
+        392,
+        449,
+        583
+      ]
+    },
+    {
+      "class_id": 23,
+      "xyxy": [
+        457,
+        391,
+        658,
+        583
+      ]
+    },
+    {
+      "class_id": 3,
+      "xyxy": [
+        670,
+        391,
+        870,
+        583
+      ]
+    },
+    {
+      "class_id": 5,
+      "xyxy": [
+        879,
+        391,
+        1146,
+        583
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        1157,
+        392,
+        1393,
+        583
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        477,
+        615,
+        627,
+        797
+      ]
+    },
+    {
+      "class_id": 4,
+      "xyxy": [
+        636,
+        615,
+        777,
+        797
+      ]
+    },
+    {
+      "class_id": 6,
+      "xyxy": [
+        786,
+        615,
+        970,
+        797
+      ]
+    },
+    {
+      "class_id": 27,
+      "xyxy": [
+        53,
+        826,
+        232,
+        1008
+      ]
+    },
+    {
+      "class_id": 27,
+      "xyxy": [
+        240,
+        826,
+        428,
+        1008
+      ]
+    },
+    {
+      "class_id": 15,
+      "xyxy": [
+        445,
+        826,
+        618,
+        1008
+      ]
+    },
+    {
+      "class_id": 15,
+      "xyxy": [
+        626,
+        826,
+        806,
+        1008
+      ]
+    },
+    {
+      "class_id": 7,
+      "xyxy": [
+        827,
+        826,
+        985,
+        1008
+      ]
+    },
+    {
+      "class_id": 7,
+      "xyxy": [
+        990,
+        826,
+        1160,
+        1008
+      ]
+    },
+    {
+      "class_id": 28,
+      "xyxy": [
+        1213,
+        826,
+        1392,
+        1008
+      ]
+    }
+  ],
+  "unsupported_products": [
+    {
+      "identity": "Cheerios Original",
+      "reason": "Product name readable; exact brand identity not resolved from visible package",
+      "xyxy": [
+        979,
+        615,
+        1185,
+        797
+      ]
+    },
+    {
+      "identity": "Cheerios Honey Nut",
+      "reason": "Product name readable; exact brand identity not resolved from visible package",
+      "xyxy": [
+        1195,
+        615,
+        1393,
+        797
+      ]
+    }
+  ],
+  "source_sha256": "b348bb3433b617f59e3e2621c4a8d1e57d3ed7ad78d6895561aa04b284a350b1",
+  "reviewer": "AI visual review",
+  "review_status": "reviewed_with_unresolved",
+  "full_image_training_allowed": false
+}

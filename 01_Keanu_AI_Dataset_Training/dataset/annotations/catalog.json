@@ -1,0 +1,363 @@
+{
+  "scope": "Visually distinguishable product brand and variant identities; pack sizes not separated",
+  "classes": [
+    {
+      "id": 0,
+      "sku_key": "milo",
+      "brand": "Nestle",
+      "product_name": "Milo",
+      "identity_reviewed": true
+    },
+    {
+      "id": 1,
+      "sku_key": "honey_stars",
+      "brand": "Nestle",
+      "product_name": "Honey Stars",
+      "identity_reviewed": true
+    },
+    {
+      "id": 2,
+      "sku_key": "froot_loops",
+      "brand": "Kellogg's",
+      "product_name": "Froot Loops",
+      "identity_reviewed": true
+    },
+    {
+      "id": 3,
+      "sku_key": "corn_flakes",
+      "brand": "Kellogg's",
+      "product_name": "Corn Flakes Original",
+      "identity_reviewed": true
+    },
+    {
+      "id": 4,
+      "sku_key": "coco_pops",
+      "brand": "Kellogg's",
+      "product_name": "Coco Pops",
+      "identity_reviewed": true
+    },
+    {
+      "id": 5,
+      "sku_key": "frosties",
+      "brand": "Kellogg's",
+      "product_name": "Frosties",
+      "identity_reviewed": true
+    },
+    {
+      "id": 6,
+      "sku_key": "special_k",
+      "brand": "Kellogg's",
+      "product_name": "Special K Original",
+      "identity_reviewed": true
+    },
+    {
+      "id": 7,
+      "sku_key": "rice_krispies",
+      "brand": "Kellogg's",
+      "product_name": "Rice Krispies",
+      "identity_reviewed": true
+    },
+    {
+      "id": 8,
+      "sku_key": "koko_krunch",
+      "brand": "Nestle",
+      "product_name": "Koko Krunch",
+      "identity_reviewed": true
+    },
+    {
+      "id": 9,
+      "sku_key": "golden_grahams",
+      "brand": "Nestle",
+      "product_name": "Golden Grahams",
+      "identity_reviewed": true
+    },
+    {
+      "id": 10,
+      "sku_key": "fitness",
+      "brand": "Nestle",
+      "product_name": "Fitness Original",
+      "identity_reviewed": true
+    },
+    {
+      "id": 11,
+      "sku_key": "quaker_instant",
+      "brand": "Quaker",
+      "product_name": "Instant Oatmeal",
+      "identity_reviewed": true
+    },
+    {
+      "id": 12,
+      "sku_key": "nestle_cheerios",
+      "brand": "Nestle",
+      "product_name": "Cheerios 4 Whole Grains",
+      "identity_reviewed": true
+    },
+    {
+      "id": 13,
+      "sku_key": "fruity_pebbles",
+      "brand": "Post",
+      "product_name": "Fruity Pebbles",
+      "identity_reviewed": true
+    },
+    {
+      "id": 14,
+      "sku_key": "cocoa_pebbles",
+      "brand": "Post",
+      "product_name": "Cocoa Pebbles",
+      "identity_reviewed": true
+    },
+    {
+      "id": 15,
+      "sku_key": "cookie_crisp",
+      "brand": "Nestle",
+      "product_name": "Cookie Crisp",
+      "identity_reviewed": true
+    },
+    {
+      "id": 16,
+      "sku_key": "koko_krunch_strawberry",
+      "brand": "Nestle",
+      "product_name": "Koko Krunch Strawberry",
+      "identity_reviewed": true
+    },
+    {
+      "id": 17,
+      "sku_key": "trix",
+      "brand": "Nestle",
+      "product_name": "Trix",
+      "identity_reviewed": true
+    },
+    {
+      "id": 18,
+      "sku_key": "coco_chex",
+      "brand": "Kellogg's",
+      "product_name": "Coco Chex",
+      "identity_reviewed": true
+    },
+    {
+      "id": 19,
+      "sku_key": "unicorn_froot_loops",
+      "brand": "Kellogg's",
+      "product_name": "Unicorn Froot Loops",
+      "identity_reviewed": true
+    },
+    {
+      "id": 20,
+      "sku_key": "corn_flakes_honey_crunch",
+      "brand": "Kellogg's",
+      "product_name": "Corn Flakes Honey Crunch",
+      "identity_reviewed": true
+    },
+    {
+      "id": 21,
+      "sku_key": "corn_flakes_strawberry",
+      "brand": "Kellogg's",
+      "product_name": "Corn Flakes Strawberry",
+      "identity_reviewed": true
+    },
+    {
+      "id": 22,
+      "sku_key": "gold_honey_flakes",
+      "brand": "Nestle",
+      "product_name": "Gold Honey Flakes",
+      "identity_reviewed": true
+    },
+    {
+      "id": 23,
+      "sku_key": "gold_corn_flakes",
+      "brand": "Nestle",
+      "product_name": "Gold Corn Flakes",
+      "identity_reviewed": true
+    },
+    {
+      "id": 24,
+      "sku_key": "kitkat",
+      "brand": "Nestle",
+      "product_name": "KitKat Cereal",
+      "identity_reviewed": true
+    },
+    {
+      "id": 25,
+      "sku_key": "koko_krunch_duo",
+      "brand": "Nestle",
+      "product_name": "Koko Krunch Duo",
+      "identity_reviewed": true
+    },
+    {
+      "id": 26,
+      "sku_key": "fitness_honey_almond",
+      "brand": "Nestle",
+      "product_name": "Fitness Honey Almond",
+      "identity_reviewed": true
+    },
+    {
+      "id": 27,
+      "sku_key": "corn_flakes_less_sugar",
+      "brand": "Nestle",
+      "product_name": "Corn Flakes Less Sugar",
+      "identity_reviewed": true
+    },
+    {
+      "id": 28,
+      "sku_key": "special_k_red_berries",
+      "brand": "Kellogg's",
+      "product_name": "Special K Red Berries",
+      "identity_reviewed": true
+    },
+    {
+      "id": 29,
+      "sku_key": "nestle_cheerios_5_grains",
+      "brand": "Nestle",
+      "product_name": "Cheerios 5 Whole Grains",
+      "identity_reviewed": true
+    },
+    {
+      "id": 30,
+      "sku_key": "quaker_oat_crunch",
+      "brand": "Quaker",
+      "product_name": "Oat Crunch",
+      "identity_reviewed": true
+    },
+    {
+      "id": 31,
+      "sku_key": "post_honey_bunches_almonds",
+      "brand": "Post",
+      "product_name": "Honey Bunches of Oats with Almonds",
+      "identity_reviewed": true
+    },
+    {
+      "id": 32,
+      "sku_key": "nestle_gofree",
+      "brand": "Nestle",
+      "product_name": "GoFree Gluten Free Corn Flakes",
+      "identity_reviewed": true
+    },
+    {
+      "id": 33,
+      "sku_key": "nestle_corn_flakes",
+      "brand": "Nestle",
+      "product_name": "Corn Flakes",
+      "identity_reviewed": true
+    },
+    {
+      "id": 34,
+      "sku_key": "kelloggs_nutri_grain",
+      "brand": "Kellogg's",
+      "product_name": "Nutri-Grain Wholegrain",
+      "identity_reviewed": true
+    },
+    {
+      "id": 35,
+      "sku_key": "nestle_cheerios_whole_oats",
+      "brand": "Nestle",
+      "product_name": "Cheerios 100% Whole Grain Oats",
+      "identity_reviewed": true
+    },
+    {
+      "id": 36,
+      "sku_key": "kelloggs_coco_loops",
+      "brand": "Kellogg's",
+      "product_name": "Coco Loops",
+      "identity_reviewed": true
+    },
+    {
+      "id": 37,
+      "sku_key": "general_mills_cheerios",
+      "brand": "General Mills",
+      "product_name": "Cheerios 100% Whole Grain Oats",
+      "identity_reviewed": true
+    },
+    {
+      "id": 38,
+      "sku_key": "general_mills_honey_nut_cheerios",
+      "brand": "General Mills",
+      "product_name": "Honey Nut Cheerios",
+      "identity_reviewed": true
+    },
+    {
+      "id": 39,
+      "sku_key": "nature_valley_crunchy",
+      "brand": "Nature Valley",
+      "product_name": "Crunchy Oats n Honey",
+      "identity_reviewed": true
+    },
+    {
+      "id": 40,
+      "sku_key": "quaker_rolled_oats",
+      "brand": "Quaker",
+      "product_name": "Rolled Oats",
+      "identity_reviewed": true
+    },
+    {
+      "id": 41,
+      "sku_key": "quaker_quick_cook",
+      "brand": "Quaker",
+      "product_name": "Quick Cook Oats",
+      "identity_reviewed": true
+    },
+    {
+      "id": 42,
+      "sku_key": "nestle_nestum_grains_more",
+      "brand": "Nestle",
+      "product_name": "Nestum Grains and More",
+      "identity_reviewed": true
+    },
+    {
+      "id": 43,
+      "sku_key": "kelloggs_crunchy_nut",
+      "brand": "Kellogg's",
+      "product_name": "Crunchy Nut",
+      "identity_reviewed": true
+    },
+    {
+      "id": 44,
+      "sku_key": "lotus_corn_flakes",
+      "brand": "Lotus's",
+      "product_name": "Corn Flakes",
+      "identity_reviewed": true
+    },
+    {
+      "id": 45,
+      "sku_key": "post_oreo_os",
+      "brand": "Post",
+      "product_name": "Oreo O's",
+      "identity_reviewed": true
+    },
+    {
+      "id": 46,
+      "sku_key": "general_mills_cinnamon_toast_crunch",
+      "brand": "General Mills",
+      "product_name": "Cinnamon Toast Crunch",
+      "identity_reviewed": true
+    },
+    {
+      "id": 47,
+      "sku_key": "nestle_chocapic",
+      "brand": "Nestle",
+      "product_name": "Chocapic",
+      "identity_reviewed": true
+    },
+    {
+      "id": 48,
+      "sku_key": "nestle_nesquik",
+      "brand": "Nestle",
+      "product_name": "Nesquik Cereal",
+      "identity_reviewed": true
+    },
+    {
+      "id": 49,
+      "sku_key": "kelloggs_raisin_bran",
+      "brand": "Kellogg's",
+      "product_name": "Raisin Bran",
+      "identity_reviewed": true
+    },
+    {
+      "id": 50,
+      "sku_key": "post_honey_bunches_roasted",
+      "brand": "Post",
+      "product_name": "Honey Bunches of Oats Honey Roasted",
+      "identity_reviewed": true
+    }
+  ],
+  "reviewer": "AI visual review; not a manufacturer or human-certified SKU master"
+}
