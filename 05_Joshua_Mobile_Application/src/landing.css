@@ -214,8 +214,8 @@ body[data-view="landing"] .topbar { display: none !important; }
 .landing-page[data-lang="zh"] .lp-lead { max-width: 36em; }
 
 /* Floating product tiles (markup at the end of .lp-hero-stack; hero-tiles.js adds the hover response).
-   The layer lives inside the copy stack, so the tiles rise and fade with the headline in the scroll
-   choreography. z-index -1 puts them under the copy, and the copy's own layer (z-index 1, below) keeps
+   The layer lives inside the copy stack, so the tiles blur and fade back with the headline as the page
+   scrolls. z-index -1 puts them under the copy, and the copy's own layer (z-index 1, below) keeps
    them over the light streaks. The layer spans the frame from rail to rail and the stack from the top of
    the badge to the bottom of the buttons. Per tile: --tile-x is the centre measured in from the tile's
    own rail, --tile-y the centre measured down from the stack top (upper tiles) or up from the stack
@@ -237,7 +237,7 @@ body[data-view="landing"] .topbar { display: none !important; }
     lp-tile-sway var(--tile-sway) ease-in-out var(--tile-lag) infinite alternate,
     lp-tile-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--tile-in) backwards;
 }
-.lp-hero-tiles.is-paused .lp-hero-tile { animation-play-state: paused; }
+.lp-hero-tiles.is-paused .lp-hero-tile, .lp-hero.is-receded .lp-hero-tile { animation-play-state: paused; }
 .lp-hero-tile[data-side="left"] { left: calc(var(--tile-x) - var(--tile-s) / 2); }
 .lp-hero-tile[data-side="right"] { right: calc(var(--tile-x) - var(--tile-s) / 2); }
 .lp-hero-tile[data-band="upper"] { top: calc(var(--tile-y) - var(--tile-s) / 2); }
@@ -289,7 +289,7 @@ body[data-view="landing"] .topbar { display: none !important; }
     animation-direction: alternate, alternate, normal !important;
     animation-fill-mode: none, none, backwards !important;
   }
-  .lp-hero-tiles.is-paused .lp-hero-tile { animation-play-state: paused !important; }
+  .lp-hero-tiles.is-paused .lp-hero-tile, .lp-hero.is-receded .lp-hero-tile { animation-play-state: paused !important; }
 }
 /* Below 900px the side margins are too narrow for a tile beside the copy. In forced colours the painted
    tiles would only add noise. */
@@ -408,7 +408,8 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-readout-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .lp-source { font-size: 12px; color: var(--lp-text-soft); text-align: right; }
 
-/* Floating windows around the demo (absolute on wide screens, a grid below 1100px). */
+/* Floating windows around the demo: placed by the transition block below from 768px up, a grid under the demo on
+   phones. The offsets here are for a page without scripts. */
 .lp-float { position: absolute; z-index: 2; will-change: transform, opacity; }
 .lp-float-left { left: -132px; bottom: 56px; width: 276px; }
 .lp-float-right { right: -124px; top: 120px; width: 268px; }
@@ -452,6 +453,70 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-sos-pct { font-weight: 600; color: var(--lp-text); }
 .lp-sos-bar { grid-column: 1 / -1; height: 6px; border-radius: 999px; background: #F3F5F9; overflow: hidden; }
 .lp-sos-bar i { display: block; height: 100%; border-radius: inherit; background: var(--c); transform-origin: left center; transform: scaleX(0); transition: transform .5s var(--lp-ease); }
+
+/* ---------- Hero to demo transition (motion-entry.js adds .is-scrub from 768px up) ----------
+ * The copy and its tiles stay pinned under the navbar while the demo rises over them. The demo's frame then pins
+ * too: it is a stage that fills the screen under the navbar, with the window and its cards centred in it.
+ * The script sets the sizes, because the window has to fit a screen of any height, and scrubs the blur, opacity
+ * and scale. .lp-demo is as large as the window is at the end, so the cards are placed against that.
+ * Layers in the hero: the band with its stripes, streaks and rails, then the copy (1), then the demo (2). */
+.lp-demo-zoom { display: contents; } /* a box of its own only while the scroll scales it */
+.lp-hero.is-scrub { isolation: isolate; }
+.lp-hero.is-scrub .lp-hero-pin {
+  position: sticky; top: var(--lp-copy-top, 0px); z-index: 1;
+  display: grid; grid-template: 1fr auto 2fr / minmax(0, 1fr);
+  min-height: calc(284px + var(--lp-demo-top)); /* at least 300px of scrolling; only very tall screens need the extra */
+}
+.lp-hero.is-scrub .lp-hero-copy { grid-row: 2; }
+.lp-hero.is-scrub .lp-hero-stack { transform-origin: 50% 40%; }
+.lp-hero.is-receded .lp-hero-pin { pointer-events: none; }
+.lp-hero.is-scrub .lp-demo-band { display: flow-root; height: calc(var(--lp-stage-h) + 16px - var(--lp-demo-top) + var(--lp-stage-hold)); }
+/* The stage starts higher than the band by its own top margin, so the window still rests 16px under the copy. */
+.lp-hero.is-scrub .lp-demo-frame {
+  position: sticky; top: var(--lp-stage-top); z-index: 2;
+  height: var(--lp-stage-h); margin-top: calc(16px - var(--lp-demo-top)); padding-block: var(--lp-demo-top) 0;
+  pointer-events: none; /* the empty part of the stage must not cover the hero buttons */
+}
+.lp-hero.is-scrub .lp-demo { display: block; width: var(--lp-fit-w); height: var(--lp-fit-h); pointer-events: auto; }
+.lp-hero.is-scrub .lp-demo-zoom {
+  position: absolute; top: 0; left: 50%; display: block;
+  width: var(--lp-demo-w); margin-left: calc(var(--lp-demo-w) / -2); transform-origin: 50% 0;
+}
+.lp-hero.is-scrub .lp-demo-main { transform-origin: 50% 0; }
+/* Each card hangs over its side of the window by --hang: far enough to leave the outer products readable, no further
+   from the middle than its place at full size (--card-edge), and always 14px inside the screen. The wrapper's
+   transform is the scroll reveal; the card in it carries the smaller size used on narrow screens. */
+.lp-hero.is-scrub .lp-float {
+  --hang: min(var(--lp-side) - 14px, var(--card-edge) - var(--lp-fit-w) / 2, var(--card-w) * var(--lp-card-scale) - var(--lp-fit-w) * 0.115);
+  position: absolute; display: block; width: var(--card-w); will-change: auto;
+}
+.lp-hero.is-scrub .lp-float > .lp-window { height: auto; scale: var(--lp-card-scale); }
+.lp-hero.is-scrub .lp-float-mini { --card-w: 236px; --card-edge: 564px; top: calc(93px * var(--lp-fit)); left: calc(-1 * var(--hang)); transform-origin: 100% 50%; }
+.lp-hero.is-scrub .lp-float-left { --card-w: 276px; --card-edge: 592px; bottom: calc(56px * var(--lp-fit)); left: calc(-1 * var(--hang)); transform-origin: 100% 50%; }
+.lp-hero.is-scrub .lp-float-right { --card-w: 268px; --card-edge: 584px; top: calc(120px * var(--lp-fit)); right: calc(-1 * var(--hang)); transform-origin: 0 50%; }
+.lp-hero.is-scrub .lp-float-mini > .lp-window { transform-origin: 0 0; }
+.lp-hero.is-scrub .lp-float-left > .lp-window { transform-origin: 0 100%; }
+.lp-hero.is-scrub .lp-float-right > .lp-window { transform-origin: 100% 0; }
+/* Layers of their own, but only while the scroll moves them: at rest the text is painted at its exact size. */
+.lp-hero.is-moving .lp-hero-stack { will-change: transform, opacity, filter; }
+.lp-hero.is-moving .lp-demo-zoom { will-change: transform; }
+.lp-hero.is-moving .lp-float { will-change: transform, opacity; }
+/* Drawn for a few frames, once, to prepare the blur (warmBlur in motion-entry.js). It takes two layers. */
+.lp-speck { position: absolute; top: 0; left: 0; width: 24px; height: 24px; opacity: 0.01; pointer-events: none; }
+.lp-speck, .lp-speck i { background: linear-gradient(90deg, #FFFFFF, #E7EDFF); }
+.lp-speck i { position: absolute; inset: 4px; will-change: transform; }
+/* Upright tablets: two cards in a row under the window. */
+.lp-hero.is-stacked .lp-demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; height: auto; }
+.lp-hero.is-stacked .lp-demo-zoom { position: relative; grid-column: 1 / -1; height: var(--lp-fit-h); }
+.lp-hero.is-stacked :is(.lp-float-left, .lp-float-right) { position: relative; inset: auto; width: auto; transform-origin: 50% 0; }
+.lp-hero.is-stacked :is(.lp-float-left, .lp-float-right) > .lp-window { height: 100%; scale: none; }
+/* The two frames overlap while the demo rises, which would double their translucent rails, so the hero and the band
+   draw one pair instead. */
+.lp-hero.is-scrub .lp-frame { border-color: transparent; }
+.lp-hero.is-scrub::before, .lp-hero.is-scrub .lp-demo-band::after {
+  content: ""; position: absolute; inset: 0 max(0px, 50% - 600px);
+  border-inline: 1px solid var(--lp-rail); pointer-events: none;
+}
 
 /* ---------- Dark bands ---------- */
 .lp-dark { background: var(--lp-dark-bg); color: var(--lp-dark-text); }
@@ -679,6 +744,40 @@ body[data-view="landing"] .topbar { display: none !important; }
   71%, 100% { stroke-dashoffset: -1; opacity: 0; }
 }
 @keyframes lp-bloom { from { opacity: .42; } to { opacity: .72; } }
+/* Above 1920px the horizon keeps its 1920px proportions. Its height used to stop at 600px while the arc kept
+   growing, which pushed the rim up under the lead line and left no room for the curved marquee. */
+@media (min-width: 1921px) {
+  .lp-horizon { height: 31.25vw; margin-top: calc(156px - 15.01vw); }
+}
+/* Curved marquee (why-marquee.js): reasons to use ShelfAI glide right to left just above the glowing rim.
+   The SVG fills the same box as .lp-arc with the same viewBox and fit, so the text circle shares the rim's
+   centre. Sizes here are screen pixels; the script sets --marquee-unit (SVG units per pixel) so the type and
+   its distance from the rim stay the same while the artwork scales.
+   The side fades copy the Tech Stack marquee (10% of the page width), measured in from the frame rails. The mask
+   is on this layer only: the rim, its glow and the strings underneath keep their full brightness. */
+.landing-page .lp-why-marquee {
+  --marquee-size: clamp(17px, 11px + 0.9vw, 24px); /* 22.5px at 1280, 24px from 1440 */
+  --marquee-lift: 43px; /* rim to text baseline */
+  --marquee-unit: 1;
+  --marquee-rail: max(0px, 50% - 600px); /* .lp-frame is 1200px wide */
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  pointer-events: none; -webkit-user-select: none; user-select: none;
+  will-change: transform; /* its own layer, so moving text never repaints the blurred arc */
+  filter: drop-shadow(0 0 2px rgba(11, 13, 18, 0.9)); /* keeps letters sharp on the bright glow at the top of the arc */
+  -webkit-mask-image: linear-gradient(to right, transparent var(--marquee-rail), #000 calc(var(--marquee-rail) + 10%), #000 calc(90% - var(--marquee-rail)), transparent calc(100% - var(--marquee-rail)));
+  mask-image: linear-gradient(to right, transparent var(--marquee-rail), #000 calc(var(--marquee-rail) + 10%), #000 calc(90% - var(--marquee-rail)), transparent calc(100% - var(--marquee-rail)));
+  transition: opacity 1.2s ease 0.9s;
+}
+.lp-why-marquee.is-waiting { opacity: 0; transition: none; } /* until the light sweep draws the rim */
+.lp-why-marquee text {
+  font-family: var(--lp-font-sans); font-weight: 640; font-optical-sizing: none;
+  font-size: calc(var(--marquee-size) * var(--marquee-unit)); letter-spacing: 0.02em;
+  text-rendering: geometricPrecision; fill: var(--lp-dark-text); stroke: none;
+}
+.landing-page[data-lang="zh"] .lp-why-marquee text { letter-spacing: 0.06em; }
+.lp-why-marquee-dot { word-spacing: 0.55em; }
+@media (max-width: 899px) { .landing-page .lp-why-marquee { --marquee-lift: 36px; } }
+@media (forced-colors: active) { .lp-why-marquee text { fill: CanvasText; } }
 .lp-pillars { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--lp-dark-rail); }
 .lp-pillars li { padding: 36px 28px 56px; }
 .lp-pillars li + li { border-left: 1px solid var(--lp-dark-rail); }

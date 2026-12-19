@@ -5,9 +5,11 @@ import { animate, stagger, inView, scroll } from "motion";
 // inView() on the landing page is bound to the #landing element (container / root), never to
 // the window. Scroll-linked effects are scrubbed from one scroll() subscription, so they run
 // forwards when scrolling down and in reverse when scrolling back up.
-// When the user prefers reduced motion, only the navbar theme switch runs (it is state, not motion).
+// When the user prefers reduced motion, the navbar theme switch (it is state, not motion) and the hero
+// transition (the reader's own scrolling moves it) still run; everything that plays by itself is skipped.
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const scrubLayout = matchMedia("(min-width: 768px)"); // the pinned hero; phones keep the plain flow
 const wideLayout = matchMedia("(min-width: 1100px)");
 // Below 900px every band is taller than the screen, so pinned curtains would cover content before it
 // is read. There the bands scroll normally and the boundary is marked by overlap and a light dim.
@@ -19,6 +21,7 @@ let active = [];
 const clamp01 = (value) => Math.min(1, Math.max(0, value));
 const mix = (from, to, progress) => from + (to - from) * progress;
 const easeOut = (progress) => 1 - (1 - progress) ** 3;
+const smooth = (progress) => progress * progress * (3 - 2 * progress);
 const $$ = (selector, root = landing) => [...root.querySelectorAll(selector)];
 
 function stopAnimations() {
@@ -41,6 +44,7 @@ function enterDashboardView(main) {
  * top is the sum of the heights before it, and inner elements add their offsetTop chain. */
 
 const geo = { vh: 1, header: 64, blocks: [], byEl: new Map() };
+const layoutHooks = []; // set sizes, before anything is measured
 const measureHooks = [];
 const scrubs = [];
 
@@ -59,6 +63,8 @@ function docTop(el) {
 function measure() {
   if (!landing || landing.hidden || !landing.offsetHeight) return;
   geo.vh = landing.clientHeight || 1;
+  geo.header = landing.querySelector(".lp-header")?.offsetHeight || 64;
+  for (const hook of layoutHooks) hook();
   let top = 0;
   geo.blocks = [...landing.children].map((el) => {
     top += parseFloat(getComputedStyle(el).marginTop) || 0; // curtain overlap on narrow screens
@@ -67,7 +73,6 @@ function measure() {
     return entry;
   });
   geo.byEl = new Map(geo.blocks.map((entry) => [entry.el, entry]));
-  geo.header = geo.blocks[0] ? geo.blocks[0].height : 64;
   for (const hook of measureHooks) hook();
   update();
 }
@@ -151,7 +156,7 @@ function setupCurtains() {
 
   // Keyboard users must not land on controls hidden under a curtain: bring the control into view.
   landing.addEventListener("focusin", (event) => {
-    const block = event.target.closest("#landing > .lp-pin");
+    const block = event.target.closest("#landing > .lp-pin:not(.is-scrub)"); // the hero handles its own focus
     if (!block) return;
     const top = docTop(event.target);
     const y = landing.scrollTop;
@@ -159,43 +164,204 @@ function setupCurtains() {
   });
 }
 
-/* ---------- Hero: copy recedes while the flanking cards come into focus ---------- */
+/* ---------- Hero to demo: one change of depth, scrubbed by the scroll ----------
+ * From 768px up the hero copy and its floating tiles stay pinned under the navbar, blurring and fading back,
+ * while the demo window rises over them, scales down to fit the screen and gathers its three cards. Every style
+ * is worked out from the scroll position alone, so scrolling back up plays the same frames in reverse.
+ *
+ * The rise itself is the page's own scroll: landing.css makes the copy and the demo's stage sticky. The stage
+ * fills the screen under the navbar, so the page's scroll position when it pins is where the transition ends. */
 
-function setupHeroChoreography() {
-  const copy = landing.querySelector("[data-lp-copy]");
-  const floats = $$("[data-lp-float-wrap]");
-  let copyRange = 1;
-  let heroHeight = 1;
-  measureHooks.push(() => {
-    copyRange = Math.max(1, docTop(copy) + copy.offsetHeight - geo.header);
-    heroHeight = Math.max(1, geo.byEl.get(landing.querySelector(".lp-hero")).height);
+const DEMO_WIDTH = 920; // the window at full size, as in landing.css
+const DEMO_CHROME = 144; // height of its title bar, toolbar and readout; the shelf between them is 5:3
+const CARD_ROW = 248; // two of the cards in a row under the window, with the gap above them
+const SMALL_TEXT = 0.86; // short screens get a narrower window before its text goes below this scale
+const START_SCALE = 1.09; // how much larger than full size the window waits under the hero
+const REST = 150; // ms without a scroll before the moving layers are given back
+const BLUR = 10; // px, at its strongest
+const MIN_BLUR = 0.7; // px: anything softer is hard to see, and the slowest of the shaders below are for those
+
+function setupHeroScrub() {
+  const hero = landing.querySelector(".lp-hero");
+  const pin = hero.querySelector(".lp-hero-pin");
+  const copy = hero.querySelector("[data-lp-copy]");
+  const frame = hero.querySelector(".lp-demo-frame");
+  const demo = hero.querySelector(".lp-demo");
+  const zoom = hero.querySelector(".lp-demo-zoom");
+  const main = hero.querySelector("[data-lp-demo-main]");
+  const reveal = { mini: [0.25, 0.7], left: [0.35, 0.85], right: [0.45, 0.95] }; // each card's part of the scroll
+  const cards = $$("[data-lp-float-wrap]", hero).map((el) => ({
+    el,
+    span: reveal[el.querySelector("[data-lp-float]").dataset.lpFloat],
+    x: Number(el.dataset.fromX), // where it starts, tucked in towards the window
+    y: Number(el.dataset.fromY),
+    top: 0,
+  }));
+  const vars = new Map();
+  let on = false;
+  let stacked = false;
+  let from = 1; // the window's scale at the start and at the end
+  let fit = 1;
+  let start = 0; // scroll positions: the copy pins, the demo settles, the next band starts to rise
+  let end = 1;
+  let release = 1;
+  let last = -1;
+  let rest = 0;
+  let warm = false;
+
+  function setVar(name, value) {
+    if (vars.get(name) === value) return;
+    vars.set(name, value);
+    hero.style.setProperty(name, value);
+  }
+
+  function clear() {
+    for (const name of vars.keys()) hero.style.removeProperty(name);
+    vars.clear();
+    clearTimeout(rest);
+    hero.classList.remove("is-receded", "is-stacked", "is-moving");
+    main.style.removeProperty("scale");
+    for (const el of [copy, zoom, ...cards.map((card) => card.el)]) {
+      for (const name of ["opacity", "filter", "transform", "pointer-events"]) el.style.removeProperty(name);
+    }
+  }
+
+  // Chromium compiles a shader the first time it draws each class of blur, and the page stands still meanwhile. Draw
+  // one of each while the hero appears, on a speck too faint to see, so that none is left for the first scroll.
+  async function warmBlur() {
+    const speck = document.createElement("div");
+    speck.className = "lp-speck";
+    speck.setAttribute("aria-hidden", "true");
+    speck.append(document.createElement("i"));
+    hero.append(speck);
+    for (const radius of [1, 2, 4, 5, 6]) { // in device pixels, one per class
+      speck.style.filter = `blur(${radius / devicePixelRatio}px)`;
+      for (let frame = 0; frame < 3; frame += 1) await new Promise(requestAnimationFrame);
+    }
+    speck.remove();
+  }
+
+  // Nothing here may depend on the height of the copy: a language switch changes that, and it must not
+  // resize the hero a second time.
+  layoutHooks.push(() => {
+    if (scrubLayout.matches !== on) {
+      on = scrubLayout.matches;
+      hero.classList.toggle("is-scrub", on);
+      if (!on) clear();
+    }
+    if (!on) return;
+    if (!warm) {
+      warm = true;
+      warmBlur();
+    }
+    const room = landing.clientWidth;
+    const stage = Math.max(400, geo.vh - geo.header); // a phone on its side scrolls the last bit into view
+    const tallest = stage - 2 * Math.max(14, stage * 0.036);
+    const gutter = parseFloat(getComputedStyle(frame).paddingLeft);
+    const plan = (widest, area) => {
+      const legible = Math.max(600, (area / SMALL_TEXT - DEMO_CHROME) / 0.6);
+      const width = 2 * Math.round(Math.min(DEMO_WIDTH, widest, legible) / 2);
+      return { width, area, shown: width * Math.min(1, area / (DEMO_CHROME + 0.6 * width)) };
+    };
+    // The cards hang over both sides of the window. Where the screen is too narrow for that and tall enough
+    // (a tablet held upright) two of them stand in a row under it instead, which hides none of the shelf.
+    const beside = plan(room * 0.76 - 10, tallest);
+    const below = plan(room - 2 * gutter, tallest - CARD_ROW);
+    stacked = !wideLayout.matches && below.shown >= beside.shown;
+    hero.classList.toggle("is-stacked", stacked);
+    const { width, area } = stacked ? below : beside;
+    setVar("--lp-demo-w", `${width}px`);
+    const fitWidth = 2 * Math.round((width * Math.min(1, area / main.offsetHeight)) / 2);
+    fit = fitWidth / width;
+    from = Math.min(DEMO_WIDTH * START_SCALE, room - gutter) / width;
+    const hold = Math.round(Math.min(160, Math.max(110, stage * 0.2)));
+    setVar("--lp-stage-top", `${geo.header}px`);
+    setVar("--lp-stage-h", `${stage}px`);
+    setVar("--lp-stage-hold", `${hold}px`);
+    setVar("--lp-fit", fit.toFixed(5));
+    setVar("--lp-fit-w", `${fitWidth}px`);
+    setVar("--lp-fit-h", `${Math.round(main.offsetHeight * fit)}px`);
+    setVar("--lp-side", `${(room - fitWidth) / 2}px`);
+    setVar("--lp-card-scale", (0.8 + 0.2 * clamp01((room - 758) / 432)).toFixed(3));
+    setVar("--lp-demo-top", `${Math.floor((stage - demo.offsetHeight) / 2)}px`);
   });
+
+  measureHooks.push(() => {
+    if (!on) return;
+    // A copy taller than the screen first scrolls until its buttons are in view, then pins.
+    const block = copy.parentElement;
+    const copyTop = Math.min(geo.header, geo.vh - block.offsetTop - block.offsetHeight);
+    setVar("--lp-copy-top", `${copyTop}px`);
+    start = geo.header - copyTop;
+    end = Math.max(start + 1, pin.offsetHeight + parseFloat(getComputedStyle(frame).marginTop));
+    release = end + parseFloat(vars.get("--lp-stage-hold"));
+    for (const card of cards) card.top = card.el.offsetTop;
+    last = -1;
+  });
+
+  // p is the progress, 0 to 1. While the scroll moves them, the copy, the window and the cards are layers of their
+  // own (is-moving in landing.css), so no frame has to paint them again. The window is then painted once at its
+  // largest and scaled down from there, which keeps it sharp in both directions. At rest everything is painted at
+  // its exact size.
+  function draw(p, moving) {
+    hero.classList.toggle("is-moving", moving);
+    const away = smooth(clamp01(p / 0.9)); // 0 sharp and close, 1 gone
+    copy.style.opacity = away ? (1 - away).toFixed(3) : "";
+    copy.style.filter = BLUR * away >= MIN_BLUR && away < 1 ? `blur(${(BLUR * away).toFixed(2)}px)` : "";
+    copy.style.transform = away ? `scale(${mix(1, 0.94, away).toFixed(4)})` : "";
+    // From here on the copy is background: it lets clicks through to the demo and its tiles hold still.
+    hero.classList.toggle("is-receded", p >= 0.45);
+    const scale = mix(from, fit, smooth(p));
+    const shown = (moving ? scale / from : scale).toFixed(5);
+    main.style.scale = moving ? String(from) : "";
+    zoom.style.transform = Number(shown) === 1 ? "" : `scale(${shown})`;
+    const taller = scale / fit - 1; // while the window is larger, the spot beside each card sits lower
+    for (const card of cards) {
+      const t = easeOut(clamp01((p - card.span[0]) / (card.span[1] - card.span[0])));
+      const x = (stacked ? 0 : card.x) * (1 - t);
+      const dy = (stacked ? 28 : card.y) * (1 - t) + card.top * taller;
+      const { style } = card.el;
+      style.opacity = t < 1 ? Math.min(1, t * 1.5).toFixed(3) : "";
+      style.transform = p < 1 ? `translate3d(${x.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${mix(0.92, 1, t).toFixed(4)})` : "";
+      style.pointerEvents = t < 0.5 ? "none" : "";
+    }
+  }
 
   scrubs.push((y) => {
-    const p = clamp01(y / copyRange);
-    copy.style.opacity = mix(1, 0.15, p).toFixed(3);
-    copy.style.transform = p ? `translate3d(0, ${(-56 * p).toFixed(1)}px, 0) scale(${mix(1, 0.96, p).toFixed(4)})` : "";
+    if (!on) return;
+    const p = clamp01((y - start) / (end - start));
+    if (p === last) return;
+    const moving = last >= 0; // -1 after a layout change, which is drawn at rest straight away
+    last = p;
+    draw(p, moving);
+    clearTimeout(rest);
+    if (moving) rest = setTimeout(draw, REST, p, false);
+  });
 
-    if (!wideLayout.matches) return;
-    const focus = easeOut(clamp01(y / (geo.vh * 0.42)));
-    const depth = clamp01(y / heroHeight);
-    for (const el of floats) {
-      const rest = 1 - focus;
-      const x = Number(el.dataset.fromX) * rest;
-      const dy = Number(el.dataset.fromY) * rest + Number(el.dataset.lpParallax) * depth;
-      el.style.opacity = focus.toFixed(3);
-      el.style.filter = rest > 0.001 ? `blur(${(8 * rest).toFixed(2)}px)` : "none";
-      el.style.transform = `translate3d(${x.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${mix(0.94, 1, focus).toFixed(4)})`;
+  // Keyboard focus brings its half of the transition back into view: the buttons at the start, the demo at the end.
+  hero.addEventListener("focusin", (event) => {
+    if (!on || !event.target.matches(":focus-visible")) return;
+    const y = landing.scrollTop;
+    if (demo.contains(event.target)) {
+      if (y < end || y > release) landing.scrollTop = end;
+    } else if (y > mix(start, end, 0.15)) {
+      landing.scrollTop = start;
     }
   });
 
-  wideLayout.addEventListener("change", () => {
-    for (const el of floats) {
-      el.style.opacity = "";
-      el.style.filter = "";
-      el.style.transform = "";
-    }
-    update();
+  scrubLayout.addEventListener("change", measure);
+}
+
+/** Below 768px nothing is pinned: the copy fades a little as it scrolls away. */
+function setupHeroFade() {
+  const copy = landing.querySelector("[data-lp-copy]");
+  let range = 1;
+  measureHooks.push(() => { range = Math.max(1, docTop(copy) + copy.offsetHeight - geo.header); });
+  scrubs.push((y) => {
+    if (scrubLayout.matches) return;
+    const p = clamp01(y / range);
+    copy.style.opacity = mix(1, 0.15, p).toFixed(3);
+    copy.style.transform = p ? `translate3d(0, ${(-56 * p).toFixed(1)}px, 0) scale(${mix(1, 0.96, p).toFixed(4)})` : "";
   });
 }
 
@@ -289,8 +455,8 @@ function setupReveals() {
     for (const child of children) child.style.opacity = "0";
     inView(group, () => { pop(children, stagger(0.08)); }, options);
   }
-  // Below 1100px the flanking cards sit in a grid under the demo and simply pop in.
-  if (!wideLayout.matches) {
+  // Below 768px the flanking cards sit in a grid under the demo and simply pop in.
+  if (!scrubLayout.matches) {
     for (const card of $$("[data-lp-float]")) {
       card.style.opacity = "0";
       inView(card, () => { pop(card); }, options);
@@ -412,9 +578,11 @@ function enterView(view) {
 
 if (landing) {
   setupHeaderTheme();
+  // Windows reports reduced motion whenever its animations are off, so this one is not behind that switch.
+  setupHeroScrub();
   if (!reduceMotion.matches) {
     setupCurtains();
-    setupHeroChoreography();
+    setupHeroFade();
     setupQuoteWords();
     setupWhyFocus();
     setupHorizon();
@@ -425,6 +593,7 @@ if (landing) {
   const resize = new ResizeObserver(() => measure());
   for (const block of landing.children) resize.observe(block);
   resize.observe(landing);
+  resize.observe(landing.querySelector("[data-lp-demo-main]")); // its height decides the hero's fit
   if (document.fonts) document.fonts.ready.then(measure);
   measure();
 }

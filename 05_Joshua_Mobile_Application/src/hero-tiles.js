@@ -11,7 +11,8 @@
  * a tile is moving; at rest the inline transform is removed and the CSS pose applies again.
  * prefers-reduced-motion keeps the effect (Windows reports it whenever animations are turned off) with
  * smaller pushes and kicks and heavier damping. The CSS float pauses while the tiles are off-screen or
- * covered by the next band, the same test hero-streaks.js uses.
+ * covered by the next band, the same test hero-streaks.js uses. While the scroll has sent the pinned copy into
+ * the background (is-receded, set by motion-entry.js) landing.css pauses it too and the cursor is ignored here.
  */
 (() => {
   "use strict";
@@ -174,7 +175,16 @@
     }
   }
 
+  function leave() {
+    pointer.over = false;
+    wake();
+  }
+
   function track(event) {
+    if (hero.classList.contains("is-receded")) {
+      if (pointer.over) leave();
+      return;
+    }
     pointer.dx = pointer.over ? event.clientX - pointer.x : 0;
     pointer.x = event.clientX;
     pointer.y = event.clientY;
@@ -199,10 +209,7 @@
   // finger, so the tile settles again.
   hero.addEventListener("pointermove", track, { passive: true });
   hero.addEventListener("pointerdown", track, { passive: true });
-  hero.addEventListener("pointerleave", () => {
-    pointer.over = false;
-    wake();
-  }, { passive: true });
+  hero.addEventListener("pointerleave", leave, { passive: true });
 
   // #landing is the scroll container, so it is the observer root. When the landing page is hidden for a
   // dashboard route the layer stops intersecting and the float pauses with it.
