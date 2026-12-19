@@ -41,7 +41,8 @@ def check_photos(model, conf=None):
             mistakes.append({"photo": photo.name, "mistake": "missed", "real_product": hand[hand_i]["name"],
                              "ai_said": "-", "confidence": "-"})
 
-        rows.append({"photo": photo.name, "products": len(hand), "ai_boxes": len(ai),
+        rows.append({"photo": photo.name, "keanu_used_it_for": common.keanu_used(photo.name),
+                     "products": len(hand), "ai_boxes": len(ai),
                      "found": len(found_pairs), "correct": len(correct_pairs),
                      "real_sos": common.sos_text(common.share_of_shelf(common.count_by_brand(hand))),
                      "ai_sos": common.sos_text(common.share_of_shelf(common.count_by_brand(ai)))})
@@ -86,6 +87,9 @@ def main():
 
     rows, mistakes, pictures = check_photos(model)
     total = totals(rows)
+    # Fair test: only the photos Keanu did not train on
+    unseen = [r for r in rows if r["keanu_used_it_for"] != "training"]
+    total_unseen = totals(unseen) if unseen else None
 
     # Compare thresholds around the active app default of 0.50.
     sweep = []
@@ -100,6 +104,8 @@ def main():
     draw(pictures)
     text = ("# AI vs hand-drawn boxes\n\n"
             "## Total\n\n" + common.table([total]) +
+            ("\n## Total, only photos Keanu did not train on (fair test)\n\n" + common.table([total_unseen])
+             if total_unseen else "") +
             "\n## Per photo\n\n" + common.table(rows) +
             "\n## Mistakes\n\n" + common.table(mistakes) +
             "\n## Confidence threshold\n\n" + common.table(sweep))

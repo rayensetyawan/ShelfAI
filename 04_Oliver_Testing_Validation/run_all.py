@@ -41,7 +41,7 @@ for name, command in steps:
         last_line = run.stdout.strip().splitlines()[-1].strip("= ")
         summary.append("  " + last_line)
 
-text = "# Test run summary\n\n" + "\n".join(summary) + "\n\nXFAIL = unresolved identity target; see validation_report/CURRENT_VALIDATION_2026-12-17.md.\n"
+text = "# Test run summary\n\n" + "\n".join(summary) + "\n\nXFAIL = known bug that is still open, see validation_report/bug_log.md\n"
 (results / "SUMMARY.md").write_text(text, encoding="utf-8")
 print()
 print(text)

@@ -1,3 +1,3 @@
-photo,products,ai_boxes,found,correct,real_sos,ai_sos
-IMG_20261203_194659.jpg,7,7,7,7,Nestle 100.0%,Nestle 100.0%
-IMG_6422.jpg,7,2,2,2,"Kellogg's 71.43%, Nestle 28.57%",Kellogg's 100.0%
+photo,keanu_used_it_for,products,ai_boxes,found,correct,real_sos,ai_sos
+IMG_20261203_194659.jpg,training,7,7,7,7,Nestle 100.0%,Nestle 100.0%
+IMG_6422.jpg,test,7,2,2,2,"Kellogg's 71.43%, Nestle 28.57%",Kellogg's 100.0%

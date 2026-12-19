@@ -1,0 +1,3 @@
+Current folders (02 + 03):     /health = ok, /analyze = 200
+Final folder (06 backend + analytics): /health = ok, /analyze = 200
+(/analyze should be 200. 500 means the backend can't find Bryan's engine, see BUG-02.)

@@ -12,13 +12,10 @@ Every SOS value from the app was recalculated by hand. Mistakes found: 0
 | IMG_6422.jpg | Kellogg's | 5 | 2 | 71.43 | 100.0 | 28.57 |
 | IMG_6422.jpg | Nestle | 2 | 0 | 28.57 | 0.0 | 28.57 |
 
-Could not find platform independent libraries <prefix>
-E:\ShelfAI\ShelfAI\ShelfAI\02_Ryan_Backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
-  from starlette.testclient import TestClient as TestClient  # noqa
-2026-12-17 16:09:18,007 INFO shelfai.inference: Class check OK: 43 classes match the catalog.
-2026-12-17 16:09:18,007 INFO shelfai.api: Model loaded: best.pt
-2026-12-17 16:09:20,379 INFO shelfai.api: Warm-up finished in 2359 ms
-2026-12-17 16:09:20,728 INFO shelfai.api: POST /analyze file=IMG_20261203_194659.jpg bytes=1732662 image=3794x994 detections=7 conf=0.50 iou=0.45 time=292ms
-2026-12-17 16:09:20,735 INFO httpx: HTTP Request: POST http://testserver/analyze "HTTP/1.1 200 OK"
-2026-12-17 16:09:21,365 INFO shelfai.api: POST /analyze file=IMG_6422.jpg bytes=4085282 image=4032x3024 detections=2 conf=0.50 iou=0.45 time=614ms
-2026-12-17 16:09:21,375 INFO httpx: HTTP Request: POST http://testserver/analyze "HTTP/1.1 200 OK"
+2026-12-19 20:03:32,381 INFO shelfai.inference: Class check OK: 43 classes match the catalog.
+2026-12-19 20:03:32,382 INFO shelfai.api: Model loaded: best.pt
+2026-12-19 20:03:37,293 INFO shelfai.api: Warm-up finished in 4911 ms
+2026-12-19 20:03:38,086 INFO shelfai.api: POST /analyze file=IMG_20261203_194659.jpg bytes=1732662 image=3794x994 detections=7 conf=0.50 iou=0.45 time=545ms
+2026-12-19 20:03:38,098 INFO httpx2: HTTP Request: POST http://testserver/analyze "HTTP/1.1 200 OK"
+2026-12-19 20:03:39,463 INFO shelfai.api: POST /analyze file=IMG_6422.jpg bytes=4085282 image=4032x3024 detections=2 conf=0.50 iou=0.45 time=1338ms
+2026-12-19 20:03:39,501 INFO httpx2: HTTP Request: POST http://testserver/analyze "HTTP/1.1 200 OK"

@@ -2,7 +2,7 @@
 
 Testing and validation for ShelfAI (Member 4, Oliver).
 
-The active backend uses a 43-class model and Bryan's analytics engine. The original 14-15 December report and generated result files describe the older 18-class model; read [current validation status](validation_report/CURRENT_VALIDATION_2026-12-17.md) before quoting accuracy numbers. Historical hand labels use the old class IDs, which `scripts/common.py` maps to current SKU keys. `heagan_*` and `richie_*` are user-confirmed original store photos.
+The backend now uses Keanu's new 43-class model (19 Dec). The first part of the report and bug log describe the old 18-class model I tested on 14 and 15 December. The re-test with the new model is in section 8 of `validation_report/final_testing_report.md` and in the "Status on 19 Dec" lines of `validation_report/bug_log.md`.
 
 ```
 04_Oliver_Testing_Validation/
@@ -17,16 +17,16 @@ The active backend uses a 43-class model and Bryan's analytics engine. The origi
 
 ## How to run
 
-Install Ryan's backend packages (`pip install -r ../02_Ryan_Backend/requirements.txt`); the active model and matching catalog are already in `02_Ryan_Backend/models/`. From the repository root:
+Install Ryan's backend packages into your own virtual environment (`python -m pip install -r ../02_Ryan_Backend/requirements.txt`). The model and its catalog are already in `02_Ryan_Backend/models/`. Then:
 
 ```
-& 02_Ryan_Backend/.venv/Scripts/python.exe -m pytest -q 04_Oliver_Testing_Validation/tests
-& 02_Ryan_Backend/.venv/Scripts/python.exe 04_Oliver_Testing_Validation/run_all.py
+cd 04_Oliver_Testing_Validation
+python run_all.py
 ```
 
-The full run is slower because it performs model inference across the photo sets. Open `test_results/SUMMARY.md` after it completes. The test suite checks functionality; accuracy claims must cite the annotated photo family and model version.
+It takes about 3 to 5 minutes. Then open `test_results/SUMMARY.md`.
 
-To also compare an old and a new model: `python run_all.py best_old.pt best_new.pt`
+To also compare the old and the new model: `python run_all.py ..\02_Ryan_Backend\models\best_18class_old.pt ..\02_Ryan_Backend\models\best.pt`. Each model is tested with its own settings and product list.
 
 ## tests/
 

@@ -88,6 +88,33 @@ def load_legacy_catalog():
 LEGACY_NAMES, LEGACY_BRANDS = load_legacy_catalog()
 
 
+# ---------------------------------------------------------------
+# Which photos Keanu used to build the model (from his images.csv)
+# ---------------------------------------------------------------
+# A photo the model was trained on is not a fair test, because the model may just remember it.
+# Keanu's file says for each photo: train, val (used to pick the best model) or test.
+KEANU_IMAGES = SHELFAI_FOLDER / "01_Keanu_AI_Dataset_Training" / "training" / "full_rebuild" / "images.csv"
+
+
+def load_keanu_split():
+    split = {}
+    if KEANU_IMAGES.exists():
+        with open(KEANU_IMAGES, encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                split[Path(row["image"]).stem] = row["split"]
+    return split
+
+
+KEANU_SPLIT = load_keanu_split()
+
+
+def keanu_used(photo_name):
+    # "training", "validation", "test" or "not used". Works with or without the file ending.
+    # The low_light and low_quality copies have the same name as the normal photo they were made from.
+    split = KEANU_SPLIT.get(Path(photo_name).stem)
+    return {"train": "training", "val": "validation", "test": "test"}.get(split, "not used")
+
+
 def brand_of(product_name):
     # Products the catalog doesn't know (for example "cereal_product") get brand "Unknown"
     return BRANDS.get(product_name, LEGACY_BRANDS.get(product_name, "Unknown"))
@@ -123,7 +150,20 @@ def load_model(weights_file=None):
     if weights_file is None:
         settings = Settings()
     else:
-        settings = Settings(weights_path=Path(weights_file))
+        weights_file = Path(weights_file)
+        extra = {}
+        # An old model like best_18class_old.pt has its own settings and catalog files next to it
+        # (model_settings_18class_old.json, sku_catalog_18class_old.json). Use them, so the old model
+        # is tested with its own image size, confidence and product names, not the new model's.
+        tag = weights_file.stem[len("best_"):] if weights_file.stem.startswith("best_") else None
+        if tag:
+            own_settings = weights_file.parent / ("model_settings_" + tag + ".json")
+            own_catalog = weights_file.parent / ("sku_catalog_" + tag + ".json")
+            if own_settings.exists():
+                extra["model_settings_path"] = own_settings
+            if own_catalog.exists():
+                extra["sku_catalog_path"] = own_catalog
+        settings = Settings(weights_path=weights_file, **extra)
     return YoloDetector(settings)
 
 

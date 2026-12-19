@@ -11,4 +11,3 @@
 {'effect': 'small_blur', 'products': 14, 'found_%': 85.7, 'correct_%': 78.6}
 {'effect': 'strong_blur', 'products': 14, 'found_%': 35.7, 'correct_%': 35.7}
 {'effect': 'covered', 'products': 14, 'found_%': 64.3, 'correct_%': 64.3}
-Could not find platform independent libraries <prefix>

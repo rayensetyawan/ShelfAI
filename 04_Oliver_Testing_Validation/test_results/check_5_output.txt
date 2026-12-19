@@ -1,21 +1,4 @@
-{'model': 'box1_dec11.pt', 'classes': 1, 'products': 14, 'found_%': 92.9, 'correct_%': 0.0}
-{'model': 'sku18_dec08_ep63.pt', 'classes': 18, 'products': 14, 'found_%': 78.6, 'correct_%': 7.1}
-{'model': 'sku18_dec10.pt', 'classes': 18, 'products': 14, 'found_%': 100.0, 'correct_%': 57.1}
-CLASS CHECK: Class id 1 ('nestle_koko_krunch_strawberry') is in the catalog but NOT in the model; the model can never output it.
-CLASS CHECK: Class id 2 ('nestle_milo') is in the catalog but NOT in the model; the model can never output it.
-CLASS CHECK: Class id 3 ('nestle_trix') is in the catalog but NOT in the model; the model can never output it.
-CLASS CHECK: Class id 4 ('nestle_honey_stars') is in the catalog but NOT in the model; the model can never output it.
-CLASS CHECK: Class id 5 ('nestle_gold_corn_flakes') is in the catalog but NOT in the model; the model can never output it.
-CLASS CHECK: Class id 6 ('nestle_gold_honey_flakes') is in the catalog but NOT in the model; the model can never output it.
-CLASS CHECK: Class id 7 ('kelloggs_coco_pops') is in the catalog but NOT in the model; the model can never output it.
-CLASS CHECK: Class id 8 ('kelloggs_coco_chex') is in the catalog but NOT in the model; the model can never output it.
-CLASS CHECK: Class id 9 ('kelloggs_frosties') is in the catalog but NOT in the model; the model can never output it.
-CLASS CHECK: Class id 10 ('kelloggs_froot_loops') is in the catalog but NOT in the model; the model can never output it.
-CLASS CHECK: Class id 11 ('kelloggs_unicorn_froot_loops') is in the catalog but NOT in the model; the model can never output it.
-CLASS CHECK: Class id 12 ('kelloggs_corn_flakes') is in the catalog but NOT in the model; the model can never output it.
-CLASS CHECK: Class id 13 ('kelloggs_corn_flakes_honey_crunch') is in the catalog but NOT in the model; the model can never output it.
-CLASS CHECK: Class id 14 ('kelloggs_corn_flakes_strawberry') is in the catalog but NOT in the model; the model can never output it.
-CLASS CHECK: Class id 15 ('nestle_koko_krunch_duo') is in the catalog but NOT in the model; the model can never output it.
-CLASS CHECK: Class id 16 ('nestle_kitkat') is in the catalog but NOT in the model; the model can never output it.
-CLASS CHECK: Class id 17 ('other_cereal') is in the catalog but NOT in the model; the model can never output it.
-CLASS CHECK: Class id 0 name mismatch: model='cereal_product', catalog='nestle_koko_krunch'.
+Testing best_18class_old.pt ...
+{'model': 'best_18class_old.pt', 'classes': 18, 'conf': 0.35, 'imgsz': 640, 'products': 14, 'found_%': 100.0, 'correct_%': 57.1, 'correct_%_not_trained_on': 14.3}
+Testing best.pt ...
+{'model': 'best.pt', 'classes': 43, 'conf': 0.5, 'imgsz': 800, 'products': 14, 'found_%': 64.3, 'correct_%': 64.3, 'correct_%_not_trained_on': 28.6}

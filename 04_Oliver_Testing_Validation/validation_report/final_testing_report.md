@@ -1,6 +1,6 @@
 # ShelfAI final testing report
 
-> Historical report for the 10 December 18-class model, tested 14-15 December 2026. These accuracy figures and the 0.35 threshold do not describe the active 43-class model. See [current validation status](CURRENT_VALIDATION_2026-12-17.md). The user later confirmed that the `heagan_*` and `richie_*` images are original store photos; provenance statements below have been corrected without changing the recorded old-model results.
+Sections 1 to 7 describe the old 18-class model I tested on 14 and 15 December. Section 8 is the re-test of Keanu's new 43-class model on 19 December, with the fixes made after it.
 
 Oliver (Member 4, testing and validation)
 SOF106 Principles of Artificial Intelligence
@@ -53,8 +53,6 @@ Counting rule: one facing is one product front you can see in the front row. Pro
 
 ## 3. How each test was done
 
-| Test | What it checks | Photos used |
-|---|---|---|
 Automated tests (tests/ folder, 34 tests):
 
 | Test file | What it checks | Photos used |
@@ -182,3 +180,100 @@ The software side works well. The backend handles uploads and errors properly, B
 The AI model is the weak part. On real photos it finds about 93% of the products but names only about half of them correctly. On the team photos it calls almost everything Honey Stars and never says Kellogg's, so the SOS is wrong. It also loses most products in dark or blurry photos.
 
 Next step: Keanu checks the training labels, adds more varied photos and retrains. Then I run python run_all.py again and compare the old and new model.
+
+## 8. Re-test with the new 43-class model (19 December)
+
+Sections 8.1 to 8.5 were written by the team from Oliver's saved 19 December results in test_results/ and from bug_log.md. Section 8.6 covers the fixes made after his re-test.
+
+### 8.1 What changed
+
+The backend now uses Keanu's new model (seed2026_800 / best) with 43 classes, confidence 0.50 and image size 800. The same tests and checks were run again with Bryan's engine.
+
+Some test photos were used to build this model (ISSUE-16). IMG_20261203 and the heagan photos were used for training, and the richie photos were used to choose the best model. Only IMG_6422, 001 to 008 and the occluded photos count as a fair test.
+
+### 8.2 Automated tests
+
+34 tests: 33 passed, 1 XFAIL, 0 failed. The XFAIL is BUG-01 (at least 80% right names). The tests for BUG-02, 04, 05 and 10 now pass. /analyze returns 200 in both the 02 + 03 folders and the final folder layout, and the SOS recalculation again found 0 mistakes.
+
+### 8.3 AI accuracy on set A
+
+| Photo | Used by Keanu for | Products | Found | Correct name | Real SOS | App SOS |
+|---|---|---|---|---|---|---|
+| IMG_20261203 | training | 7 | 7 | 7 | Nestle 100% | Nestle 100% |
+| IMG_6422 | test | 7 | 2 | 2 | Kellogg's 71.43%, Nestle 28.57% | Kellogg's 100% |
+
+Old and new model, each with its own settings:
+
+| Model | Found | Correct name | Correct name on IMG_6422 only |
+|---|---|---|---|
+| Old, 18 classes | 100% | 57.1% | 14.3% |
+| New, 43 classes | 64.3% | 64.3% | 28.6% |
+
+The new model names every box it draws on these two photos correctly, but it misses 5 of the 7 products on IMG_6422. One of them is a KitKat, which it does not support (BUG-14). With a confidence of 0.25 to 0.40 it finds 85.7% of the 14 products instead of 64.3%, but two photos are not enough to choose a new setting.
+
+### 8.4 Bad photo conditions (set A)
+
+| Condition | Products found | Correct name |
+|---|---|---|
+| Original | 64.3% | 64.3% |
+| Small blur | 85.7% | 78.6% |
+| Strong blur | 35.7% | 35.7% |
+| Dark | 64.3% | 64.3% |
+| Noise | 64.3% | 57.1% |
+| Covered | 64.3% | 64.3% |
+
+Small blur scoring higher than the original shows how much the result can move with only 14 products. Strong blur is still a problem (BUG-10).
+
+### 8.5 Team photos (sets B and C)
+
+| Set | Photos | Boxes | Photos with no boxes | Called Honey Stars | Kellogg's boxes |
+|---|---|---|---|---|---|
+| Normal | 57 | 1625 | 0 | 10.4% | 589 |
+| Low light | 57 | 963 | 1 | 6.1% | 252 |
+| Low quality | 57 | 1380 | 0 | 12.4% | 474 |
+| Occluded | 12 | 261 | 0 | 18.8% | 56 |
+
+Compared with the normal photos, 47.0% of the boxes are lost in low light and 19.8% in low quality. The old model lost 68% and 77%.
+
+Counts compared with the manual counts in set C:
+
+| Photos | Products | Boxes | Counted under the right name |
+|---|---|---|---|
+| Normal, not used by Keanu (6) | 56 | 52 | 85.7% |
+| Normal, Keanu training (2) | 38 | 39 | 52.6% |
+| Normal, Keanu validation (3) | 63 | 51 | 44.4% |
+| Normal, all (11) | 157 | 142 | 61.1% |
+| Occluded, not used by Keanu (4) | 103 | 87 | 74.8% |
+
+This check compares counts only. It does not check box positions, so it cannot be compared directly with the box-by-box table in 4.6.
+
+### 8.6 Fixes after the re-test
+
+These were made and tested by the team later on 19 December. Details are in bug_log.md.
+
+- BUG-03 fixed: /health returns "degraded" with analytics_error when the analytics engine can't load
+- BUG-07 fixed: the home page returns a clean 404 when index.html is missing, and /web/ addresses also return 404 when the frontend folder is missing
+- BUG-08 fixed: Bryan's engine is made once and reused, with identical results on repeated calls
+- BUG-18 fixed: Bryan's folder now has the 43-product catalog
+- INT-1 fixed: assemble.py copies every page file into 06_Final_Integrated_Project, and the smoke test passes with 15 of 15 page files returning HTTP 200
+- The frontend (F-1 to F-5, CAM-1), documents and settings (D-1 to D-3) and the old training script (DOC-1) were also cleaned up
+
+Correction for BUG-15: not confirmed. The claim of about twice as many boxes compared an average over 57 photos with counts from only 11 of them. On those same 11 photos the model drew 142 boxes for 157 products.
+
+Tests after the fixes: backend 86 of 86 (80 existing and 6 new, which also confirms BUG-06), Bryan's engine 7 of 7, and Oliver's suite again 33 passed and 1 XFAIL.
+
+### 8.7 Where the bugs stand
+
+bug_log.md now has 19 entries: 1 critical, 6 high, 9 medium and 3 low. 10 are fixed, 1 is mostly fixed (BUG-10), 1 is partly fixed (ISSUE-12), 2 are better but still open (BUG-01, ISSUE-11), 3 are new and open (BUG-14, ISSUE-16, ISSUE-19), 1 is not confirmed (BUG-15) and 1 was not re-checked (ISSUE-13).
+
+Limits that remain:
+- Product names are still not reliable enough (BUG-01), and dark or very blurry photos still lose products (BUG-10)
+- Keanu's scores of 76.4% precision and 86.8% recall come from related validation photos that were used to choose the model, so they are not independent (ISSUE-11, ISSUE-16)
+- 8 of the 51 catalog products, including KitKat, are not supported (BUG-14), and one training photo has an unknown source (ISSUE-19)
+- HEIC photos depend on the phone's browser (ISSUE-12)
+- The app is a web app, not the React Native app in the original task document (SCOPE-1)
+- check_project.ps1 cannot pass fully, because 8 newer photos are not fully annotated and Keanu's Python environment only works on Keanu's laptop (ENV-1)
+
+### 8.8 Conclusion of the re-test
+
+The two fixes Section 7 asked for (BUG-02 and BUG-04) are done, and the software works end to end in the final folder. The new model is better: it no longer calls almost everything Honey Stars, it recognises Kellogg's products, and it copes better with dark and low-quality photos. It is still the weak part. On the one hand-labelled photo it had not been trained on, it found only 2 of 7 products and gave the wrong SOS, so its results should be shown as a prototype and not as exact numbers.

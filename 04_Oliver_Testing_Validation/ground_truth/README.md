@@ -1,8 +1,8 @@
 # Ground truth
 
-Manual annotations of the photos in `../test_images/labelled/`. These labels use the historical 18-class catalog and are mapped to current SKU keys by `../scripts/common.py`. They are useful diagnostics but are not an untouched final test set.
+Manual annotations of the photos in `../test_images/labelled/`. Used as the "correct answer" when checking the AI. I drew them with the old 18-class product names. `../scripts/common.py` turns them into the new model's names (for example `kelloggs_corn_flakes` becomes `corn_flakes`). Note: IMG_20261203_194659 was later used by Keanu to train the new model, so for the new model only IMG_6422 is a fair test.
 
-- `labels/*.txt`: one line per product: `class_id cx cy w h` (YOLO format, values 0-1, IDs from the archived `02_Ryan_Backend/models/sku_catalog_18class_old.json`, not the active 43-class catalog)
+- `labels/*.txt`: one line per product: `class_id cx cy w h` (YOLO format, values 0-1, class ids from the old 18-product catalog `02_Ryan_Backend/models/sku_catalog_18class_old.json`)
 - `manual_counts.csv`: number of facings per SKU per photo
 - `visual_check/*_gt.jpg`: the boxes drawn on the photos, to check the annotation by eye
 
@@ -28,4 +28,4 @@ Not counted:
 - Same counting rule as above. In occluded photos, a box counts if at least half of it and its name are visible. Products fully hidden by a person are not counted.
 - The `source` column records photo provenance. The user confirmed that the `heagan_*` and `richie_*` series are original store photos, and those rows have been corrected. Other photo provenance should not be inferred from dimensions or unusual product artwork.
 
-The `verified_by_human` flags refer to Oliver's historical manual-count review, not the user's later acceptance of 86 crop labels in Folder 01. `team_photos_ai_review.csv` still has `no` flags; do not change them without a new box-by-box review.
+`verified_by_human`: I checked the 2 labelled photos in `visual_check/` box by box on 19 Dec, so `manual_counts.csv` is set to `yes`. `team_photos_counts.csv` was checked photo by photo. `team_photos_ai_review.csv` stays `no`, because it is a review of the old model's boxes and was not redone for the new model.

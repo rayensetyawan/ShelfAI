@@ -28,14 +28,23 @@ def main():
 
     rows = []
     for weights in files:
+        # Each model is tested with its own settings and product list (see common.load_model)
+        print("Testing", weights.name, "...")
         model = common.load_model(weights)
-        t = totals(check_photos(model)[0])
-        rows.append({"model": weights.name, "classes": len(model.names), "products": t["products"],
-                     "found_%": t["found_%"], "correct_%": t["correct_%"]})
+        photo_rows = check_photos(model)[0]
+        t = totals(photo_rows)
+        unseen = [r for r in photo_rows if r["keanu_used_it_for"] != "training"]
+        u = totals(unseen) if unseen else {"products": 0, "correct_%": "-"}
+        rows.append({"model": weights.name, "classes": len(model.names),
+                     "conf": model.model_settings["conf"], "imgsz": model.model_settings["imgsz"],
+                     "products": t["products"], "found_%": t["found_%"], "correct_%": t["correct_%"],
+                     "correct_%_not_trained_on": u["correct_%"]})
         print(rows[-1])
 
     common.save_csv(OUT / "results.csv", rows)
-    note = "\nA model with 1 class (like 'cereal_product') can find boxes but can't name products, so its correct_% is 0.\n"
+    note = ("\nEach model uses its own confidence, image size and product list.\n"
+            "correct_%_not_trained_on only counts the labelled photos Keanu did not train on.\n")
+    note += "\nA model with 1 class (like 'cereal_product') can find boxes but can't name products, so its correct_% is 0.\n"
     (OUT / "results.md").write_text("# Model comparison\n\n" + common.table(rows) + note, encoding="utf-8")
 
 

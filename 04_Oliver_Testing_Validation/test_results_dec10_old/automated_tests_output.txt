@@ -1,0 +1,51 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.4, pytest-8.4.2, pluggy-1.7.0 -- E:\ShelfAI\ShelfAI\ShelfAI\02_Ryan_Backend\.venv\Scripts\python.exe
+rootdir: E:\ShelfAI\ShelfAI\ShelfAI\04_Oliver_Testing_Validation
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 34 items
+
+tests/test_1_sos_maths.py::test_honey_stars_and_milo_shelf PASSED        [  2%]
+tests/test_1_sos_maths.py::test_kelloggs_shelf PASSED                    [  5%]
+tests/test_1_sos_maths.py::test_other_cereal_counted PASSED              [  8%]
+tests/test_1_sos_maths.py::test_other_cereal_left_out PASSED             [ 11%]
+tests/test_1_sos_maths.py::test_all_current_products_once PASSED         [ 14%]
+tests/test_1_sos_maths.py::test_empty_shelf PASSED                       [ 17%]
+tests/test_1_sos_maths.py::test_unknown_product PASSED                   [ 20%]
+tests/test_1_sos_maths.py::test_bad_input_gives_clear_error PASSED       [ 23%]
+tests/test_1_sos_maths.py::test_bryan_and_ryan_engines_agree_on_300_random_shelves PASSED [ 26%]
+tests/test_1_sos_maths.py::test_sos_always_adds_up_to_100 PASSED         [ 29%]
+tests/test_2_app.py::test_app_is_running_with_bryans_engine PASSED       [ 32%]
+tests/test_2_app.py::test_model_and_catalog_have_the_same_43_products PASSED [ 35%]
+tests/test_2_app.py::test_real_photos_give_a_correct_answer PASSED       [ 38%]
+tests/test_2_app.py::test_same_photo_twice_gives_same_answer PASSED      [ 41%]
+tests/test_2_app.py::test_higher_threshold_never_finds_more_products PASSED [ 44%]
+tests/test_2_app.py::test_empty_shelf_gives_zero PASSED                  [ 47%]
+tests/test_2_app.py::test_answer_comes_back_in_under_5_seconds PASSED    [ 50%]
+tests/test_2_app.py::test_empty_file_is_rejected PASSED                  [ 52%]
+tests/test_2_app.py::test_file_that_is_not_a_photo_is_rejected PASSED    [ 55%]
+tests/test_2_app.py::test_iphone_heic_photo_is_rejected PASSED           [ 58%]
+tests/test_2_app.py::test_photo_over_10mb_is_rejected PASSED             [ 61%]
+tests/test_3_bad_photos.py::test_dark_photo PASSED                       [ 64%]
+tests/test_3_bad_photos.py::test_blurry_photo PASSED                     [ 67%]
+tests/test_3_bad_photos.py::test_noisy_photo PASSED                      [ 70%]
+tests/test_3_bad_photos.py::test_low_quality_photo PASSED                [ 73%]
+tests/test_3_bad_photos.py::test_tilted_photo PASSED                     [ 76%]
+tests/test_3_bad_photos.py::test_covered_photo PASSED                    [ 79%]
+tests/test_3_bad_photos.py::test_sideways_phone_photo PASSED             [ 82%]
+tests/test_3_bad_photos.py::test_tiny_photo PASSED                       [ 85%]
+tests/test_4_known_bugs.py::test_bug01_at_least_80_percent_right_names XFAIL [ 88%]
+tests/test_4_known_bugs.py::test_bug10_small_blur_keeps_80_percent PASSED [ 91%]
+tests/test_4_known_bugs.py::test_bug02_final_folder_works PASSED         [ 94%]
+tests/test_4_known_bugs.py::test_bug04_bryans_engine_is_the_default PASSED [ 97%]
+tests/test_4_known_bugs.py::test_bug05_data_yaml_has_no_laptop_path PASSED [100%]
+
+============================== warnings summary ===============================
+tests/test_2_app.py::test_app_is_running_with_bryans_engine
+  E:\ShelfAI\ShelfAI\ShelfAI\02_Ryan_Backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 33 passed, 1 xfailed, 1 warning in 22.79s ==================
+Could not find platform independent libraries <prefix>

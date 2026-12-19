@@ -1,5 +1,5 @@
 set,photos,ai_boxes,photos_with_no_boxes,called_honey_stars_%,kelloggs_boxes
-normal,57,1625,0,10.4,625
-low_light,57,963,1,6.1,253
-low_quality,57,1380,0,12.4,492
-occluded,12,261,0,18.8,57
+normal,57,1625,0,10.4,589
+low_light,57,963,1,6.1,252
+low_quality,57,1380,0,12.4,474
+occluded,12,261,0,18.8,56

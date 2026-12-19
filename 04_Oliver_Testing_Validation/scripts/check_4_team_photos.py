@@ -4,7 +4,8 @@
 #   A. What the AI outputs for each set (how many boxes, how many called Honey Stars, ...)
 #   B. Low light / low quality vs the SAME normal photo: how many boxes are lost
 #   C. My box-by-box check of 15 photos (from ground_truth/team_photos_ai_review.csv)
-#   D. AI counts vs my manual counts (ground_truth/team_photos_counts.csv)
+#   D. AI counts vs my manual counts (ground_truth/team_photos_counts.csv), split by whether
+#      Keanu used the photo to build the model (training and validation photos are not a fair test)
 #
 # Run:     python scripts/check_4_team_photos.py
 # Results: test_results/team_photos/
@@ -109,8 +110,8 @@ def part_d(results):
 
     rows = []
     for set_name in SETS:
-        for which in ["real", "ai_generated", "all"]:
-            products = right = photos = 0
+        for which in ["not used by Keanu", "Keanu training", "Keanu validation", "all"]:
+            products = right = photos = ai_total = 0
             for (counted_set, photo_name), counts in manual.items():
                 # dark and low-quality photos show the same shelf as the normal photo
                 if counted_set == "normal" and set_name in ("normal", "low_light", "low_quality"):
@@ -119,17 +120,26 @@ def part_d(results):
                     pass
                 else:
                     continue
-                if which != "all" and source[photo_name] != which:
+                used = common.keanu_used(photo_name)
+                if which == "not used by Keanu" and used != "not used":
+                    continue
+                if which == "Keanu training" and used != "training":
+                    continue
+                if which == "Keanu validation" and used != "validation":
                     continue
                 ai_counts = {}
                 for b in results[set_name][photo_name]["boxes"]:
                     ai_counts[b["name"]] = ai_counts.get(b["name"], 0) + 1
                 photos += 1
                 products += sum(counts.values())
+                ai_total += len(results[set_name][photo_name]["boxes"])
                 for name, count in counts.items():
                     right += min(count, ai_counts.get(name, 0))
             if photos > 0:
+                # ai_boxes: if this is much bigger than products, the AI draws extra boxes,
+                # which counted_under_right_name_% does not punish
                 rows.append({"set": set_name, "photos": which + " (" + str(photos) + ")", "products": products,
+                             "ai_boxes": ai_total,
                              "counted_under_right_name_%": common.percent(right, products)})
     return rows
 
@@ -163,7 +173,7 @@ def main():
     text = ("# Team photos, active 43-class model\n\n## A. What the AI outputs\n\n" + common.table(a) +
             "\n## B. Low light / low quality vs the same normal photo\n\n" + common.table(b) +
             "\n## C. Archived 18-class box review (not rerun for this model; human verification flags remain no)\n\n" + common.table(c) +
-            "\n## D. AI counts vs manual counts (box positions not checked)\n\n" + common.table(d))
+            "\n## D. AI counts vs manual counts (box positions not checked, extra boxes not punished, see ai_boxes)\n\n" + common.table(d))
     (OUT / "results.md").write_text(text, encoding="utf-8")
     print(text)
 
