@@ -2,7 +2,7 @@
 
 Analytical processing engine for **ShelfAI** (Member 3). Converts raw AI bounding-box detections into structured retail shelf audit metrics including SKU mapping, facing counts, brand aggregation, and Share of Shelf (SOS) percentages.
 
-The active backend selects Bryan's engine by default and passes its matching 43-class catalog through `Settings.sku_catalog_path`. The catalog under this module's `sku_mapping/` folder is an older 18-class fixture for standalone use; do not use its IDs to interpret current model detections. Check `/health` for `analytics_engine: "bryan"` and `/classes` for the active class mapping.
+The active backend selects Bryan's engine by default and passes its matching 43-class catalog through `Settings.sku_catalog_path`. The catalog under this module's `sku_mapping/` folder is a copy of the backend's 43-class `models/sku_catalog.json` for standalone use; copy it again whenever the backend's catalog changes. Check `/health` for `analytics_engine: "bryan"` and `/classes` for the active class mapping.
 
 ## Module Structure
 - `analytics_engine.py` — Main entry point (`BryanEngine`) implementing the backend `AnalyticsEngine` interface.

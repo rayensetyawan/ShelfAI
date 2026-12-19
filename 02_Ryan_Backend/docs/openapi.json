@@ -12,7 +12,7 @@
           "system"
         ],
         "summary": "Health",
-        "description": "Is the server up, is the model loaded, and do its classes match the catalog?",
+        "description": "Is the server up, do the model and the analytics engine work, and do the classes match the catalog?",
         "operationId": "health_health_get",
         "responses": {
           "200": {
@@ -1123,7 +1123,7 @@
           "status": {
             "type": "string",
             "title": "Status",
-            "description": "'ok' if the model is loaded, 'degraded' if it is not."
+            "description": "'ok' if the model and the analytics engine both work, otherwise 'degraded'."
           },
           "model_loaded": {
             "type": "boolean",
@@ -1184,6 +1184,23 @@
             "description": "Which analytics engine is configured.",
             "default": "bryan"
           },
+          "analytics_loaded": {
+            "type": "boolean",
+            "title": "Analytics Loaded",
+            "description": "True if the analytics engine loaded and can run."
+          },
+          "analytics_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analytics Error",
+            "description": "Why the analytics engine does not work, if it does not."
+          },
           "warmup_done": {
             "type": "boolean",
             "title": "Warmup Done",
@@ -1209,12 +1226,14 @@
           "model_loaded",
           "class_check_ok",
           "model_class_count",
-          "catalog_class_count"
+          "catalog_class_count",
+          "analytics_loaded"
         ],
         "title": "HealthResponse",
         "description": "Response of the health-check endpoint.",
         "example": {
           "analytics_engine": "bryan",
+          "analytics_loaded": true,
           "catalog_class_count": 43,
           "class_check_ok": true,
           "model_class_count": 43,

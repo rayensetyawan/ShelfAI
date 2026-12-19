@@ -1,0 +1,88 @@
+/*
+ * Dashboard cosmetic polish, loaded after styles.css. Visual only: no layout tracks,
+ * DOM hooks, print rules or the mobile bottom nav change. It brings the dashboard
+ * (#home, #scan, #analysis) in line with the landing page: hairline borders, one
+ * Royal Blue accent, flat primary buttons and blue-tinted elevation.
+ * Shape rule (same as landing): buttons and inputs 8px, cards 12px, pills full.
+ */
+
+.app { --r-btn: 8px; --r-card: 12px; }
+body { font-family: "Inter", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif; font-optical-sizing: auto; }
+
+/* Shell */
+.topbar { height: 56px; border-bottom-color: #E2E8F0; }
+.logo { gap: 10px; font-size: 16px; letter-spacing: -0.02em; border-radius: 8px; }
+.logo-mark { border-radius: 8px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+.view:not(#landing) { background: linear-gradient(180deg, #F7F9FD 0%, #F4F6FB 320px); }
+
+/* Surfaces: one hairline, one tinted elevation */
+.card, .recent-panel, .context, .kpis > *, .stats div {
+  border-color: #E2E8F0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -14px rgba(35, 71, 214, 0.14);
+}
+.page-head, .analysis-head {
+  border-color: #E2E8F0;
+  background:
+    linear-gradient(90deg, #FFFFFF 40%, rgba(255, 255, 255, 0.6) 100%),
+    repeating-linear-gradient(90deg, rgba(35, 71, 214, 0.07) 0 1px, transparent 1px 9px),
+    #F5F7FF;
+}
+.page-head h1, .analysis-head h1 { letter-spacing: -0.025em; }
+
+/* KPI tiles: one icon colour family instead of mixed hues (purple removed). */
+.kpi-icon, .kpis > :nth-child(2) .kpi-icon { background: #EEF2FF; color: #2347D6; }
+.kpis > :nth-child(3) .kpi-icon { background: #FEF3C7; color: #92400E; }
+.kpis > :nth-child(4) .kpi-icon { background: #F1F5F9; color: #475569; }
+.kpis dt { color: #475569; }
+.kpis dd { letter-spacing: -0.02em; }
+
+/* Buttons: flat Royal Blue primary with a crisp top highlight, matching the landing page. */
+.btn.primary {
+  background: #2347D6; border-color: #2347D6;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(35, 71, 214, 0.28);
+}
+.btn.primary:hover:not(:disabled) {
+  background: #1D4ED8; filter: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 16px -4px rgba(35, 71, 214, 0.42);
+}
+.btn:not(.primary):not(.secondary-dark), .soft, .chip:not([aria-pressed="true"]) { border-color: #CBD5E1; }
+.btn:not(.primary):not(.secondary-dark):hover:not(:disabled), .soft:hover, .chip:not([aria-pressed="true"]):hover:not(:disabled) { border-color: #94A3B8; background: #F8FAFC; }
+
+/* Dropzone */
+.capture {
+  border: 1.5px dashed #AFC0EE;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #FFFFFF 0%, rgba(255, 255, 255, 0) 70%),
+    #F5F8FF;
+}
+.capture:hover { border-color: #2347D6; }
+.capture.drag { border: 2px dashed #2347D6; background: #EEF2FF; }
+.scan-icon { background: #FFFFFF; border: 1px solid #DCE4FB; box-shadow: 0 6px 16px -8px rgba(35, 71, 214, 0.35); }
+
+/* Recent audits */
+.audit-columns { color: #64748B; }
+.audit:hover { background: #F7F9FF; box-shadow: 0 6px 18px -10px rgba(35, 71, 214, 0.25); }
+.audit img { border-radius: 8px; border-color: #E2E8F0; }
+.share-track { background: #EEF1F6; }
+
+/* Pills and segmented controls */
+.pill { padding: 3px 10px; letter-spacing: 0.005em; }
+.pill.success { box-shadow: inset 0 0 0 1px rgba(21, 128, 61, 0.14); }
+.pill.warn { box-shadow: inset 0 0 0 1px rgba(180, 83, 9, 0.16); }
+.pill.danger { box-shadow: inset 0 0 0 1px rgba(190, 18, 60, 0.14); }
+.fig-controls, .seg { border-color: #E2E8F0; background: #F1F5F9; }
+
+/* Navigation: active states unchanged; the mobile bottom bar gets a soft lift off the content. */
+nav a[aria-current="page"] { background: #EEF2FF; }
+@media screen and (max-width: 899px) {
+  nav { border-top-color: #E2E8F0; box-shadow: 0 -8px 24px -18px rgba(15, 23, 42, 0.25); }
+}
+
+/* Dialog */
+dialog { border-color: #E2E8F0; box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.35); }
+dialog input:focus-visible { outline-offset: 0; border-color: #2347D6; }
+
+@media print {
+  .page-head, .analysis-head { background: none; }
+  .card, .recent-panel, .context, .kpis > *, .stats div, .capture { box-shadow: none; }
+}

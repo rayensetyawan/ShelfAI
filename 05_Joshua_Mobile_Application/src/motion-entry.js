@@ -78,6 +78,7 @@ function measure() {
 }
 
 function update(y = landing.scrollTop) {
+  if (!geo.blocks?.length) return; // the dashboard was opened directly: nothing is measured yet
   for (const scrub of scrubs) scrub(y);
 }
 
@@ -157,7 +158,7 @@ function setupCurtains() {
   // Keyboard users must not land on controls hidden under a curtain: bring the control into view.
   landing.addEventListener("focusin", (event) => {
     const block = event.target.closest("#landing > .lp-pin:not(.is-scrub)"); // the hero handles its own focus
-    if (!block) return;
+    if (!block || event.target.tabIndex < 0) return; // navbar links focus headings and scroll by themselves
     const top = docTop(event.target);
     const y = landing.scrollTop;
     if (top < y + geo.header || top > y + geo.vh - 40) landing.scrollTop = Math.max(0, top - geo.header - 32);

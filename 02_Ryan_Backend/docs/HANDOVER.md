@@ -24,7 +24,7 @@ Right now `/analyze` uses a **TEMPORARY stand-in** (`app/services/analytics_stan
 ## For Oliver (Member 4 — Testing & QA)
 
 - **Start the backend:** Run `powershell -ExecutionPolicy Bypass -File .\run_server.ps1` inside `02_Ryan_Backend/`.
-- **Run my automated tests:** Activate `.venv` and run `python -m pytest` (79 tests covering validation, size limits, `/health`, `/classes`, `/detect`, `/analyze`, `/analyze/image`, and analytics maths).
+- **Run my automated tests:** Activate `.venv` and run `python -m pytest` (86 tests covering validation, size limits, `/health`, `/classes`, `/detect`, `/analyze`, `/analyze/image`, and analytics maths).
 - **Endpoints to test:**
   - `GET /health` — verify `model_loaded: true`, `warmup_done: true`, and check `warnings`.
   - `GET /classes` — inspect the SKU list and `in_model` flags.

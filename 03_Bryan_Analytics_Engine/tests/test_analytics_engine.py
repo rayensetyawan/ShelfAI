@@ -39,11 +39,11 @@ def test_empty_detections():
 
 def test_real_sku_catalog_file_loads_properly():
     engine = BryanEngine()
-    dets = [make_det(2, 0.85, "nestle_milo"), make_det(9, 0.90, "kelloggs_frosties")]
+    dets = [make_det(0, 0.85, "milo"), make_det(5, 0.90, "frosties")]
     report = engine.analyze(InferenceResult(width=1000, height=500, detections=dets))
     brands = {d.class_id: (d.brand, d.product_name) for d in report.detections}
-    assert brands[2] == ("Nestle", "Milo Cereal")
-    assert brands[9] == ("Kellogg's", "Frosties")
+    assert brands[0] == ("Nestle", "Milo")
+    assert brands[5] == ("Kellogg's", "Frosties")
 
 
 def test_facing_and_sos_calculation_and_rounding():

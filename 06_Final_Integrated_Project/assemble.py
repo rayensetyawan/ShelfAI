@@ -5,7 +5,7 @@ files are left alone; only the named source files below are refreshed.
 """
 
 from pathlib import Path
-from shutil import copy2
+from shutil import copy2, copytree
 
 
 FINAL = Path(__file__).resolve().parent
@@ -43,9 +43,10 @@ def main() -> None:
     copy_python_tree(analytics, FINAL / "analytics")
     copy_files(analytics / "sku_mapping", FINAL / "analytics" / "sku_mapping", ("sku_catalog.json",))
 
-    copy_files(mobile, FINAL / "mobile" / "src", (
-        "index.html", "app.js", "logic.js", "styles.css", "motion.bundle.js",
-    ))
+    # The whole folder, so a new page file can never be left out.
+    if not (mobile / "index.html").is_file():
+        raise FileNotFoundError(mobile / "index.html")
+    copytree(mobile, FINAL / "mobile" / "src", dirs_exist_ok=True)
     print("ShelfAI final snapshot assembled in", FINAL)
 
 

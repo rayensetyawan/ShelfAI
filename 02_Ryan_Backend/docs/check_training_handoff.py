@@ -1,18 +1,30 @@
-"""Smoke-test the backend against checked photos from module 01."""
+"""HISTORICAL / ARCHIVED: kept as a record of the first training handoff. Not part of the current checks.
+
+It compared the backend with reviewed labels in 01_Keanu_AI_Dataset_Training/training/label_rebuild.
+That folder is no longer in the repository, so the script now prints a note and stops.
+For current checks, run the tests in 02_Ryan_Backend/tests.
+"""
 
 import base64
 import json
+import sys
 from pathlib import Path
-
-from fastapi.testclient import TestClient
-
-from app.main import app
-
 
 BACKEND = Path(__file__).resolve().parents[1]
 TRAINING = BACKEND.parent / "01_Keanu_AI_Dataset_Training"
 REVIEWED = TRAINING / "training" / "label_rebuild" / "reviewed_labels"
 IMAGES = ["heagan_002.png", "richie_020.png"]
+
+# Checked before the imports below, so the note appears without loading the model.
+if __name__ == "__main__" and not REVIEWED.is_dir():
+    print("Skipped: this archived check needs reviewed labels that are no longer in the repository.")
+    print(f"Missing folder: {REVIEWED}")
+    print("For current checks, run the tests in 02_Ryan_Backend/tests.")
+    sys.exit(0)
+
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app.main import app  # noqa: E402
 
 
 def iou(a: tuple[float, float, float, float], b: tuple[float, float, float, float]) -> float:

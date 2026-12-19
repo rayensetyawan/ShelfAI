@@ -2,6 +2,7 @@
 
 const $ = (id) => document.getElementById(id);
 const COLORS = ["#D64545", "#2F6FED", "#E08A00", "#64748b"];
+const OTHER_COLORS = { quaker: "#0F766E", "general mills": "#7C3AED", "nature valley": "#4D7C0F", "lotus's": "#BE185D" };
 const STORE_KEY = "shelfai.audits";
 const QUEUE_KEY = "shelfai.queue";
 const SETTINGS_KEY = "shelfai.settings";
@@ -73,7 +74,7 @@ async function requestAnalysis(photo, conf) {
   const query = conf === undefined ? "" : `?conf=${conf}`;
   const response = await fetch(`analyze${query}`, { method: "POST", body: form });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.message || `Server error ${response.status}`);
+  if (!response.ok) throw Object.assign(new Error(data.message || `Server error ${response.status}`), { status: response.status });
   delete data.annotated_image;
   return data;
 }
@@ -125,6 +126,7 @@ function analyze(source) {
       throw new Error("Server unreachable. The photo is saved and will upload later.");
     }
     serverUp = true;
+    analysisUp = true;
     current = addAudit(item, data);
     clearFilters();
     if (location.hash === "#analysis") render();
@@ -136,12 +138,14 @@ function analyze(source) {
 
 let syncing = false;
 let serverUp = true;
+let analysisUp = true; // false while the server answers but its model or analytics engine does not work
 
 function renderSync() {
   const n = queue.length;
   const captures = `${n} capture${n === 1 ? "" : "s"}`;
   const [kind, text] = syncing ? ["warn", `Uploading ${n}…`]
     : !serverUp ? ["danger", "Offline"]
+    : !analysisUp ? ["danger", "Analysis unavailable"]
     : n ? ["warn", `${n} waiting`] : ["success", "Backend Ready"];
   $("sync").className = `status ${kind}`;
   $("sync").textContent = text;
@@ -160,8 +164,17 @@ async function flushQueue() {
     try {
       addAudit(item, await requestAnalysis(item.photo));
       serverUp = true;
+      analysisUp = true;
     } catch (error) {
       if (error instanceof TypeError) { serverUp = false; break; }
+      if (error.status >= 500) {
+        // The server failed, not the photo: keep it, and let the next photo go first on the next try.
+        serverUp = true;
+        analysisUp = false;
+        queue.push(queue.shift());
+        save(QUEUE_KEY, queue);
+        break;
+      }
       toast(`A queued photo was rejected: ${error.message}`);
     }
     queue.shift();
@@ -232,7 +245,7 @@ function renderHome() {
       el("span", { className: `audit-cell audit-delta ${lowConfidence ? "uncertain" : delta > 0 ? "success" : delta < 0 ? "danger" : ""}`, title: lowConfidence ? "Low-confidence audit, change may be unreliable" : "Leader SOS compared with the previous audit of this aisle" },
         ...(lowConfidence ? [el("span", { className: "delta-warning", title: "Low confidence, change may be unreliable", ariaLabel: "Low confidence, change may be unreliable" }, "!")] : []), trend));
     card.querySelector(".share-fill").style.width = `${Math.max(0, Math.min(100, top?.sos_percentage || 0))}%`;
-    card.style.setProperty("--brand", top ? colorForBrand(top.brand) : "#94a3b8");
+    card.style.setProperty("--brand", top ? brandColor(top.brand) : "#94a3b8");
     card.onclick = () => { current = audit; clearFilters(); };
     return card;
   }));
@@ -245,9 +258,10 @@ function renderHome() {
 async function checkHealth() {
   let health = null;
   try { health = await (await fetch("health")).json(); } catch { /* server unreachable */ }
-  serverUp = Boolean(health?.model_loaded);
+  serverUp = Boolean(health);
+  analysisUp = Boolean(health?.model_loaded) && health.status !== "degraded";
   const info = health?.model_info;
-  $("model").textContent = serverUp
+  $("model").textContent = health?.model_loaded && info
     ? `${info.model_variant} · ${info.num_classes} SKUs · default ≥${Math.round(info.conf * 100)}%`
     : "Model offline";
   renderSync();
@@ -286,16 +300,11 @@ $("store-dialog").onclose = () => {
 /* ---------- Analysis ---------- */
 
 function brandColor(brand) {
-  const index = current.data.brand_distribution.findIndex((b) => b.brand === brand);
-  return colorForBrand(brand, index);
-}
-
-function colorForBrand(brand, fallbackIndex = 3) {
   const name = brand.toLowerCase();
   if (name.includes("nestle") || name.includes("nestlé")) return COLORS[0];
   if (name.includes("kellogg")) return COLORS[1];
   if (name.includes("post")) return COLORS[2];
-  return COLORS[(fallbackIndex < 0 ? 3 : fallbackIndex) % COLORS.length];
+  return OTHER_COLORS[name] || COLORS[3];
 }
 
 function visibleDetections() {
@@ -549,6 +558,12 @@ function stopCamera() {
 async function startCamera() {
   const note = $("camera-note");
   note.hidden = true;
+  if (!window.isSecureContext) {
+    // Browsers only allow live video on HTTPS or localhost, e.g. not on a phone using http://<laptop-ip>.
+    note.textContent = "Live preview needs a secure (HTTPS) connection. You can still scan: tap the round camera button to take a photo, or Gallery to choose one.";
+    note.hidden = false;
+    return;
+  }
   try {
     const media = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1920 } } });
     if (location.hash !== "#scan" || stream) return media.getTracks().forEach((track) => track.stop());

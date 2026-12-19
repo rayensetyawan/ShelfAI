@@ -71,7 +71,7 @@ If Joshua's phone app cannot reach the server on your laptop:
 
 | Method | Path | What it does |
 |---|---|---|
-| `GET` | `/health` | Server status, `model_loaded`, class-check result & warnings, `analytics_engine`, `warmup_done`, `model_info` |
+| `GET` | `/health` | Server status, `model_loaded`, class-check result & warnings, `analytics_engine`, `analytics_loaded`, `analytics_error`, `warmup_done`, `model_info`. `status` is `degraded` if the model or the analytics engine does not work |
 | `GET` | `/classes` | Full SKU list (`class_id`, `sku_key`, `brand`, `product_name`, `flavour`, `in_model`, `in_catalog`) plus counts & warnings |
 | `POST` | `/detect` | Upload `file` (JPEG/PNG). Optional query params `conf`, `iou` (0–1). Returns raw detections (Contract B style) + base64 annotated image |
 | `POST` | `/analyze` | Same upload & params. Returns Contract C JSON: `summary`, `sku_counts`, `brand_distribution`, enriched `detections` (pixel + 0–1 boxes), base64 annotated image, `model`, `analytics_source` |

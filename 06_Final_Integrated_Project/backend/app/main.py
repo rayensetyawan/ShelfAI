@@ -26,7 +26,12 @@ from app.schemas import (
     HealthResponse,
     InferenceResult,
 )
-from app.services.analytics_interface import AnalyticsEngine, AnalyticsError, get_analytics_engine
+from app.services.analytics_interface import (
+    AnalyticsEngine,
+    AnalyticsError,
+    check_analytics_engine,
+    get_analytics_engine,
+)
 from app.services.inference import InferenceError, ModelNotLoadedError, YoloDetector
 from app.utils import annotate
 from app.utils.image_utils import (
@@ -83,6 +88,13 @@ async def lifespan(app: FastAPI):
             logger.info("Warm-up finished in %d ms", app.state.warmup_ms)
         except Exception as exc:  # warm-up is only an optimisation: keep the server running
             logger.warning("Warm-up failed (server keeps running): %s", exc)
+
+    # Load the shared analytics engine now, so a problem shows in the log before the first request.
+    analytics_error = check_analytics_engine(settings)
+    if analytics_error is None:
+        logger.info("Analytics engine ready: %s", settings.analytics_engine)
+    else:  # do not crash the server; /health will report it
+        logger.error("Analytics engine is not working: %s", analytics_error)
 
     yield
     app.state.detector = None  # shutdown: release the model
@@ -237,17 +249,22 @@ WEB_DIR = next(
     (path for path in (PROJECT_DIR / "mobile" / "src", PROJECT_DIR / "05_Joshua_Mobile_Application" / "src") if path.is_dir()),
     PROJECT_DIR / "mobile" / "src",
 )
-app.mount("/web", StaticFiles(directory=WEB_DIR, check_dir=False), name="web")
+if WEB_DIR.is_dir():  # without the folder, /web/... is a normal 404
+    app.mount("/web", StaticFiles(directory=WEB_DIR), name="web")
 
 
 @app.get("/", include_in_schema=False)
 def web_app() -> FileResponse:
-    return FileResponse(WEB_DIR / "index.html")
+    index = WEB_DIR / "index.html"
+    if not index.is_file():
+        raise StarletteHTTPException(404, "The web app is not installed on this server (index.html is missing).")
+    return FileResponse(index)
 
 
 @app.get("/health", response_model=HealthResponse, tags=["system"])
 def health(request: Request, settings: Annotated[Settings, Depends(get_settings)]) -> HealthResponse:
-    """Is the server up, is the model loaded, and do its classes match the catalog?"""
+    """Is the server up, do the model and the analytics engine work, and do the classes match the catalog?"""
+    analytics_error = check_analytics_engine(settings)
     detector: YoloDetector | None = request.app.state.detector
     if detector is None:
         return HealthResponse(
@@ -260,12 +277,14 @@ def health(request: Request, settings: Annotated[Settings, Depends(get_settings)
             model_info=None,
             load_error=request.app.state.load_error,
             analytics_engine=settings.analytics_engine,
+            analytics_loaded=analytics_error is None,
+            analytics_error=analytics_error,
             warmup_done=False,
             warmup_ms=None,
         )
     check = detector.class_check
     return HealthResponse(
-        status="ok",
+        status="ok" if analytics_error is None else "degraded",
         model_loaded=True,
         class_check_ok=check.class_check_ok,
         model_class_count=check.model_class_count,
@@ -273,6 +292,8 @@ def health(request: Request, settings: Annotated[Settings, Depends(get_settings)
         warnings=check.warnings,
         model_info=detector.model_info,
         analytics_engine=settings.analytics_engine,
+        analytics_loaded=analytics_error is None,
+        analytics_error=analytics_error,
         warmup_done=request.app.state.warmup_done,
         warmup_ms=request.app.state.warmup_ms,
     )

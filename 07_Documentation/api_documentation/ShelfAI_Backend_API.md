@@ -13,7 +13,7 @@ Current sample response: `example_analyze_response.json` (base64 image omitted);
 
 | Method | Path | Purpose |
 |---|---|---|
-| `GET` | `/health` | Health check, model status, class-check warnings, analytics engine name, warm-up status |
+| `GET` | `/health` | Health check, model status, class-check warnings, analytics engine name and status, warm-up status |
 | `GET` | `/classes` | Full SKU catalog + whether each `class_id` is present in the loaded model (`in_model`) |
 | `POST` | `/detect` | Raw YOLO detections (Contract B style) + base64 annotated JPEG |
 | `POST` | `/analyze` | Full shelf audit (Contract C): summary, SKU counts, brand SOS, enriched detections + base64 annotated JPEG |
@@ -58,10 +58,16 @@ Returns `200 OK`:
   },
   "load_error": null,
   "analytics_engine": "bryan",
+  "analytics_loaded": true,
+  "analytics_error": null,
   "warmup_done": true,
   "warmup_ms": 4177
 }
 ```
+
+- `status` is `"ok"` when the model and the analytics engine both work, otherwise `"degraded"`. The HTTP status is `200` in both cases, so check this field.
+- `analytics_loaded` is `true` when the analytics engine loaded and can run. If it is `false`, `analytics_error` says why and `/analyze` returns `500` with `analytics_failure`.
+- `load_error` says why the model did not load, if it did not.
 
 ### `GET /classes`
 Returns `200 OK` (or `503` if model is not loaded):

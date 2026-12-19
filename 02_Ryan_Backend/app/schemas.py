@@ -307,7 +307,7 @@ class ErrorResponse(BaseModel):
 class HealthResponse(BaseModel):
     """Response of the health-check endpoint."""
 
-    status: str = Field(..., description="'ok' if the model is loaded, 'degraded' if it is not.")
+    status: str = Field(..., description="'ok' if the model and the analytics engine both work, otherwise 'degraded'.")
     model_loaded: bool = Field(..., description="True if best.pt is loaded.")
     class_check_ok: bool = Field(
         ..., description="True if the model's classes exactly match sku_catalog.json."
@@ -318,6 +318,8 @@ class HealthResponse(BaseModel):
     model_info: ModelInfo | None = Field(None, description="Model details (null if not loaded).")
     load_error: str | None = Field(None, description="Why the model failed to load, if it did.")
     analytics_engine: str = Field("bryan", description="Which analytics engine is configured.")
+    analytics_loaded: bool = Field(..., description="True if the analytics engine loaded and can run.")
+    analytics_error: str | None = Field(None, description="Why the analytics engine does not work, if it does not.")
     warmup_done: bool = Field(False, description="True if the startup warm-up prediction succeeded.")
     warmup_ms: int | None = Field(None, description="How long the warm-up took (null if it did not run).")
 
@@ -342,6 +344,8 @@ class HealthResponse(BaseModel):
                 },
                 "load_error": None,
                 "analytics_engine": "bryan",
+                "analytics_loaded": True,
+                "analytics_error": None,
                 "warmup_done": True,
                 "warmup_ms": 1200,
             }

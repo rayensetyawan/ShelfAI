@@ -427,11 +427,6 @@
     landing.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
   }
 
-  // Where the navbar's "How it works" link lands: the start of the walkthrough, step 01.
-  function howLandingTop() {
-    return scrolly ? runwayGeo.start : null;
-  }
-
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => goToStep(index));
     tab.addEventListener("keydown", (event) => {
@@ -485,7 +480,7 @@
   function scrollToSection(id) {
     const target = document.getElementById(id);
     if (!target || target.parentElement !== landing) return;
-    const top = id === "lp-how" && howLandingTop() !== null ? howLandingTop() : flowTop(target) - header.offsetHeight + 1;
+    const top = flowTop(target) - header.offsetHeight + 1;
     landing.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
     const heading = target.querySelector("h2");
     if (heading) {
