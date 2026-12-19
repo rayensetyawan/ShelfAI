@@ -213,6 +213,90 @@ body[data-view="landing"] .topbar { display: none !important; }
 .landing-page[data-lang="zh"] .lp-type { display: block; }
 .landing-page[data-lang="zh"] .lp-lead { max-width: 36em; }
 
+/* Floating product tiles (markup at the end of .lp-hero-stack; hero-tiles.js adds the hover response).
+   The layer lives inside the copy stack, so the tiles rise and fade with the headline in the scroll
+   choreography. z-index -1 puts them under the copy, and the copy's own layer (z-index 1, below) keeps
+   them over the light streaks. The layer spans the frame from rail to rail and the stack from the top of
+   the badge to the bottom of the buttons. Per tile: --tile-x is the centre measured in from the tile's
+   own rail, --tile-y the centre measured down from the stack top (upper tiles) or up from the stack
+   bottom (lower tiles), --tile-s the size and --tile-r the resting tilt. --lp-tile-t runs from 0px at a
+   900px viewport (888px between the rails) to 1px at 1200px and wider, so each value reads "size at
+   900px + growth x t" and reaches its full size at 1200px. Nothing here takes pointer events. */
+.lp-hero-stack { position: relative; }
+.lp-hero-tiles {
+  --lp-tile-t: clamp(0px, (100cqw - 888px) / 300, 1px);
+  position: absolute; inset: 0 calc(-1 * var(--lp-gutter)); z-index: -1;
+  container-type: inline-size; pointer-events: none;
+}
+/* Idle float: a slow bob and a slight sway on per-tile timings, plus a short pop-in once the headline
+   has risen. Only translate, rotate, scale and opacity animate. */
+.lp-hero-tile {
+  position: absolute; width: var(--tile-s); height: var(--tile-s);
+  animation:
+    lp-tile-bob var(--tile-bob) ease-in-out var(--tile-lag) infinite alternate,
+    lp-tile-sway var(--tile-sway) ease-in-out var(--tile-lag) infinite alternate,
+    lp-tile-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--tile-in) backwards;
+}
+.lp-hero-tiles.is-paused .lp-hero-tile { animation-play-state: paused; }
+.lp-hero-tile[data-side="left"] { left: calc(var(--tile-x) - var(--tile-s) / 2); }
+.lp-hero-tile[data-side="right"] { right: calc(var(--tile-x) - var(--tile-s) / 2); }
+.lp-hero-tile[data-band="upper"] { top: calc(var(--tile-y) - var(--tile-s) / 2); }
+.lp-hero-tile[data-band="lower"] { bottom: calc(var(--tile-y) - var(--tile-s) / 2); }
+/* Cereal beside the start of the headline, camera low on the left, cart high on the right near the
+   badge, shelf beside the Try Live Camera button. */
+.lp-hero-tile[data-lp-tile="cereal"] { --tile-s: calc(56px + 14 * var(--lp-tile-t)); --tile-x: calc(104px + 92 * var(--lp-tile-t)); --tile-y: calc(80px + 8 * var(--lp-tile-t)); --tile-r: -6deg; --tile-bob: 6.2s; --tile-sway: 8.4s; --tile-lag: -1.2s; --tile-in: 0.5s; }
+.lp-hero-tile[data-lp-tile="camera"] { --tile-s: calc(52.8px + 13.2 * var(--lp-tile-t)); --tile-x: calc(60px + 88 * var(--lp-tile-t)); --tile-y: calc(64px + 8 * var(--lp-tile-t)); --tile-r: 5deg; --tile-bob: 7s; --tile-sway: 9.6s; --tile-lag: -3.4s; --tile-in: 0.62s; }
+.lp-hero-tile[data-lp-tile="cart"] { --tile-s: calc(56px + 14 * var(--lp-tile-t)); --tile-x: calc(62px + 92 * var(--lp-tile-t)); --tile-y: 32px; --tile-r: 7deg; --tile-bob: 5.6s; --tile-sway: 7.8s; --tile-lag: -2.3s; --tile-in: 0.56s; }
+.lp-hero-tile[data-lp-tile="shelf"] { --tile-s: calc(54.4px + 13.6 * var(--lp-tile-t)); --tile-x: calc(70px + 108 * var(--lp-tile-t)); --tile-y: 38px; --tile-r: -5deg; --tile-bob: 6.6s; --tile-sway: 9s; --tile-lag: -4.6s; --tile-in: 0.68s; }
+.lp-hero-tile-face {
+  position: relative; display: grid; place-items: center; width: 100%; height: 100%;
+  border: 1px solid var(--lp-border); border-radius: calc(var(--tile-s) * 0.29);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FE 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(15, 23, 42, 0.03),
+    0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 14px -6px rgba(35, 71, 214, 0.2), 0 18px 32px -16px rgba(15, 23, 42, 0.22);
+  transform: rotate(var(--tile-r));
+}
+/* Hover (is-hot from hero-tiles.js): a deeper blue-tinted shadow fades in under the lifted tile. */
+.lp-hero-tile-face::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 12px 24px -10px rgba(35, 71, 214, 0.32), 0 26px 46px -18px rgba(15, 23, 42, 0.3);
+  opacity: 0; transition: opacity 0.3s var(--lp-ease);
+}
+.lp-hero-tile.is-hot .lp-hero-tile-face::after { opacity: 1; }
+/* The shared svg rules (styles.css and .landing-page :where(svg) above) would shrink these drawings to
+   18px and stroke every shape in currentColor; this selector outranks both and restores SVG defaults. */
+.lp-hero-tile-face svg {
+  display: block; width: 58%; height: 58%; overflow: visible;
+  fill: none; stroke: none; stroke-width: 1; stroke-linecap: butt; stroke-linejoin: miter;
+}
+@keyframes lp-tile-bob { from { translate: 0 2px; } to { translate: 0 -4px; } }
+@keyframes lp-tile-sway { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
+@keyframes lp-tile-in { from { opacity: 0; scale: 0.6; } }
+@keyframes lp-tile-bob-soft { from { translate: 0 1px; } to { translate: 0 -1px; } }
+@keyframes lp-tile-sway-soft { from { rotate: -0.4deg; } to { rotate: 0.4deg; } }
+@keyframes lp-tile-fade { from { opacity: 0; } }
+/* Reduced motion softens the float instead of removing it: a 2px drift, a hint of sway, a plain fade.
+   styles.css stops every animation in this mode (* { animation: none !important }), so these longhands
+   need !important to win (a class outranks *); the pause rule needs it for the same reason. */
+@media (prefers-reduced-motion: reduce) {
+  .lp-hero-tile {
+    animation-name: lp-tile-bob-soft, lp-tile-sway-soft, lp-tile-fade !important;
+    animation-duration: calc(var(--tile-bob) * 1.4), calc(var(--tile-sway) * 1.4), 0.45s !important;
+    animation-timing-function: ease-in-out, ease-in-out, ease-out !important;
+    animation-delay: var(--tile-lag), var(--tile-lag), var(--tile-in) !important;
+    animation-iteration-count: infinite, infinite, 1 !important;
+    animation-direction: alternate, alternate, normal !important;
+    animation-fill-mode: none, none, backwards !important;
+  }
+  .lp-hero-tiles.is-paused .lp-hero-tile { animation-play-state: paused !important; }
+}
+/* Below 900px the side margins are too narrow for a tile beside the copy. In forced colours the painted
+   tiles would only add noise. */
+@media (max-width: 899px), (forced-colors: active) {
+  .lp-hero-tiles { display: none; }
+}
+
 /* Demo band: blue wash plus fine vertical stripes behind the layered windows. */
 .lp-demo-band { position: relative; background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FF 28%, #E7EDFF 100%); }
 .lp-demo-band::before {
@@ -222,6 +306,17 @@ body[data-view="landing"] .topbar { display: none !important; }
   mask-image: linear-gradient(180deg, transparent 0%, #000 50%, #000 100%);
 }
 .lp-demo-frame { padding: 16px var(--lp-gutter) 96px; }
+/* Rising light streaks (hero-streaks.js). The canvas paints over the band wash and stripes and under the
+   demo windows; the hero copy sits on its own layer above it, so streaks pass under the CTA buttons. The
+   canvas reaches up to the top of the CTA row and the mask fades it out there, below the headline. */
+.lp-hero-copy { z-index: 1; }
+.lp-streaks {
+  position: absolute; left: 0; top: calc(-1 * var(--lp-streak-rise, 0px));
+  display: block; width: 100%; height: calc(100% + var(--lp-streak-rise, 0px));
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 var(--lp-streak-fade, 76px), #000 calc(100% - 32px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 var(--lp-streak-fade, 76px), #000 calc(100% - 32px), transparent 100%);
+}
 .lp-demo { position: relative; max-width: 920px; margin-inline: auto; }
 
 .lp-window {
