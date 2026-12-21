@@ -14,17 +14,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400..700&family=Noto+Serif+SC:wght@400;500&display=swap">
 <link rel="stylesheet" href="web/styles.css">
-<link rel="stylesheet" href="web/dashboard-polish.css">
-<link rel="stylesheet" href="web/landing.css?v=hero-scrub-2">
+<link rel="stylesheet" href="web/dashboard-polish.css?v=pie-arcs">
+<link rel="stylesheet" href="web/landing.css?v=how-stages">
 <script src="web/landing-i18n.js?v=why-marquee" defer></script>
-<script src="web/landing.js?v=nav-jumps" defer></script>
+<script src="web/landing.js?v=how-stages" defer></script>
 <script src="web/string-field.js" defer></script>
 <script src="web/hero-streaks.js?v=hero-streaks-3" defer></script>
 <script src="web/hero-tiles.js?v=hero-tiles-2" defer></script>
 <script src="web/why-marquee.js?v=why-marquee-2" defer></script>
 <script src="web/logic.js" defer></script>
-<script src="web/app.js?v=camera-note" defer></script>
-<script src="web/motion.bundle.js?v=nav-jumps" defer></script>
+<script src="web/app.js?v=pie-arcs" defer></script>
+<script src="web/motion.bundle.js?v=how-stages" defer></script>
 </head>
 <body>
 <svg hidden xmlns="http://www.w3.org/2000/svg">
@@ -411,7 +411,7 @@
           </button>
         </div>
 
-        <div class="lp-stage" data-lp-reveal>
+        <div class="lp-stage">
           <!-- Step 1: store and aisle -->
           <div class="lp-panel" role="tabpanel" id="lp-panel-0" aria-labelledby="lp-tab-0" tabindex="0">
             <div class="lp-mock lp-mock-store">
@@ -423,11 +423,14 @@
               </div>
               <div class="lp-field">
                 <span class="lp-field-label" data-i18n="mock.aisle">Aisle</span>
-                <ul class="lp-options">
-                  <li aria-current="true" data-i18n="demo.aisle">Aisle 4: Breakfast Cereals</li>
-                  <li data-i18n="mock.aisle2">Aisle 4 Endcap Promo</li>
-                  <li data-i18n="mock.aisle3">Aisle 5: Cereals &amp; Oats</li>
-                </ul>
+                <div class="lp-options-box">
+                  <span class="lp-opt-ind" aria-hidden="true"></span>
+                  <ul class="lp-options">
+                    <li aria-current="true" data-i18n="demo.aisle">Aisle 4: Breakfast Cereals</li>
+                    <li data-i18n="mock.aisle2">Aisle 4 Endcap Promo</li>
+                    <li data-i18n="mock.aisle3">Aisle 5: Cereals &amp; Oats</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
@@ -437,6 +440,7 @@
             <div class="lp-mock lp-mock-capture">
               <div class="lp-viewfinder">
                 <img src="web/assets/hero-shelf-sample.jpg" width="1200" height="900" alt="" loading="lazy" decoding="async">
+                <span class="lp-flash" aria-hidden="true"></span>
                 <span class="lp-corner lp-c1"></span><span class="lp-corner lp-c2"></span><span class="lp-corner lp-c3"></span><span class="lp-corner lp-c4"></span>
                 <span class="lp-vf-zoom"><svg aria-hidden="true"><use href="#l-zoom-in"/></svg><span data-i18n="mock.zoom">Zoom</span></span>
               </div>
@@ -456,21 +460,22 @@
               <div class="lp-mini-canvas">
                 <img src="web/assets/hero-shelf-sample.jpg" width="1200" height="900" alt="" loading="lazy" decoding="async">
                 <svg class="lp-mini-boxes" viewBox="0 0 1200 900" aria-hidden="true"></svg>
+                <span class="lp-scan" aria-hidden="true"></span>
               </div>
               <div class="lp-code">
                 <div class="lp-code-head"><code>POST /analyze</code><span data-i18n="mock.response">Response, one detection</span></div>
 <pre><code>{
-  "sku_key": "froot_loops",
-  "brand": "Kellogg's",
-  "confidence": 0.7985,
+  "sku_key": "<span data-f="sku">froot_loops</span>",
+  "brand": "<span data-f="brand">Kellogg's</span>",
+  "confidence": <span data-f="conf">0.923</span>,
   "bbox_norm": {
-    "x1": 0.634048, "y1": 0.064339,
-    "x2": 0.851992, "y2": 0.500073
+    "x1": <span data-f="x1">0.631792</span>, "y1": <span data-f="y1">0.065167</span>,
+    "x2": <span data-f="x2">0.851975</span>, "y2": <span data-f="y2">0.499278</span>
   },
   "counted": true
 }</code></pre>
               </div>
-              <div class="lp-range" aria-hidden="true"><span class="lp-range-track"><i></i></span><span class="lp-range-label lp-num" data-i18n="mock.thresholdRange">Threshold 5% to 95%</span></div>
+              <div class="lp-range" aria-hidden="true"><span class="lp-range-track"><i></i></span><span class="lp-range-val lp-num">35%</span><span class="lp-range-label lp-num" data-i18n="mock.thresholdRange">Threshold 5% to 95%</span></div>
             </div>
           </div>
 
@@ -481,8 +486,8 @@
               <div class="lp-donut-row">
                 <svg class="lp-donut" viewBox="0 0 120 120" role="img" data-i18n-aria="mock.chartAria" aria-label="Share of Shelf at 35% threshold: Kellogg's 66.7%, Nestlé 33.3%">
                   <circle cx="60" cy="60" r="46" fill="none" stroke="#EEF1F6" stroke-width="16"/>
-                  <circle cx="60" cy="60" r="46" fill="none" stroke="#2F6FED" stroke-width="16" pathLength="100" stroke-dasharray="66.67 100" transform="rotate(-90 60 60)"/>
-                  <circle cx="60" cy="60" r="46" fill="none" stroke="#D64545" stroke-width="16" pathLength="100" stroke-dasharray="33.33 100" stroke-dashoffset="-66.67" transform="rotate(-90 60 60)"/>
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#2F6FED" stroke-width="16" pathLength="100" stroke-dasharray="66.67 100" stroke-dashoffset="0" transform="rotate(-90 60 60)" class="lp-arc"/>
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#D64545" stroke-width="16" pathLength="100" stroke-dasharray="33.33 100" stroke-dashoffset="0" transform="rotate(150 60 60)" class="lp-arc"/>
                   <text x="60" y="58" text-anchor="middle" class="lp-donut-num">6</text>
                   <text x="60" y="74" text-anchor="middle" class="lp-donut-label" data-i18n="mock.facings">facings</text>
                 </svg>

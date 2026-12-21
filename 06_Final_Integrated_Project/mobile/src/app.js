@@ -381,44 +381,74 @@ function drawBoxes() {
 function drawPie() {
   const svg = $("pie");
   svg.replaceChildren();
-  const radius = chartType === "pie" ? 25 : 37;
-  const width = chartType === "pie" ? 50 : 28;
+  // The ring's outer edge is OUTER (46) in a 100-unit box: 4 units of air on every side, so no clipping.
+  // A pie is a ring that is thick enough to reach the centre, so both share the same outer edge.
+  const OUTER = 46;
+  // A pie is one thick stroke that fills the circle from the centre out: radius = half the stroke (never 0,
+  // because a zero-radius circle has no path to draw).
+  const width = chartType === "pie" ? OUTER : 15;
+  const radius = OUTER - width / 2;
   const labels = [];
+  const seams = [];
+  const slices = current.data.brand_distribution.filter((b) => b.sos_percentage > 0);
+  // Shares are rounded to 2 decimals, so they can add up to 99.99: rescale so the last slice ends exactly at 12 o'clock.
+  const total = slices.reduce((sum, b) => sum + b.sos_percentage, 0) || 100;
+  const point = (percent, r) => {
+    const angle = (percent / 100) * 2 * Math.PI;
+    return { x: 50 + r * Math.sin(angle), y: 50 - r * Math.cos(angle) };
+  };
   let start = 0;
 
   if (!current.data.brand_distribution.length) {
-    svg.append(svgEl("circle", { cx: 50, cy: 50, r: 37, fill: "none", stroke: "var(--border)", "stroke-width": 22 }));
+    svg.append(svgEl("circle", { cx: 50, cy: 50, r: OUTER - 7.5, fill: "none", stroke: "var(--border)", "stroke-width": 15 }));
   } else {
-    for (const b of current.data.brand_distribution) {
-      const share = b.sos_percentage;
+    for (const b of slices) {
+      const share = (b.sos_percentage / total) * 100;
       const dimmed = onlyBrand && onlyBrand !== b.brand ? "opacity:0.25" : "";
-      svg.append(svgEl("circle", {
-        cx: 50, cy: 50, r: radius, fill: "none",
-        stroke: brandColor(b.brand), "stroke-width": width,
-        pathLength: 100, "stroke-dasharray": `${Math.max(0, share - 0.8)} ${100 - Math.max(0, share - 0.8)}`,
-        "stroke-dashoffset": 25 - start,
-        style: `stroke-linecap:butt;${dimmed}`,
-      }));
+      const look = {
+        fill: "none", stroke: brandColor(b.brand), "stroke-width": width, class: "pie-slice",
+        "data-start": start, "data-share": share, "data-radius": radius, style: `stroke-linecap:butt;${dimmed}`,
+      };
+      // Each slice is a real arc. (A dashed circle that ends exactly where it began gets its two ends joined by
+      // the browser, which draws a small spike at 12 o'clock.)
+      if (slices.length === 1) {
+        svg.append(svgEl("circle", { cx: 50, cy: 50, r: radius, ...look }));
+      } else {
+        const a = point(start, radius);
+        const z = point(start + share, radius);
+        svg.append(svgEl("path", { d: `M${a.x} ${a.y}A${radius} ${radius} 0 ${share > 50 ? 1 : 0} 1 ${z.x} ${z.y}`, ...look }));
+        // One separator line of the same width at every slice boundary, including 12 o'clock.
+        const from = chartType === "pie" ? { x: 50, y: 50 } : point(start, radius - width / 2 - 1);
+        const to = point(start, OUTER + 1);
+        seams.push(svgEl("line", { x1: from.x, y1: from.y, x2: to.x, y2: to.y, class: "pie-seam" }));
+      }
       if (chartType === "pie" && share >= 10) {
-        const angle = ((start + share / 2) / 100) * 2 * Math.PI;
-        labels.push(svgEl("text", { x: 50 + 31 * Math.sin(angle), y: 50 - 31 * Math.cos(angle) }, `${Math.round(share)}%`));
+        const middle = ((start + share / 2) / 100) * 2 * Math.PI;
+        labels.push(svgEl("text", { x: 50 + 30 * Math.sin(middle), y: 50 - 30 * Math.cos(middle) }, `${Math.round(share)}%`));
       }
       start += share;
     }
   }
-  svg.append(...labels);
+  svg.append(...seams, ...labels);
 
   const center = $("pie-center");
   center.hidden = chartType === "pie";
   if (onlyBrand) {
     const selected = current.data.brand_distribution.find((b) => b.brand === onlyBrand);
     $("pie-total").textContent = selected ? `${Math.round(selected.sos_percentage)}%` : "0%";
-    $("pie-label").textContent = selected ? selected.brand : "facings";
+    setPieLabel(selected ? selected.brand : "facings");
   } else {
     const leader = topBrand(current.data);
     $("pie-total").textContent = leader ? `${Math.round(leader.sos_percentage)}%` : "0%";
-    $("pie-label").textContent = leader ? `${leader.brand} leads` : "leader SOS";
+    leader ? setPieLabel(leader.brand, "leads") : setPieLabel("leader SOS");
   }
+}
+
+/** The brand and the word "leads" are separate lines, so a long name wraps inside the hole instead of crossing the ring. */
+function setPieLabel(name, suffix = "") {
+  const label = $("pie-label");
+  label.replaceChildren(el("span", { className: "pie-brand" }, name));
+  if (suffix) label.append(" ", el("span", { className: "pie-suffix" }, suffix));
 }
 
 function updateConfidence(nextConf) {

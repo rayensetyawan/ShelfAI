@@ -45,15 +45,17 @@
 
   /*
    * Step 3 thumbnail: real predictions from the deployed model (YOLO11s, seed2026_800 best.pt) on the
-   * repository sample photo IMG_6422.jpg, scaled to the 1200 x 900 copy in assets/. Conf >= 0.35.
+   * 1200 x 900 sample photo in assets/ (POST /analyze?conf=0.05), the six boxes at conf >= 0.35 that the
+   * Step 4 mock is built from. `sku`, `conf` and `norm` (bbox_norm) are the API's own values; they feed the
+   * JSON panel and the threshold slider demo. `brand` is the label the mock draws (it drives the box colour).
    */
   const PHOTO_DETECTIONS = [
-    { brand: "Kellogg's", box: [502.9, 94.8, 745.5, 455.1] },
-    { brand: "Kellogg's", box: [760.9, 57.9, 1022.4, 450.1] },
-    { brand: "Nestle", box: [238.2, 131.2, 504.4, 462.8] },
-    { brand: "Kellogg's", box: [396.4, 497.1, 620.0, 843.5] },
-    { brand: "Kellogg's", box: [627.2, 486.0, 841.0, 811.8] },
-    { brand: "Nestle", box: [0.2, 629.1, 42.9, 899.6] },
+    { brand: "Kellogg's", sku: "froot_loops", conf: 0.9219, box: [501.94, 100.81, 745.33, 451.21], norm: [0.418283, 0.112011, 0.621108, 0.501344] },
+    { brand: "Kellogg's", sku: "froot_loops", conf: 0.923, box: [758.15, 58.65, 1022.37, 449.35], norm: [0.631792, 0.065167, 0.851975, 0.499278] },
+    { brand: "Nestle", sku: "milo", conf: 0.4834, box: [241.16, 141.32, 506.22, 462.5], norm: [0.200967, 0.157022, 0.42185, 0.513889] },
+    { brand: "Kellogg's", sku: "corn_flakes", conf: 0.6623, box: [389.87, 496.9, 621.42, 842.95], norm: [0.324892, 0.552111, 0.51785, 0.936611] },
+    { brand: "Kellogg's", sku: "corn_flakes", conf: 0.4661, box: [625.31, 485.66, 841.57, 812.75], norm: [0.521092, 0.539622, 0.701308, 0.903056] },
+    { brand: "Nestle", sku: "quaker_rolled_oats", conf: 0.4055, box: [0.09, 598.68, 44.23, 893.16], norm: [0.000075, 0.6652, 0.036858, 0.9924] },
   ];
 
   const state = { brand: "all", mode: "boxes", active: null };
@@ -329,6 +331,13 @@
   function selectStep(index, focus = false) {
     const previous = currentStep === index ? null : panels[currentStep];
     const direction = index >= currentStep ? 1 : -1;
+    // Where the card being left sits inside the stage, read before the panels are hidden (see leave()).
+    let box = null;
+    if (previous && !previous.hidden) {
+      const at = previous.getBoundingClientRect();
+      const stage = previous.parentElement.getBoundingClientRect();
+      box = { left: at.left - stage.left, top: at.top - stage.top, width: at.width };
+    }
     currentStep = index;
     tabs.forEach((tab, i) => {
       const selected = i === index;
@@ -338,7 +347,8 @@
     });
     requestRail();
     if (focus) tabs[index].focus({ preventScroll: scrolly });
-    document.dispatchEvent(new CustomEvent("shelfai:lp-step", { detail: { panel: panels[index], previous, direction } }));
+    document.dispatchEvent(new CustomEvent("shelfai:lp-step", { detail: { panel: panels[index], previous, direction, box } }));
+    syncDemos();
   }
 
   function refreshHow() {
@@ -450,6 +460,529 @@
   const flowResize = new ResizeObserver(() => refreshHow());
   for (const block of landing.children) flowResize.observe(block);
   wideLayout.addEventListener("change", refreshHow);
+
+  /* ---------- How it works: living previews inside the four step cards ----------
+   * Each card plays one short loop that matches what the step does: aisle picker (1), viewfinder (2),
+   * detection scan with the JSON panel and threshold slider (3), Share of Shelf draw and brand filter (4).
+   * Only the selected step runs, and only while the stage is on screen, the tab is visible and the landing
+   * is displayed; everything else is cancelled and the card returns to its static markup.
+   * Motion is Web Animations (transform, opacity and a few paint-only properties on small elements), so
+   * styles.css's reduced-motion kill switch for CSS animations does not touch it. Under prefers-reduced-motion
+   * the loops are softened (about 40% of the travel, 1.5x slower, a lighter scan), never switched off.
+   * The demos only move things that already exist in the markup; every visible label stays under data-i18n.
+   */
+
+  const live = new Set(); // running Animation objects
+  const timers = new Set(); // pending timeouts
+  const inlined = new Map(); // element -> inline style keys to clear when a demo stops
+  const demoState = { step: -1, token: 0, frame: 0, visible: false, shown: !document.hidden };
+  const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+  const soft = () => reduceMotion.matches;
+  const amp = () => (soft() ? 0.4 : 1);
+  const ms = (n) => n * (soft() ? 1.5 : 1);
+  const tint = (percent) => `color-mix(in srgb, var(--lp-primary) ${percent}%, transparent)`;
+
+  function later(fn, delay) {
+    const id = setTimeout(() => { timers.delete(id); fn(); }, delay);
+    timers.add(id);
+  }
+
+  function play(el, keyframes, options) {
+    const animation = el.animate(keyframes, options);
+    live.add(animation);
+    animation.addEventListener("finish", () => live.delete(animation));
+    return animation;
+  }
+
+  function setStyle(el, styles) {
+    const keys = inlined.get(el) || new Set();
+    for (const key of Object.keys(styles)) keys.add(key);
+    inlined.set(el, keys);
+    Object.assign(el.style, styles);
+  }
+
+  // Set the end state inline, then animate from the old state to it. Stopping a demo clears the inline state.
+  function tween(el, to, duration, { delay = 0, from, easing = EASE } = {}) {
+    const computed = getComputedStyle(el);
+    const start = {};
+    for (const key of Object.keys(to)) start[key] = from && key in from ? from[key] : computed[key];
+    setStyle(el, to);
+    return play(el, [start, to], { duration: ms(duration), delay: ms(delay), easing, fill: "backwards" });
+  }
+
+  function glideValue(from, to, duration, onValue, onDone) {
+    const t0 = performance.now();
+    const total = ms(duration);
+    const token = demoState.token;
+    const frame = (now) => {
+      if (token !== demoState.token) return;
+      const p = Math.min(1, (now - t0) / total);
+      onValue(from + (to - from) * (p < 0.5 ? 2 * p * p : 1 - ((-2 * p + 2) ** 2) / 2));
+      if (p < 1) demoState.frame = requestAnimationFrame(frame);
+      else if (onDone) onDone();
+    };
+    demoState.frame = requestAnimationFrame(frame);
+  }
+
+  /* Step 1: Ctrl K, field focus, and a blue indicator that glides through the three aisles. */
+
+  const aisleList = $(".lp-options");
+  const aisleBox = $(".lp-options-box");
+  const aisleItems = aisleList ? $$("li", aisleList) : [];
+  const aisleIndicator = $(".lp-opt-ind");
+
+  function placeIndicator() {
+    const current = aisleItems.find((li) => li.getAttribute("aria-current") === "true") || aisleItems[0];
+    if (!current || !aisleIndicator || !current.offsetHeight) return;
+    aisleIndicator.style.setProperty("--y", `${current.offsetTop}px`);
+    aisleIndicator.style.setProperty("--h", `${current.offsetHeight}px`);
+    aisleBox.classList.add("has-ind");
+  }
+  if (aisleBox) {
+    // Re-place when the card appears, the language changes (rows can wrap) or the width changes.
+    new ResizeObserver(placeIndicator).observe(aisleBox);
+    for (const li of aisleItems) new ResizeObserver(placeIndicator).observe(li);
+  }
+
+  function runStore(token) {
+    const root = panels[0];
+    const press = $(".lp-kbd", root);
+    const inputs = $$(".lp-field-value", root);
+    let at = Math.max(0, aisleItems.findIndex((li) => li.getAttribute("aria-current") === "true"));
+    let turn = 0;
+    const tick = () => {
+      if (token !== demoState.token) return;
+      // A soft key press on the Ctrl K pill.
+      play(press, [
+        { transform: "scale(1)" },
+        { transform: `scale(${1 - 0.08 * amp()})`, backgroundColor: tint(16), borderColor: tint(55), offset: 0.38 },
+        { transform: "scale(1)" },
+      ], { duration: ms(300), easing: "ease-out" });
+      // One field takes a turn at the focus glow.
+      const input = inputs[turn++ % inputs.length];
+      later(() => play(input, [
+        { boxShadow: `0 0 0 0 ${tint(0)}` },
+        { boxShadow: `0 0 0 3px ${tint(soft() ? 14 : 22)}`, borderColor: tint(70), offset: 0.22 },
+        { boxShadow: `0 0 0 3px ${tint(soft() ? 14 : 22)}`, borderColor: tint(70), offset: 0.6 },
+        { boxShadow: `0 0 0 0 ${tint(0)}` },
+      ], { duration: ms(1300), easing: "ease-in-out" }), ms(140));
+      // Then the aisle indicator slides to the next row, and back to the first after the last.
+      later(() => {
+        if (token !== demoState.token) return;
+        const next = (at + 1) % aisleItems.length;
+        const from = { y: aisleItems[at].offsetTop, h: aisleItems[at].offsetHeight };
+        const to = { y: aisleItems[next].offsetTop, h: aisleItems[next].offsetHeight };
+        aisleItems[at].removeAttribute("aria-current");
+        aisleItems[next].setAttribute("aria-current", "true");
+        aisleIndicator.style.setProperty("--y", `${to.y}px`);
+        aisleIndicator.style.setProperty("--h", `${to.h}px`);
+        play(aisleIndicator, [
+          { transform: `translateY(${from.y}px)`, height: `${from.h}px` },
+          { transform: `translateY(${to.y}px)`, height: `${to.h}px` },
+        ], { duration: ms(520), easing: EASE });
+        at = next;
+      }, ms(520));
+      later(tick, ms(2500));
+    };
+    tick();
+  }
+
+  function resetStore() {
+    aisleItems.forEach((li, i) => (i === 0 ? li.setAttribute("aria-current", "true") : li.removeAttribute("aria-current")));
+    placeIndicator();
+  }
+
+  /* Step 2: one 4.2 s camera cycle: the brackets breathe, snap in on focus, the shutter presses and flashes. */
+
+  function runCapture() {
+    const root = panels[1];
+    const A = amp();
+    const cycle = ms(4200);
+    const forever = { duration: cycle, iterations: Infinity };
+    const dirs = [[1, 1], [-1, 1], [1, -1], [-1, -1]]; // each bracket's way toward the centre
+    $$(".lp-corner", root).forEach((corner, i) => {
+      const [dx, dy] = dirs[i];
+      const at = (px) => `translate(${dx * px * A}px, ${dy * px * A}px)`;
+      play(corner, [
+        { transform: at(0), offset: 0, easing: "ease-in-out" },
+        { transform: at(-3), offset: 0.2, easing: "ease-in-out" },
+        { transform: at(0), offset: 0.4 },
+        { transform: at(0), offset: 0.44, easing: "cubic-bezier(0.2, 0.9, 0.3, 1)" },
+        { transform: at(8), offset: 0.5, easing: "ease-out" },
+        { transform: at(5), offset: 0.58 },
+        { transform: at(5), offset: 0.84, easing: "ease-in-out" },
+        { transform: at(0), offset: 1 },
+      ], forever);
+    });
+    const press = 0.66;
+    play($(".lp-shutter", root), [
+      { transform: "scale(1)", offset: 0 },
+      { transform: "scale(1)", offset: press, easing: "ease-out" },
+      { transform: `scale(${1 - 0.12 * A})`, boxShadow: "inset 0 0 0 7px #fff", offset: press + 0.03, easing: EASE },
+      { transform: `scale(${1 + 0.04 * A})`, offset: press + 0.075 },
+      { transform: "scale(1)", offset: press + 0.11 },
+      { transform: "scale(1)", offset: 1 },
+    ], forever);
+    play($(".lp-flash", root), [
+      { opacity: 0, offset: 0 },
+      { opacity: 0, offset: press + 0.02, easing: "ease-out" },
+      { opacity: soft() ? 0.25 : 0.5, offset: press + 0.035, easing: "ease-out" },
+      { opacity: 0, offset: press + 0.12 },
+      { opacity: 0, offset: 1 },
+    ], forever);
+    play($(".lp-viewfinder img", root), [
+      { transform: "scale(1)", offset: 0 },
+      { transform: "scale(1)", offset: press + 0.02, easing: "ease-out" },
+      { transform: `scale(${1 + 0.014 * A})`, offset: press + 0.04, easing: "ease-in-out" },
+      { transform: "scale(1)", offset: press + 0.14 },
+      { transform: "scale(1)", offset: 1 },
+    ], forever);
+    play($(".lp-queue-dot", root), [
+      { transform: "scale(1)", boxShadow: "0 0 0 0 rgba(180, 83, 9, 0.45)" },
+      { transform: `scale(${1 + 0.2 * A})`, boxShadow: "0 0 0 7px rgba(180, 83, 9, 0)", offset: 0.7 },
+      { transform: "scale(1)", boxShadow: "0 0 0 0 rgba(180, 83, 9, 0)" },
+    ], { duration: ms(1800), iterations: Infinity, easing: "ease-out" });
+  }
+
+  /* Step 3: a light scan, boxes popping in behind it, then three boxes in turn with the matching JSON,
+   * then the threshold slider gliding up and back so the lower-confidence boxes drop out and return. */
+
+  const FILL = (percent) => `color-mix(in srgb, var(--c) ${percent}%, transparent)`;
+  const JSON_FIELDS = [
+    ["sku", (d) => d.sku], ["brand", (d) => (d.brand === "Nestle" ? "Nestle" : d.brand)], ["conf", (d) => String(d.conf)],
+    ["x1", (d) => d.norm[0].toFixed(6)], ["y1", (d) => d.norm[1].toFixed(6)], ["x2", (d) => d.norm[2].toFixed(6)], ["y2", (d) => d.norm[3].toFixed(6)],
+  ];
+  const REST_THRESHOLD = 35;
+
+  function runDetect(token) {
+    const root = panels[2];
+    const rects = $$(".lp-mini-boxes rect", root);
+    const scan = $(".lp-scan", root);
+    const trackFill = $(".lp-range-track i", root);
+    const readout = $(".lp-range-val", root);
+    const slots = Object.fromEntries($$("[data-f]", root).map((node) => [node.dataset.f, node]));
+    const A = amp();
+    const hidden = rects.map(() => false);
+
+    const showJson = (index, animate) => {
+      JSON_FIELDS.forEach(([name, read], i) => {
+        const node = slots[name];
+        const text = read(PHOTO_DETECTIONS[index]);
+        if (!node || node.textContent === text) return;
+        node.textContent = text;
+        if (animate) {
+          play(node, [
+            { opacity: 0.25, transform: `translateY(${3 * A}px)`, backgroundColor: "rgba(169, 187, 255, 0.35)" },
+            { opacity: 1, transform: "translateY(0)", backgroundColor: "rgba(169, 187, 255, 0)" },
+          ], { duration: ms(560), delay: ms(i * 35), easing: EASE, fill: "backwards" });
+        }
+      });
+    };
+    const setThreshold = (value) => {
+      setStyle(trackFill, { width: `${((value - 5) / 90) * 100}%` });
+      readout.textContent = `${Math.round(value)}%`;
+      rects.forEach((rect, i) => {
+        const off = PHOTO_DETECTIONS[i].conf * 100 < value;
+        if (off === hidden[i]) return;
+        hidden[i] = off;
+        tween(rect, { opacity: off ? "0.14" : "1", transform: off ? `scale(${1 - 0.05 * A})` : "scale(1)" }, 260);
+      });
+    };
+    const focus = (index) => rects.forEach((rect, i) => {
+      const on = index === i;
+      tween(rect, index === null
+        ? { opacity: "1", strokeWidth: "2px", fill: FILL(8) }
+        : { opacity: on ? "1" : "0.38", strokeWidth: on ? "3.5px" : "2px", fill: FILL(on ? 24 : 8) }, 320);
+    });
+
+    const cycle = () => {
+      if (token !== demoState.token) return;
+      showJson(1, false);
+      setThreshold(REST_THRESHOLD);
+      rects.forEach((rect) => setStyle(rect, { opacity: "0", transform: `scale(${1 - 0.07 * A})`, strokeWidth: "2px", fill: FILL(8) }));
+      play(scan, [
+        { transform: "translateX(-100%)", opacity: 0 },
+        { opacity: soft() ? 0.6 : 1, offset: 0.15 },
+        { opacity: soft() ? 0.6 : 1, offset: 0.85 },
+        { transform: "translateX(300%)", opacity: 0 },
+      ], { duration: ms(1300), easing: "cubic-bezier(0.45, 0, 0.25, 1)" });
+      // Boxes pop in as the scan front passes their centre.
+      rects.forEach((rect, i) => {
+        const [x1, , x2] = PHOTO_DETECTIONS[i].box;
+        tween(rect, { opacity: "1", transform: "scale(1)" }, 360, {
+          delay: 140 + ((x1 + x2) / 2 / 1200) * 900,
+          from: { opacity: "0", transform: `scale(${1 - 0.07 * A})` },
+        });
+      });
+      const order = [1, 2, 3]; // Froot Loops (Kellogg's), Milo (Nestle), Corn Flakes (Kellogg's)
+      order.forEach((index, k) => later(() => { focus(index); showJson(index, true); }, ms(1900 + k * 1500)));
+      later(() => {
+        focus(null);
+        glideValue(REST_THRESHOLD, 70, 1800, setThreshold, () => later(() => {
+          glideValue(70, REST_THRESHOLD, 1800, setThreshold, () => later(cycle, ms(900)));
+        }, ms(700)));
+      }, ms(1900 + order.length * 1500));
+    };
+    cycle();
+  }
+
+  function resetDetect() {
+    const root = panels[2];
+    const readout = $(".lp-range-val", root);
+    if (readout) readout.textContent = `${REST_THRESHOLD}%`;
+    const slots = Object.fromEntries($$("[data-f]", root).map((node) => [node.dataset.f, node]));
+    for (const [name, read] of JSON_FIELDS) if (slots[name]) slots[name].textContent = read(PHOTO_DETECTIONS[1]);
+  }
+
+  /* Step 4: draw the two arcs with stroke-dashoffset while the centre counts 0 to 6, then highlight
+   * Kellogg's and Nestle in turn (row and arc together) while the Needs review badge pulses. */
+
+  function runReview(token) {
+    const root = panels[3];
+    const A = amp();
+    const [arcK, arcN] = $$(".lp-arc", root);
+    const number = $(".lp-donut-num", root);
+    const rows = $$(".lp-legend li", root);
+    const badge = $(".lp-mock-head .lp-status", root);
+
+    setStyle(arcK, { strokeDashoffset: "66.67px" });
+    setStyle(arcN, { strokeDashoffset: "33.33px" });
+    number.textContent = "0";
+    const draw = "cubic-bezier(0.65, 0, 0.35, 1)";
+    tween(arcK, { strokeDashoffset: "0px" }, 900, { delay: 150, easing: draw, from: { strokeDashoffset: "66.67px" } });
+    tween(arcN, { strokeDashoffset: "0px" }, 520, { delay: 1000, easing: draw, from: { strokeDashoffset: "33.33px" } });
+    later(() => {
+      glideValue(0, 6, 1500, (v) => { number.textContent = String(Math.round(v)); }, () => { number.textContent = "6"; });
+    }, ms(150));
+
+    play(badge, [
+      { transform: "scale(1)", boxShadow: "0 0 0 0 rgba(217, 119, 6, 0.45)" },
+      { transform: `scale(${1 + 0.06 * A})`, boxShadow: "0 0 0 8px rgba(217, 119, 6, 0)", offset: 0.4 },
+      { transform: "scale(1)", boxShadow: "0 0 0 0 rgba(217, 119, 6, 0)" },
+    ], { duration: ms(2400), delay: ms(1700), iterations: Infinity, easing: "ease-out" });
+
+    const focus = (index) => {
+      tween(arcK, { strokeWidth: `${16 + (index === 0 ? 3 * A : 0)}px`, opacity: index === 1 ? "0.3" : "1" }, 360);
+      tween(arcN, { strokeWidth: `${16 + (index === 1 ? 3 * A : 0)}px`, opacity: index === 0 ? "0.3" : "1" }, 360);
+      rows.forEach((row, i) => {
+        const on = index === i;
+        tween(row, { opacity: index < 0 || on ? "1" : "0.45", transform: on ? `translateX(${4 * A}px)` : "translateX(0px)" }, 320);
+        const swatch = $("i", row);
+        tween(swatch, { transform: on ? `scale(${1 + 0.3 * A})` : "scale(1)" }, 320);
+      });
+    };
+    const loop = () => {
+      if (token !== demoState.token) return;
+      focus(0);
+      later(() => focus(1), ms(1700));
+      later(() => focus(-1), ms(3400));
+      later(loop, ms(4800));
+    };
+    later(loop, ms(1800));
+  }
+
+  function resetReview() {
+    const number = $(".lp-donut-num", panels[3]);
+    if (number) number.textContent = "6";
+  }
+
+  /* Entrance choreography, played every time a step becomes the active, visible one (first scroll into the
+   * section, a tab click, scrolling on to the next step, coming back to an earlier one):
+   *   Stage 1 (0 to 750 ms): the white card slides in from above onto a clean canvas, its contents held at opacity 0.
+   *   Stage 2 (750 to 1430 ms): the contents cascade in, each from its own direction.
+   *   Stage 3 (1430 ms on): the step's live loop starts from its clean first frame.
+   * The card moves with `transform`. Inner pieces move with the individual `translate` and `scale` properties, so
+   * they never fight the loops, which use `transform`. Everything runs through play()/later(), so stopDemo()
+   * clears all three stages at once when the step changes mid-way. Under reduced motion the stages are skipped:
+   * the card is simply there and the softened loop starts at once. */
+
+  const CARD_EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+  const STAGE2_AT = 750;
+  const STAGE3_AT = STAGE2_AT + 680;
+  const leaving = new Map(); // panel -> its exit Animation
+
+  function cascade(el, at, { x = 0, y = 0, scale, origin, plain } = {}) {
+    if (!el) return;
+    const options = { delay: STAGE2_AT + at, easing: EASE, fill: "backwards" };
+    const moves = {};
+    // `plain` is for an element that already rests on its own `translate` (the Zoom pill's centring).
+    if (x || y) {
+      if (plain) moves.transform = `translate(${x}px, ${y}px)`;
+      else moves.translate = `${x}px ${y}px`;
+    }
+    if (scale !== undefined) moves.scale = String(scale);
+    if (origin) setStyle(el, { transformOrigin: origin });
+    // One keyframe at offset 0 (a lone keyframe would default to offset 1): it animates from here to the resting style.
+    if (Object.keys(moves).length) play(el, [{ ...moves, offset: 0 }], { duration: 460, ...options });
+    play(el, [{ opacity: 0, offset: 0 }], { duration: 420, ...options });
+  }
+
+  // What each step brings in, with the delays after Stage 2 begins.
+  const CASCADE = [
+    (root) => {
+      const head = $(".lp-mock-head", root);
+      for (const part of [$("svg", head), $("b", head)]) cascade(part, 0, { x: -16 });
+      cascade($(".lp-kbd", head), 60, { x: 16 });
+      const name = $(".lp-mock-store > .lp-field", root);
+      const [code, region] = $$(".lp-field-row > .lp-field", root);
+      cascade(name, 120, { y: 12 });
+      cascade(code, 190, { y: 12 });
+      cascade(region, 260, { y: 12 });
+      cascade($(".lp-mock-store > .lp-field:last-child", root), 320, { y: 12 });
+      aisleItems.forEach((li, i) => cascade(li, 360 + i * 70, { y: 10 }));
+      cascade(aisleIndicator, 520, { scale: "0 1", origin: "0 50%" });
+    },
+    (root) => {
+      cascade($(".lp-viewfinder", root), 0, { scale: 0.92 });
+      $$(".lp-corner", root).forEach((corner, i) => cascade(corner, 140, { x: i % 2 ? 14 : -14 }));
+      cascade($(".lp-vf-zoom", root), 210, { y: 8, plain: true });
+      const [gallery, flash] = $$(".lp-capture-controls .lp-mini-chip", root);
+      cascade(gallery, 280, { x: -14 });
+      cascade(flash, 280, { x: 14 });
+      cascade($(".lp-shutter", root), 320, { scale: 0.78 });
+      cascade($(".lp-queue", root), 400, { y: 10 });
+      cascade($(".lp-mock-note", root), 480, { y: 10 });
+    },
+    (root) => {
+      cascade($(".lp-mini-canvas", root), 0, { x: -24 });
+      cascade($(".lp-code", root), 90, { x: 24 });
+      cascade($(".lp-code pre", root), 240, { y: 10 });
+      cascade($(".lp-range", root), 380, { y: 10 });
+      // The boxes wait for the scan beam that starts in Stage 3.
+      for (const rect of $$(".lp-mini-boxes rect", root)) setStyle(rect, { opacity: "0" });
+    },
+    (root) => {
+      const head = $(".lp-mock-head", root);
+      for (const part of [$("svg", head), $("b", head)]) cascade(part, 0, { x: -16 });
+      cascade($(".lp-status", head), 80, { scale: 0.7 });
+      cascade($(".lp-donut", root), 140, { scale: 0.88 });
+      $$(".lp-legend li", root).forEach((row, i) => cascade(row, 180 + i * 85, { x: 16 }));
+      cascade($(".lp-review-note", root), 420, { y: 10 });
+      cascade($(".lp-mini-chip-wide", root), 500, { y: 10 });
+      // The donut starts empty with the centre at 0; Stage 3 draws it.
+      const [arcK, arcN] = $$(".lp-arc", root);
+      setStyle(arcK, { strokeDashoffset: "66.67px" });
+      setStyle(arcN, { strokeDashoffset: "33.33px" });
+      $(".lp-donut-num", root).textContent = "0";
+    },
+  ];
+
+  function enter(step, token) {
+    if (soft()) {
+      RUN[step](token);
+      return;
+    }
+    const root = panels[step];
+    const card = $(".lp-mock", root);
+    setStyle(card, { willChange: "transform, opacity" });
+    play(card, [{ opacity: 0, transform: "translateY(-44px)", offset: 0 }], { duration: 750, easing: CARD_EASE, fill: "backwards" });
+    CASCADE[step](root);
+    how.dataset.hiwStage = "1";
+    later(() => { how.dataset.hiwStage = "2"; }, STAGE2_AT);
+    later(() => {
+      how.dataset.hiwStage = "3";
+      setStyle(card, { willChange: "" });
+      RUN[step](token);
+    }, STAGE3_AT);
+  }
+
+  // The card being left drops 32 px and fades while the next one comes in. It is taken out of the flow and
+  // pinned where it was, so the stage takes the new step's height at once (no second jump when the exit ends),
+  // and it takes no clicks.
+  function clearLeaving(panel) {
+    panel.classList.remove("is-leaving");
+    panel.removeAttribute("aria-hidden");
+    panel.style.left = panel.style.top = panel.style.width = "";
+  }
+
+  function leave(panel, box) {
+    const card = $(".lp-mock", panel);
+    const now = getComputedStyle(card);
+    const from = { opacity: now.opacity, transform: now.transform === "none" ? "translateY(0px)" : now.transform };
+    if (box) Object.assign(panel.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px` });
+    panel.hidden = false;
+    panel.classList.add("is-leaving");
+    panel.setAttribute("aria-hidden", "true");
+    const exit = card.animate([from, { opacity: 0, transform: "translateY(32px)" }], { duration: 240, easing: "ease-in", fill: "forwards" });
+    leaving.set(panel, exit);
+    exit.addEventListener("finish", () => {
+      exit.cancel();
+      leaving.delete(panel);
+      clearLeaving(panel);
+      const tab = tabs[panels.indexOf(panel)];
+      panel.hidden = !tab || tab.getAttribute("aria-selected") !== "true";
+    });
+  }
+
+  document.addEventListener("shelfai:lp-step", (event) => {
+    const { panel, previous, box } = event.detail;
+    const exit = leaving.get(panel);
+    if (exit) { // coming straight back to a card that is still leaving
+      exit.cancel();
+      leaving.delete(panel);
+      clearLeaving(panel);
+    }
+    // Runs before syncDemos() stops the old loop, so a card caught mid-entrance leaves from where it is.
+    if (previous && previous !== panel && demoState.visible && demoState.shown && !soft() && !landing.hidden) leave(previous, box);
+  });
+
+  /* Start, stop and the visibility guard. */
+
+  const RUN = [runStore, runCapture, runDetect, runReview];
+  const RESET = [resetStore, null, resetDetect, resetReview];
+
+  function stopDemo() {
+    const step = demoState.step;
+    demoState.token += 1;
+    cancelAnimationFrame(demoState.frame);
+    for (const id of timers) clearTimeout(id);
+    timers.clear();
+    for (const animation of live) animation.cancel();
+    live.clear();
+    for (const [el, keys] of inlined) for (const key of keys) el.style[key] = "";
+    inlined.clear();
+    if (step >= 0 && RESET[step]) RESET[step]();
+    how.dataset.hiwDemo = "off";
+    delete how.dataset.hiwStage;
+  }
+
+  function syncDemos() {
+    const want = demoState.visible && demoState.shown && landing.clientHeight > 0 ? currentStep : -1;
+    if (want === demoState.step) return;
+    if (demoState.step >= 0) stopDemo();
+    demoState.step = want;
+    if (want >= 0) {
+      how.dataset.hiwDemo = String(want + 1);
+      enter(want, demoState.token);
+    }
+  }
+
+  how.dataset.hiwDemo = "off";
+  const stageEl = $(".lp-stage");
+  if (stageEl && "IntersectionObserver" in window) {
+    // Starts once a fifth of the stage is on screen and runs until it has left completely, so the card is
+    // not reset and replayed while its edge is still in view.
+    new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      if (!entry.isIntersecting) demoState.visible = false;
+      else if (entry.intersectionRatio >= 0.2) demoState.visible = true;
+      how.classList.add("hiw-choreo"); // from here on the CSS may hold the card back until its entrance
+      syncDemos();
+    }, { threshold: [0, 0.2] }).observe(stageEl);
+  }
+  document.addEventListener("visibilitychange", () => {
+    demoState.shown = !document.hidden;
+    syncDemos();
+  });
+  document.addEventListener("shelfai:route", () => requestAnimationFrame(syncDemos));
+  // Switching the system setting while the page is open restarts the loop at the matching strength.
+  reduceMotion.addEventListener("change", () => {
+    const step = demoState.step;
+    if (step < 0) return;
+    stopDemo();
+    demoState.step = -1;
+    syncDemos();
+  });
 
   /* ---------- In-page scrolling inside the #landing scroll container ---------- */
 

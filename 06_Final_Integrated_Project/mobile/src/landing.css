@@ -634,7 +634,7 @@ body[data-view="landing"] .topbar { display: none !important; }
   background-size: 18px 18px;
 }
 .lp-panel { grid-area: 1 / 1; width: 100%; max-width: 640px; }
-.lp-panel.is-leaving { pointer-events: none; }
+.lp-panel.is-leaving { position: absolute; grid-area: auto; max-width: none; margin: 0; pointer-events: none; } /* landing.js sets left, top and width */
 .lp-panel:focus-visible { outline-offset: 6px; border-radius: 16px; }
 
 .lp-mock {
@@ -654,10 +654,17 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .lp-field-label { font-size: 12px; font-weight: 600; color: var(--lp-text-muted); }
 .lp-field-value { display: flex; align-items: center; height: 38px; padding: 0 12px; border: 1px solid var(--lp-border); border-radius: 8px; background: #FBFCFE; }
-.lp-options { border: 1px solid var(--lp-border); border-radius: 10px; overflow: hidden; }
-.lp-options li { padding: 10px 12px; color: var(--lp-text-muted); }
+/* The box clips the sliding indicator (.lp-opt-ind, moved by landing.js); until the script has placed it,
+   the current row keeps its own highlight. */
+.lp-options-box { position: relative; border: 1px solid var(--lp-border); border-radius: 10px; overflow: hidden; }
+.lp-options li { position: relative; padding: 10px 12px; color: var(--lp-text-muted); }
 .lp-options li + li { border-top: 1px solid var(--lp-border); }
-.lp-options li[aria-current="true"] { background: var(--lp-primary-soft); color: var(--lp-primary); font-weight: 600; box-shadow: inset 2px 0 var(--lp-primary); }
+.lp-options li[aria-current="true"] { color: var(--lp-primary); font-weight: 600; }
+.lp-options-box:not(.has-ind) li[aria-current="true"] { background: var(--lp-primary-soft); box-shadow: inset 2px 0 var(--lp-primary); }
+.lp-opt-ind {
+  position: absolute; left: 0; right: 0; top: 0; height: var(--h, 0px); transform: translateY(var(--y, 0px));
+  background: var(--lp-primary-soft); box-shadow: inset 2px 0 var(--lp-primary); pointer-events: none;
+}
 
 .lp-viewfinder { position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: #0F172A; }
 .lp-viewfinder img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .94; }
@@ -682,7 +689,7 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-mini-canvas { position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: #E9EDF3; }
 .lp-mini-canvas img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .lp-mini-boxes { position: absolute; inset: 0; width: 100% !important; height: 100% !important; fill: none; }
-.lp-mini-boxes rect { fill: color-mix(in srgb, var(--c) 8%, transparent); stroke: var(--c); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.lp-mini-boxes rect { fill: color-mix(in srgb, var(--c) 8%, transparent); stroke: var(--c); stroke-width: 2; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; }
 .lp-code { min-width: 0; border-radius: 10px; background: #0F1218; color: #E2E8F0; overflow: hidden; }
 .lp-code-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 11px; color: #94A3B8; }
 .lp-code-head code { font: 600 11.5px/1 var(--lp-font-mono); color: #A9BBFF; }
@@ -692,6 +699,7 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-range-track i { position: absolute; inset: 0 auto 0 0; width: 33%; border-radius: inherit; background: var(--lp-primary); }
 .lp-range-track i::after { content: ""; position: absolute; right: -8px; top: 50%; width: 16px; height: 16px; translate: 0 -50%; border-radius: 50%; background: #fff; border: 2px solid var(--lp-primary); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2); }
 .lp-range-label { font-size: 12px; color: var(--lp-text-muted); white-space: nowrap; }
+.lp-range-val { min-width: 3ch; font-size: 12px; font-weight: 600; text-align: right; color: var(--lp-primary); }
 
 .lp-donut-row { display: flex; align-items: center; gap: 28px; }
 .landing-page .lp-donut { width: 148px; height: 148px; flex: none; }
@@ -987,4 +995,32 @@ body[data-view="landing"] .topbar { display: none !important; }
 }
 @media print {
   #landing { display: none !important; }
+}
+
+/* ---------- How it works: living previews (driven by landing.js; static markup is the resting state) ---------- */
+/* Shutter flash over the photo, under the corner brackets. */
+.lp-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+/* Detection scan: a soft band with a brighter leading edge, swept across the photo (translateX only). */
+.lp-scan {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 34%; opacity: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(47, 111, 237, 0.16) 62%, rgba(255, 255, 255, 0.6) 96%, rgba(255, 255, 255, 0) 100%);
+}
+/* JSON values update in place; inline-block lets them rise a few pixels as they change. */
+.lp-code pre code [data-f] { display: inline-block; border-radius: 3px; }
+/* styles.css gives every svg round line caps; on the two arcs that leaves a round bump at each join, which
+   shows as soon as one arc is dimmed. Butt caps join the arcs cleanly (same as the dashboard donut). */
+.lp-arc { stroke-linecap: butt; }
+/* The blue rail follows the scroll a little behind the wheel, so a notch of the wheel is a glide, not a jump. */
+.lp-how.is-scrolly .lp-step-bar { transition: transform .2s var(--lp-ease); }
+/* styles.css stops every transition under reduced motion (* { transition: none !important }); a class
+   selector with !important keeps the rail's softened glide. */
+@media (prefers-reduced-motion: reduce) {
+  .lp-how .lp-step-bar { transition: transform .3s ease-out !important; }
+}
+
+/* How it Works entrance: until landing.js has started a step's entrance, the active card waits at opacity 0, so it
+   cannot flash at rest before sliding in. Only after the first visibility check (hiw-choreo), and never under
+   reduced motion, where the card is simply shown. The Web Animations on the card take over from here. */
+@media (prefers-reduced-motion: no-preference) {
+  .lp-how.hiw-choreo[data-hiw-demo="off"] .lp-panel:not(.is-leaving) .lp-mock { opacity: 0; }
 }

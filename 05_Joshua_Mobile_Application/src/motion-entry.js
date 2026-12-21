@@ -523,36 +523,8 @@ function enterLanding() {
 
 /* ---------- Feedback for demo and tab interactions ---------- */
 
-const leaving = new Map();
-
-document.addEventListener("shelfai:lp-step", (event) => {
-  if (reduceMotion.matches || landing.hidden) return;
-  const { panel, previous, direction = 1 } = event.detail;
-  if (leaving.has(panel)) {
-    leaving.get(panel).stop();
-    leaving.delete(panel);
-    panel.classList.remove("is-leaving");
-    panel.removeAttribute("aria-hidden");
-  }
-  if (previous && previous !== panel) {
-    previous.hidden = false;
-    previous.classList.add("is-leaving");
-    previous.setAttribute("aria-hidden", "true");
-    const exit = animate(previous, { opacity: [1, 0], y: [0, -14 * direction] }, { duration: 0.22, ease: "easeIn" });
-    leaving.set(previous, exit);
-    exit.then(() => {
-      if (leaving.get(previous) !== exit) return;
-      leaving.delete(previous);
-      previous.classList.remove("is-leaving");
-      previous.removeAttribute("aria-hidden");
-      previous.style.opacity = "";
-      previous.style.transform = "";
-      const selected = landing.querySelector(`.lp-step[aria-controls="${previous.id}"]`);
-      previous.hidden = !selected || selected.getAttribute("aria-selected") !== "true";
-    });
-  }
-  animate(panel, { opacity: [0, 1], y: [18 * direction, 0] }, { delay: previous ? 0.1 : 0, duration: 0.5, ease: EASE });
-});
+// The four How it Works cards (slide in, inner cascade, live loop) are choreographed in landing.js,
+// which owns the shelfai:lp-step event, so nothing here animates the panels.
 
 document.addEventListener("shelfai:lp-boxes", (event) => {
   if (reduceMotion.matches || landing.hidden) return;
