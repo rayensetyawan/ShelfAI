@@ -15,13 +15,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400..700&family=Noto+Serif+SC:wght@400;500&display=swap">
 <link rel="stylesheet" href="web/styles.css">
 <link rel="stylesheet" href="web/dashboard-polish.css?v=pie-arcs">
-<link rel="stylesheet" href="web/landing.css?v=how-stages">
-<script src="web/landing-i18n.js?v=why-marquee" defer></script>
+<link rel="stylesheet" href="web/landing.css?v=shelf-bot-2">
+<script src="web/landing-i18n.js?v=shelf-bot" defer></script>
 <script src="web/landing.js?v=how-stages" defer></script>
 <script src="web/string-field.js" defer></script>
 <script src="web/hero-streaks.js?v=hero-streaks-3" defer></script>
 <script src="web/hero-tiles.js?v=hero-tiles-2" defer></script>
 <script src="web/why-marquee.js?v=why-marquee-2" defer></script>
+<script src="web/shelf-bot.js?v=shelf-bot-2" defer></script>
 <script src="web/logic.js" defer></script>
 <script src="web/app.js?v=pie-arcs" defer></script>
 <script src="web/motion.bundle.js?v=how-stages" defer></script>
@@ -391,6 +392,7 @@
       </div>
       <div class="lp-how-runway">
       <div class="lp-frame lp-split">
+        <div class="lp-how-side">
         <div class="lp-steps" data-lp-stagger role="tablist" aria-orientation="vertical" data-i18n-aria="how.tabsAria" aria-label="How ShelfAI works">
           <span class="lp-step-rail" aria-hidden="true"><span class="lp-step-bar"></span></span>
           <button type="button" class="lp-step" role="tab" id="lp-tab-0" aria-controls="lp-panel-0" aria-selected="true" tabindex="0">
@@ -409,6 +411,83 @@
             <span class="lp-step-num">04</span>
             <span class="lp-step-body"><span class="lp-step-title" data-i18n="how.s4t">Review Share of Shelf and print</span><span class="lp-step-desc" data-i18n="how.s4d">Filter boxes by brand, check facing-weighted confidence (under 60% is flagged Needs review), compare SOS with the last audit and print a report.</span></span>
           </button>
+        </div>
+
+        <!-- ShelfAI robot under the step list: shelf-bot.js sets data-state (the active step), landing.css draws the poses.
+             All of its text is here under data-i18n; the script only shows one line at a time. -->
+        <div class="lp-bot" data-state="1" data-lp-reveal hidden>
+          <p class="lp-bot-status"><i aria-hidden="true"></i><span data-i18n="how.bot1">Ready to audit</span><span data-i18n="how.bot2" hidden>Capturing bay...</span><span data-i18n="how.bot3" hidden>Scanning SKUs...</span><span data-i18n="how.bot4" hidden>Share of Shelf ready!</span></p>
+          <div class="lp-bot-figure">
+            <button type="button" class="lp-bot-btn" data-i18n-aria="how.botAria" aria-label="ShelfAI robot: tap for a tip">
+              <svg viewBox="0 0 176 190" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="bot-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EEAD4" stop-opacity=".6"/><stop offset="1" stop-color="#5EEAD4" stop-opacity="0"/></linearGradient>
+                </defs>
+                <ellipse class="bot-shadow" cx="88" cy="185" rx="54" ry="5"/>
+                <g class="bot-hop">
+                  <g class="bot-legs">
+                    <path class="bot-limb" d="M68 144h14v17H68zM94 144h14v17H94z"/>
+                    <path class="bot-limb-2" d="M66.5 159h17v14h-17zM92.5 159h17v14h-17z"/>
+                    <rect class="bot-boot" x="62" y="171" width="23" height="18" rx="2.5"/><rect class="bot-boot" x="91" y="171" width="23" height="18" rx="2.5"/>
+                  </g>
+                <g class="bot-recoil"><g class="bot-lean">
+                  <g class="bot-float">
+                    <rect class="bot-neck" x="79" y="84" width="18" height="13"/>
+                    <g class="bot-torso">
+                      <rect class="bot-shell" x="60" y="94" width="56" height="57" rx="3.5"/>
+                      <path class="bot-shade" d="M108.5 95.200h4.300a2 2 0 0 1 2 2v50.600a2 2 0 0 1-2 2H63.200a2 2 0 0 1-2-2v-3.300h47.300z"/>
+                      <rect class="bot-line" x="60" y="94" width="56" height="57" rx="3.5"/>
+                      <rect class="bot-chest" x="69" y="105" width="34" height="30" rx="2"/>
+                      <rect class="bot-bar bot-bar-1" x="73.5" y="111" width="7" height="19"/><rect class="bot-bar bot-bar-2" x="82.5" y="111" width="7" height="19"/><rect class="bot-bar bot-bar-3" x="91.5" y="111" width="7" height="19"/>
+                    </g>
+                    <g transform="translate(61 104) scale(-1 1)"><g class="bot-arm bot-arm-l">
+                      <rect class="bot-limb" x="-5.5" y="-4" width="11" height="26" rx="2.5"/>
+                      <g transform="translate(0 20)"><g class="bot-fore bot-fore-l"><g class="bot-wag bot-wag-l">
+                        <rect class="bot-limb-2" x="-4.5" y="-2" width="9" height="19" rx="1.5"/>
+                        <rect class="bot-hand" x="-12.5" y="17" width="8" height="8.5" rx="2.5"/><rect class="bot-hand" x="-8.5" y="15.5" width="17" height="15.5" rx="3"/>
+                      </g></g></g>
+                    </g></g>
+                    <g transform="translate(115 104)"><g class="bot-arm bot-arm-r">
+                      <rect class="bot-limb" x="-5.5" y="-4" width="11" height="26" rx="2.5"/>
+                      <g transform="translate(0 20)"><g class="bot-fore bot-fore-r"><g class="bot-wag bot-wag-r">
+                        <g class="bot-beam"><path d="M-5 30L-38 140H38L5 30z" fill="url(#bot-beam)"/></g>
+                        <rect class="bot-limb-2" x="-4.5" y="-2" width="9" height="19" rx="1.5"/>
+                        <rect class="bot-hand" x="-12.5" y="17" width="8" height="8.5" rx="2.5"/><rect class="bot-hand" x="-8.5" y="15.5" width="17" height="15.5" rx="3"/>
+                        <circle class="bot-lens" cx="0" cy="30.5" r="3.5"/>
+                      </g></g></g>
+                    </g></g>
+                    <g class="bot-head">
+                      <g class="bot-glow"><rect x="68" y="-5" width="40" height="27" rx="8" opacity=".12"/><rect x="73" y="-1" width="30" height="19" rx="5" opacity=".24"/></g>
+                      <rect class="bot-limb" x="85" y="11" width="6" height="17"/>
+                      <rect class="bot-led" x="77.5" y="3" width="21" height="11.5" rx="1.5"/>
+                      <rect class="bot-ear" x="35.5" y="41" width="11" height="31" rx="1.5"/><rect class="bot-ear" x="129.5" y="41" width="11" height="31" rx="1.5"/>
+                      <rect class="bot-shell" x="44" y="26" width="88" height="62" rx="5"/>
+                      <path class="bot-shade" d="M125.5 27.200h2.300a3 3 0 0 1 3 3v53.600a3 3 0 0 1-3 3H48.200a3 3 0 0 1-3-3v-1.300h80.300z"/>
+                      <rect class="bot-line" x="44" y="26" width="88" height="62" rx="5"/>
+                      <rect class="bot-visor" x="52" y="34" width="70" height="45" rx="3"/>
+                      <g class="bot-look">
+                        <g class="bot-eyes"><g class="bot-scan"><g class="bot-blink">
+                          <rect class="bot-eye" x="62.5" y="45.5" width="13" height="13" rx="1"/><rect class="bot-eye" x="98.5" y="45.5" width="13" height="13" rx="1"/>
+                          <path class="bot-shine" d="M64.5 47.5h4v4h-4zM100.5 47.5h4v4h-4z"/>
+                        </g></g></g>
+                        <path class="bot-focus" d="M94 47v-6h6M110 41h6v6M116 57v6h-6M100 63h-6v-6"/>
+                        <path class="bot-joy" d="M62.5 57.5Q69 45.5 75.5 57.5M98.5 57.5Q105 45.5 111.5 57.5"/>
+                      </g>
+                      <path class="bot-cheeks" d="M57.5 63.5h11v5.5h-11zM105.5 63.5h11v5.5h-11z"/>
+                      <path class="bot-mouth" d="M80.5 69.5h13"/><path class="bot-smile" d="M79.5 66.5Q87 75 94.5 66.5"/>
+                    </g>
+                    <g class="bot-badge"><g class="bot-badge-in">
+                      <rect x="147" y="40" width="29" height="29" rx="5"/>
+                      <g transform="rotate(-90 161.5 54.5)"><circle cx="161.5" cy="54.5" r="7.5" pathLength="100" stroke="#5A6FF0" stroke-dasharray="66 100"/><circle cx="161.5" cy="54.5" r="7.5" pathLength="100" stroke="#EC6B99" stroke-dasharray="20 100" stroke-dashoffset="-66"/><circle cx="161.5" cy="54.5" r="7.5" pathLength="100" stroke="#FACC15" stroke-dasharray="14 100" stroke-dashoffset="-86"/></g>
+                    </g></g>
+                  </g>
+                  <path class="bot-spark" d="M112-8l2.400 6.600L121 1l-6.600 2.400L112 10l-2.400-6.600L103 1l6.600-2.400z"/>
+                </g></g></g>
+              </svg>
+            </button>
+            <p class="lp-bot-bubble" role="status"><span data-i18n="how.botTip1" hidden>43 cereal SKUs trained!</span><span data-i18n="how.botTip2" hidden>YOLO11s at your service!</span><span data-i18n="how.botTip3" hidden>Try clicking any step above!</span><span data-i18n="how.botTip4" hidden>Offline? Your photos wait in the queue.</span><span data-i18n="how.botTip5" hidden>Under 60% confidence? I flag it for review.</span></p>
+          </div>
+        </div>
         </div>
 
         <div class="lp-stage">
