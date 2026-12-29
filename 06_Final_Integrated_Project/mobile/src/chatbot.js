@@ -1,29 +1,35 @@
 /* ShelfAI assistant: the round button in the corner and its chat panel.
  *
  *  - Answers come from chatbot-knowledge.js, in the page: no server, no API key.
+ *  - What the model can detect comes from chatbot-skus.js, speech from chatbot-voice.js.
+ *  - Commands ("only Kellogg's", "threshold 70") go to chatbot-actions.js, which presses the app's own buttons.
+ *    chatbot-nudges.js shows the bubble above the head. Both use window.ShelfAIChat, at the end of this file.
  *  - The face is the "How it Works" robot's head as a 3D object that turns to the cursor. data-mood on it picks the
- *    expression (idle, listening, thinking, happy, curious); chatbot.css holds the materials and expressions.
+ *    expression (idle, listening, hearing, thinking, happy, curious); chatbot.css holds the materials and expressions.
  *  - The conversation is kept as topics, not text, so the EN / 中文 switch redraws all of it. A question typed in
  *    Chinese is answered in Chinese whichever language the page is in.
- *  - It only reads the open audit from app.js. It never changes the app's state; its buttons use the app's own links.
+ *  - It never changes the app's state itself; its buttons use the app's own links and controls.
  */
 (() => {
   "use strict";
 
   const brain = window.ShelfAIKnowledge;
+  const catalog = window.ShelfAISkus;
+  const copilot = window.ShelfAICopilot;
+  const voice = window.ShelfAIVoice;
   const i18n = window.ShelfAILandingI18n;
-  if (!brain || !i18n) return;
+  if (!brain || !catalog || !copilot || !i18n) return;
 
   const TEXT = {
     en: {
-      open: "Ask ShelfAI", title: "ShelfAI Assistant", online: "Online · Cereal Audit Helper", offline: "Works offline · Cereal Audit Helper", thinking: "Thinking...",
-      reset: "Clear the chat", close: "Close the chat", placeholder: "Ask about shelves, scans or SOS", send: "Send", log: "Conversation", typing: "ShelfAI is typing", topics: "Suggested questions",
-      go: { scan: "Open Scanner", home: "Open Dashboard", analysis: "View Analysis", how: "View How it Works", stack: "View Tech Stack", store: "Change Store" },
+      open: "Ask ShelfAI", title: "ShelfAI Assistant", online: "Online · Cereal Audit Helper", offline: "Works offline · Cereal Audit Helper", thinking: "Thinking...", hearing: "Listening...", mic: "Speak", micStop: "Stop listening",
+      reset: "Clear the chat", close: "Close the chat", placeholder: "Ask about shelves, scans or SOS", send: "Send", log: "Conversation", typing: "ShelfAI is typing", topics: "Suggestions",
+      go: { scan: "Open Scanner", home: "Open Dashboard", analysis: "View Analysis", how: "View How it Works", stack: "View Tech Stack", store: "Change Store", result: "View result" },
     },
     zh: {
-      open: "问问 ShelfAI", title: "ShelfAI 助手", online: "在线 · 麦片巡检助手", offline: "离线可用 · 麦片巡检助手", thinking: "正在思考...",
-      reset: "清空对话", close: "关闭对话", placeholder: "问问货架、扫描或占有率", send: "发送", log: "对话内容", typing: "ShelfAI 正在输入", topics: "推荐问题",
-      go: { scan: "打开扫描", home: "打开仪表盘", analysis: "查看分析", how: "查看工作原理", stack: "查看技术栈", store: "切换门店" },
+      open: "问问 ShelfAI", title: "ShelfAI 助手", online: "在线 · 麦片巡检助手", offline: "离线可用 · 麦片巡检助手", thinking: "正在思考...", hearing: "正在聆听...", mic: "语音输入", micStop: "停止聆听",
+      reset: "清空对话", close: "关闭对话", placeholder: "问问货架、扫描或占有率", send: "发送", log: "对话内容", typing: "ShelfAI 正在输入", topics: "推荐",
+      go: { scan: "打开扫描", home: "打开仪表盘", analysis: "查看分析", how: "查看工作原理", stack: "查看技术栈", store: "切换门店", result: "查看结果" },
     },
   };
   const t = () => TEXT[i18n.lang];
@@ -138,7 +144,8 @@
   Object.assign(input, { type: "text", autocomplete: "off", maxLength: 300, enterKeyHint: "send" });
   const sendButton = button("sc-send", icon('<path d="M12 19V5M5 12l7-7 7 7"/>'));
   sendButton.type = "submit";
-  const form = make("form", "sc-form", input, sendButton);
+  const micButton = button("sc-mic", icon('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/>'));
+  const form = make("form", "sc-form", input, ...(voice?.supported ? [micButton] : []), sendButton);
   const panel = make("section", "sc-panel",
     make("div", "sc-head", avatar, make("div", "sc-heading", title, status), resetButton, closeButton),
     log, make("div", "sc-foot", topicsToggle, topics, form));
@@ -159,9 +166,11 @@
 
   /* ---------- State ---------- */
 
-  let messages = []; // { from: "user", chip } or { from: "user", text } or { from: "bot", id, extra, lang }
+  let messages = []; // { from: "user", chip, intent or text } or { from: "bot", id, extra, lang } or { from: "bot", reply }
   let open = false;
   let showTopics = true;
+  let working = false; // thinking, or carrying out a command
+  let hearing = null; // the speech recognition that is running, see startVoice()
   let answerTimer = 0;
   let moodTimer = 0;
 
@@ -170,34 +179,11 @@
     avatar.dataset.mood = name;
     if (revertAfter) moodTimer = setTimeout(rest, revertAfter);
   }
-  const rest = () => mood(input.value.trim() ? "listening" : "idle");
+  const rest = () => mood(hearing ? "hearing" : input.value.trim() ? "listening" : "idle");
 
   function renderStatus() {
-    status.textContent = answerTimer ? t().thinking : navigator.onLine === false ? t().offline : t().online;
-  }
-
-  /** The audit app.js has open, as plain numbers, or null. Reads only. */
-  function openAudit() {
-    try {
-      const audit = current; // app.js
-      if (!audit) return null;
-      const { summary, brand_distribution: brands } = audit.data;
-      const confidence = avgConfidence(audit.data); // logic.js
-      return {
-        store: audit.store,
-        aisle: audit.aisle,
-        facings: summary.total_facings,
-        skus: summary.unique_skus_detected,
-        threshold: Math.round(summary.confidence_threshold_used * 100),
-        flagged: auditStatus(audit.data)[0] !== "success", // logic.js
-        // Same rounding as the dashboard, except that 59.6% must not read as "60%, under 60%".
-        confidence: confidence < 0.6 && confidence >= 0.595 ? Math.floor(confidence * 1000) / 10 : Math.round(confidence * 100),
-        rows: [...brands].sort((a, b) => b.sos_percentage - a.sos_percentage)
-          .map((b) => ({ name: b.brand, share: b.sos_percentage, facings: b.facing_count, color: brandColor(b.brand) })),
-      };
-    } catch {
-      return null;
-    }
+    micButton.disabled = working;
+    status.textContent = hearing ? t().hearing : working ? t().thinking : navigator.onLine === false ? t().offline : t().online;
   }
 
   /* ---------- Drawing messages ---------- */
@@ -209,39 +195,190 @@
     return node;
   }
 
-  function chip(id, lang) {
-    const node = button("sc-chip", brain.CHIPS[id][lang]);
-    node.addEventListener("click", () => ask({ chip: id, lang }));
+  /** A suggestion: a question by its id, or a command such as { type: "summary" }. */
+  function chip(item, lang) {
+    const command = typeof item === "object";
+    const node = button("sc-chip", command ? copilot.label(item, lang) : brain.CHIPS[item][lang]);
+    node.addEventListener("click", () => ask(command ? { intent: item } : { chip: item, lang }));
     return node;
+  }
+
+  /** A button inside an answer: a place to go, a question, or a command. */
+  function action(item, lang) {
+    const command = typeof item === "object";
+    const place = TEXT[lang].go[item];
+    const node = button("sc-action", command ? copilot.label(item, lang) : place || brain.CHIPS[item][lang]);
+    node.addEventListener("click", () => {
+      if (command && item.now) {
+        add({ from: "bot", reply: { id: "printing" } });
+        copilot.printReport(ui);
+      } else if (command) ask({ intent: item });
+      else if (place) go(item);
+      else ask({ chip: item, lang });
+    });
+    return node;
+  }
+
+  const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
+
+  /** navigator.clipboard needs HTTPS or localhost; the old way also works on a phone opening http://<laptop-ip>. */
+  async function copy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const area = make("textarea", "sc-copy-area", text);
+      area.readOnly = true;
+      const back = document.activeElement;
+      root.append(area);
+      area.select();
+      let done = false;
+      try { done = document.execCommand("copy"); } catch { /* not supported */ }
+      area.remove();
+      back?.focus({ preventScroll: true });
+      return done;
+    }
+  }
+
+  /* Cards follow the dashboard: each has a sync(), called whenever the results are drawn again. */
+  const synced = new Map();
+  function syncCards() {
+    for (const [card, sync] of synced) card.isConnected ? sync() : synced.delete(card);
+  }
+
+  /** The live summary. Its bars press the brand rows of the dashboard, for as long as it shows the result that is open there. */
+  function summaryCard(words) {
+    const { scan } = words;
+    const app = window.ShelfAIApp;
+    const fact = (name, value) => make("div", "", make("dt", "", name), make("dd", "sc-num", value));
+
+    const press = async (intent) => {
+      if (working || app.busy) return;
+      stopVoice();
+      const { reply } = await copilot.run({ ...intent, anywhere: true }, ui);
+      if (!reply.ok) return;
+      mood("happy", 1800);
+      card.scrollIntoView({ block: "nearest" });
+    };
+    const bars = scan.rows.map((row) => {
+      const share = `${(Math.round(row.share * 10) / 10).toFixed(1)}%`;
+      const bar = button("sc-bar", make("span", "", row.name), make("span", "sc-num", words.unit(row.facings)), make("b", "sc-num", share), make("i"));
+      bar.style.setProperty("--c", row.color);
+      bar.style.setProperty("--w", Math.min(1, row.share / 100));
+      bar.addEventListener("click", () => press(bar.ariaPressed === "true" ? { type: "filter", all: true } : { type: "filter", brand: row.name }));
+      return bar;
+    });
+
+    const label = make("span", "", words.copy);
+    const copyButton = button("sc-action sc-copy", label);
+    copyButton.setAttribute("aria-live", "polite");
+    let timer = 0;
+    copyButton.addEventListener("click", async () => {
+      const done = await copy(words.text);
+      clearTimeout(timer);
+      copyButton.classList.toggle("is-copied", done);
+      copyButton.replaceChildren(...(done ? [icon(CHECK)] : []), done ? words.copied : words.failed);
+      timer = setTimeout(() => { copyButton.classList.remove("is-copied"); copyButton.replaceChildren(label); }, 2000);
+    });
+    let quick = null; // what the second button does now
+    const quickButton = button("sc-action");
+    quickButton.addEventListener("click", () => (quick.type === "summary" ? ask({ intent: quick }) : press(quick)));
+    const note = make("p", "sc-tip");
+
+    const card = make("div", "sc-summary",
+      make("div", "sc-summary-head", make("p", "", make("b", "", scan.store), scan.aisle), make("p", `sc-verdict${scan.flagged ? " is-review" : ""}`, words.status)),
+      make("dl", "", fact(words.facings, String(scan.facings)), fact(words.threshold, `${scan.threshold}%`), fact(words.confidence, words.confidenceValue)));
+    if (bars.length) card.append(make("ul", "sc-bars", ...bars.map((bar) => make("li", "", bar))));
+    if (words.tip) card.append(make("p", "sc-tip", words.tip));
+    card.append(note, make("div", "sc-actions", copyButton, quickButton));
+
+    const sync = () => {
+      const now = copilot.snapshot();
+      const current = now?.id === scan.id && now.threshold === scan.threshold;
+      const filtered = current && Boolean(app.brand || app.sku);
+      bars.forEach((bar, i) => {
+        bar.disabled = !current;
+        bar.ariaPressed = String(current && app.brand === scan.rows[i].name && !app.sku);
+      });
+      card.classList.toggle("is-filtered", filtered && !app.sku);
+      note.textContent = current ? words.hint : words.old;
+      note.hidden = !bars.length || filtered;
+      quick = !current ? { type: "summary" } : filtered ? { type: "filter", all: true } : { type: "chart", to: app.chart === "pie" ? "donut" : "pie" };
+      quickButton.textContent = copilot.label(quick, i18n.lang, true);
+      quickButton.hidden = !now || (!bars.length && current);
+    };
+    synced.set(card, sync);
+    sync();
+    return card;
+  }
+
+  /** What the model knows: SKU names per brand, with a count on those in the open scan. */
+  function skuCard({ groups, folded, whole, unit, shelf }) {
+    const marks = []; // [node, SKU keys it counts]
+    const mark = (keys) => {
+      const node = make("em", "sc-shelf sc-num");
+      marks.push([node, keys]);
+      return node;
+    };
+    const card = make("div", "sc-skus", ...groups.map(({ brand, total, skus }) => {
+      const head = [make("i", "sc-swatch"), make("b", "", brand), make("span", "sc-num", unit(whole ? total : skus.length))];
+      const list = make("ul", "", ...skus.map((sku) => make("li", "", sku.name, mark([sku.key]))));
+      const group = folded
+        ? make("details", "", make("summary", "", ...head, mark(skus.map((sku) => sku.key)), icon('<path d="m6 9 6 6 6-6"/>')), list)
+        : make("div", "", make("p", "", ...head), list);
+      if (folded) group.name = "sc-skus"; // one open at a time
+      group.style.setProperty("--c", brandColor(brand)); // app.js
+      return group;
+    }));
+    const sync = () => {
+      const products = copilot.snapshot()?.products || [];
+      for (const [node, keys] of marks) {
+        const count = products.filter((product) => keys.includes(product.key)).reduce((sum, product) => sum + product.count, 0);
+        node.textContent = count ? shelf(count) : "";
+        node.hidden = !count;
+      }
+    };
+    synced.set(card, sync);
+    sync();
+    return card;
+  }
+
+  function rows(list, count) {
+    return make("ul", "sc-rows", ...list.map((row) => {
+      const item = make("li", "", make("span", "", row.name), make("span", "sc-num", count(row)), make("b", "sc-num", `${row.share}%`), make("i"));
+      item.style.setProperty("--c", row.color);
+      item.style.setProperty("--w", Math.min(1, row.share / 100));
+      return item;
+    }));
   }
 
   function drawMessage(message) {
     if (message.from === "user") {
-      return make("div", "sc-msg sc-user", message.chip ? brain.CHIPS[message.chip][message.lang || i18n.lang] : message.text);
+      return make("div", "sc-msg sc-user", message.intent ? copilot.label(message.intent, i18n.lang) : message.chip ? brain.CHIPS[message.chip][message.lang || i18n.lang] : message.text);
     }
     const lang = message.lang || i18n.lang;
-    const answer = brain.reply(message.id, lang, message.extra);
-    const bubble = make("div", "sc-msg sc-bot", ...answer.p.map((line) => rich("p", line)));
+    const answer = message.reply ? copilot.describe(message.reply, lang) : brain.reply(message.id, lang, message.extra);
+    const bubble = make("div", "sc-msg sc-bot");
     bubble.lang = lang === "zh" ? "zh-Hans" : "en";
+    if (answer.done) bubble.append(make("p", "sc-done", icon(CHECK), make("span", "", answer.done)));
+    bubble.append(...answer.p.map((line) => rich("p", line)));
+    if (answer.summary) {
+      bubble.classList.add("is-wide");
+      bubble.append(summaryCard(answer.summary));
+    }
+    if (answer.skus) {
+      bubble.classList.add("is-wide");
+      bubble.append(skuCard(answer.skus));
+    }
     if (answer.list.length) bubble.append(make("ul", "", ...answer.list.map((line) => rich("li", line))));
-    if (answer.rows.length) {
-      bubble.append(make("ul", "sc-rows", ...answer.rows.slice(0, 5).map((row) => {
-        const item = make("li", "", make("span", "", row.name), make("span", "sc-num", `${row.facings}`), make("b", "sc-num", `${row.share}%`), make("i"));
-        item.style.setProperty("--c", row.color);
-        item.style.setProperty("--w", Math.min(1, row.share / 100));
-        return item;
-      })));
-    }
+    if (answer.rows.length) bubble.append(rows(answer.rows.slice(0, 5), (row) => `${row.facings}`));
     if (answer.after) bubble.append(rich("p", answer.after));
-    if (answer.actions.length) {
-      bubble.append(make("div", "sc-actions", ...answer.actions.map((name) => {
-        const node = button("sc-action", TEXT[lang].go[name]);
-        node.addEventListener("click", () => go(name));
-        return node;
-      })));
-    }
+    // The chat covers the whole page on a phone, and the chart's card on a desktop: offer a way to see what changed.
+    const covered = narrow.matches ? ["chart", "filter", "threshold"] : ["chart"];
+    const actions = message.reply?.ok && covered.includes(message.reply.id) ? ["result", ...answer.actions] : answer.actions;
+    if (actions.length) bubble.append(make("div", "sc-actions", ...actions.map((item) => action(item, lang))));
     const group = make("div", "sc-group", bubble);
-    if (answer.chips.length) group.append(make("div", "sc-chips", ...answer.chips.map((id) => chip(id, lang))));
+    if (answer.chips.length) group.append(make("div", "sc-chips", ...answer.chips.map((item) => chip(item, lang))));
     return group;
   }
 
@@ -255,9 +392,18 @@
     log.scrollTop = message.from === "bot" ? Math.min(last, log.scrollHeight) : log.scrollHeight;
   }
 
+  /** Commands first when there is a scan to use them on, questions about ShelfAI otherwise. */
+  function suggestions() {
+    const { view } = document.body.dataset;
+    if (view === "landing" || !window.ShelfAIApp?.audit) return brain.WELCOME;
+    const second = view === "analysis" ? { type: "chart", to: window.ShelfAIApp.chart === "pie" ? "donut" : "pie" } : "sos";
+    return [{ type: "summary" }, second, "skus", "review", "photo"];
+  }
+
   function renderTopics() {
     topicsToggle.setAttribute("aria-expanded", String(showTopics));
     topics.hidden = !showTopics;
+    topics.replaceChildren(...suggestions().map((item) => chip(item, i18n.lang)));
   }
 
   /** Everything that depends on the language, including the conversation so far. */
@@ -272,10 +418,9 @@
       node.title = text;
     }
     log.setAttribute("aria-label", words.log);
-    input.placeholder = words.placeholder;
+    renderMic();
     input.setAttribute("aria-label", words.placeholder);
     topicsLabel.textContent = words.topics;
-    topics.replaceChildren(...brain.WELCOME.map((id) => chip(id, i18n.lang)));
     const typing = log.querySelector(".sc-typing");
     const { scrollTop } = log;
     log.replaceChildren(...messages.map(drawMessage), ...(typing ? [typing] : []));
@@ -286,35 +431,137 @@
 
   /* ---------- Asking ---------- */
 
-  function ask({ chip: id, text, lang }) {
-    if (answerTimer) return; // one question at a time; what is typed stays in the box
+  const ui = { go: (name) => go(name), close: () => setOpen(false), lang: () => i18n.lang, setLang: (lang) => i18n.setLang(lang) };
+
+  /** Works out the answer to a question, or carries out a command. */
+  async function answer({ id, text, intent }) {
+    if (!intent) {
+      const topic = id || brain.find(text).id;
+      const about = ["skus", "product", "brand"].includes(topic);
+      const asked = id === "skus" ? { all: true } : text && catalog.search(text, { sure: about });
+      // "Do you support PDF export?" names no cereal: a topic that knows the answer goes first.
+      if (asked && (about || topic === "fallback" || !asked.missing || asked.keys || asked.brands)) intent = { type: "skus", ...asked };
+      else if (topic === "results" || about) intent = { type: "summary" };
+      else return { message: { id: topic, extra: topic === "review" ? copilot.snapshot() : undefined } };
+    }
+    const { reply, after } = await copilot.run(intent, ui);
+    return { message: { reply }, after };
+  }
+
+  function ask({ chip: id, text, lang, intent }) {
+    if (working) return; // one at a time; what is typed stays in the box
+    stopVoice();
+    if (text) {
+      intent = copilot.parse(text, copilot.snapshot());
+      input.value = "";
+    }
     const pinned = text && brain.isChinese(text) ? "zh" : lang && lang !== i18n.lang ? lang : undefined;
-    const found = id ? { id } : brain.find(text);
-    if (!id) input.value = "";
     showTopics = false;
     renderTopics();
-    add(id ? { from: "user", chip: id, lang: pinned } : { from: "user", text });
+    add(id ? { from: "user", chip: id, lang: pinned } : text ? { from: "user", text } : { from: "user", intent });
 
     const typing = make("div", "sc-msg sc-bot sc-typing", make("i"), make("i"), make("i"));
     typing.setAttribute("aria-label", t().typing);
     log.append(typing);
     log.scrollTop = log.scrollHeight;
     mood("thinking");
-    answerTimer = setTimeout(() => {
-      answerTimer = 0;
-      typing.remove();
-      const extra = found.extra || (["results", "review"].includes(found.id) ? openAudit() : undefined);
-      add({ from: "bot", id: found.id, extra, lang: pinned });
+    working = true;
+    const mine = answerTimer = setTimeout(async () => {
+      let result;
+      try {
+        result = await answer({ id, text, intent });
+      } catch (error) {
+        console.error(error);
+        result = { message: { id: "fallback" } };
+      }
+      if (mine !== answerTimer) return; // the chat was cleared meanwhile
+      working = false;
+      log.querySelector(".sc-typing")?.remove();
+      const { message, after } = result;
+      // Commands answer in the page's language, questions in the language they were asked in.
+      add({ from: "bot", ...message, lang: message.reply && message.reply.id !== "skus" ? undefined : pinned });
       renderStatus();
-      if (found.id === "fallback") mood("curious", 2600);
+      renderTopics();
+      if (message.id === "fallback" || (message.reply && !message.reply.ok)) mood("curious", 2600);
       else mood("happy", 1800);
+      if (after) setTimeout(after, narrow.matches ? 700 : 250);
     }, 450 + Math.random() * 250);
     renderStatus();
   }
 
+  /* ---------- Speaking ---------- */
+
+  function renderMic() {
+    const words = t();
+    root.classList.toggle("is-hearing", Boolean(hearing));
+    micButton.setAttribute("aria-label", hearing ? words.micStop : words.mic);
+    micButton.title = hearing ? words.micStop : words.mic;
+    input.placeholder = hearing ? words.hearing : words.placeholder;
+    renderStatus();
+  }
+
+  function endVoice() {
+    hearing = null;
+    renderMic();
+    rest();
+  }
+
+  /** Words appear in the box as they are heard; the finished sentence is sent like a typed one. */
+  function startVoice() {
+    const typed = input.value;
+    input.value = "";
+    hearing = {
+      typed,
+      session: voice.listen({
+        lang: i18n.lang,
+        onText(text) {
+          input.value = text.slice(0, input.maxLength);
+          input.scrollLeft = input.scrollWidth;
+        },
+        onDone(text) {
+          endVoice();
+          ask({ text: text.slice(0, input.maxLength) });
+        },
+        onFail(why) {
+          input.value = typed;
+          endVoice();
+          // The same problem twice in a row is said once, in the newest place.
+          if (messages.at(-1).id === "voice" && messages.at(-1).extra) {
+            messages.pop();
+            log.lastElementChild.remove();
+          }
+          add({ from: "bot", id: "voice", extra: why });
+          mood("curious", 2600);
+        },
+      }),
+    };
+    renderMic();
+    rest();
+  }
+
+  /** Throws away what was heard and puts back what was in the box before. */
+  function stopVoice() {
+    if (!hearing) return;
+    const { session, typed } = hearing;
+    session.abort();
+    input.value = typed;
+    endVoice();
+  }
+
+  micButton.addEventListener("click", () => {
+    if (!hearing) return startVoice();
+    const { session, typed } = hearing;
+    session.stop(); // sends what was heard so far, if anything
+    if (!hearing) return;
+    input.value = typed;
+    endVoice();
+  });
+
   function reset() {
+    stopVoice();
     clearTimeout(answerTimer);
     answerTimer = 0;
+    working = false;
     messages = [{ from: "bot", id: "welcome" }];
     showTopics = true;
     input.value = "";
@@ -326,20 +573,33 @@
 
   /* ---------- Buttons inside answers ---------- */
 
+  /** Runs `then` in that view, once it has been drawn. */
+  function inView(view, then) {
+    if (document.body.dataset.view === view) return then();
+    document.addEventListener("shelfai:route", then, { once: true });
+    location.hash = view;
+  }
   function section(id) {
     const jump = () => document.querySelector(`#landing [data-lp-scroll="${id}"]`)?.click();
     if (document.body.dataset.view === "landing") return jump();
-    document.addEventListener("shelfai:route", () => requestAnimationFrame(() => requestAnimationFrame(jump)), { once: true });
-    location.hash = "landing";
+    inView("landing", () => requestAnimationFrame(() => requestAnimationFrame(jump)));
   }
 
   function go(name) {
-    if (narrow.matches || name === "store") setOpen(false, false);
-    if (name === "how") section("lp-how");
-    else if (name === "stack") section("lp-stack");
+    if (name === "result") return setOpen(false);
+    if (narrow.matches || name === "store" || name === "aisle") setOpen(false, false);
+    const SECTIONS = { how: "lp-how", stack: "lp-stack", why: "lp-why", problem: "lp-problem" };
+    if (SECTIONS[name]) section(SECTIONS[name]);
     else if (name === "store") {
-      location.hash = "home";
-      setTimeout(() => document.querySelector("#home [data-store]").click(), 60); // after the view has changed
+      const { view } = document.body.dataset;
+      inView(view === "landing" ? "home" : view, () => document.querySelector("[data-store]").click());
+    } else if (name === "aisle") {
+      inView("home", () => {
+        const aisle = document.getElementById("location");
+        aisle.scrollIntoView({ block: "center" });
+        aisle.focus({ focusVisible: true });
+        try { aisle.showPicker(); } catch { /* the browser wants a direct click for this: the focus ring shows where */ }
+      });
     } else location.hash = name;
   }
 
@@ -347,12 +607,15 @@
 
   function setOpen(next, returnFocus = true) {
     if (next === open) return;
+    if (!next) stopVoice();
     open = next;
     root.classList.toggle("is-open", open);
     panel.inert = !open;
     launcher.setAttribute("aria-expanded", String(open));
     if (open) {
       rest();
+      renderTopics();
+      document.dispatchEvent(new CustomEvent("shelfai:chat-open"));
       fitKeyboard();
       // On a touch screen focusing the box would open the keyboard over the suggestions, so focus the panel.
       (touch.matches ? panel : input).focus({ preventScroll: true });
@@ -460,9 +723,17 @@
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const text = input.value.trim();
+    if (hearing) return micButton.click(); // Enter or Send while speaking: that was the whole sentence
     if (text) ask({ text });
   });
-  input.addEventListener("input", () => { if (!answerTimer) rest(); });
+  input.addEventListener("input", () => {
+    if (hearing) { // typing takes over from speaking
+      const text = input.value;
+      stopVoice();
+      input.value = text;
+    }
+    if (!working) rest();
+  });
   root.addEventListener("keydown", (event) => {
     // Enter that confirms a pinyin candidate must not send the half-typed question.
     if (event.key === "Enter" && (event.isComposing || event.keyCode === 229)) event.preventDefault();
@@ -476,7 +747,25 @@
   window.visualViewport?.addEventListener("scroll", fitKeyboard);
   addEventListener("online", renderStatus);
   addEventListener("offline", renderStatus);
-  document.addEventListener("shelfai:lang", render);
+  document.addEventListener("shelfai:lang", () => { stopVoice(); render(); });
+  document.addEventListener("shelfai:route", renderTopics);
+  document.addEventListener("shelfai:results-drawn", () => { renderTopics(); syncCards(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stopVoice(); });
+
+  /** For chatbot-nudges.js. */
+  window.ShelfAIChat = {
+    root, launcher, face: launcherFace.node,
+    isOpen: () => open,
+    /** Opens the chat with a command already running, or with something the robot says first. */
+    openWith({ intent, reply }) {
+      setOpen(true);
+      if (working) return;
+      if (intent) return ask({ intent });
+      showTopics = false;
+      renderTopics();
+      add({ from: "bot", reply });
+    },
+  };
 
   reset();
 })();

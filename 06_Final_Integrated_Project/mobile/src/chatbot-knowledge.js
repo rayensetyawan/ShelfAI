@@ -1,7 +1,7 @@
 /* What the ShelfAI assistant knows, and how it matches a question to an answer.
  *
  * Pure data and functions: no DOM, no network, no API key. chatbot.js draws the chat and calls:
- *    find(question)            -> { id, extra } the best topic, or id "fallback"
+ *    find(question)            -> { id } the best topic, or id "fallback"; "skus", "product" and "brand" belong to chatbot-skus.js
  *    reply(id, lang, extra)    -> { p, list, rows, actions, chips } the answer in "en" or "zh"
  * To teach it something new, add one entry to TOPICS. `ask` lists the words that lead to it as "term:weight";
  * English terms also match small typos, Chinese terms match anywhere in the question.
@@ -10,17 +10,8 @@
 (() => {
   "use strict";
 
-  /* The model's 43 classes, from 02_Ryan_Backend/models/sku_catalog.json. */
-  const BRANDS = {
-    "Nestlé": ["Milo", "Honey Stars", "Koko Krunch", "Golden Grahams", "Fitness Original", "Cheerios 4 Whole Grains", "Cookie Crisp", "Koko Krunch Strawberry", "Trix", "Gold Honey Flakes", "Gold Corn Flakes", "Koko Krunch Duo", "Corn Flakes", "Nestum Grains and More", "Chocapic", "Nesquik Cereal"],
-    "Kellogg's": ["Froot Loops", "Corn Flakes Original", "Coco Pops", "Frosties", "Special K Original", "Rice Krispies", "Coco Chex", "Unicorn Froot Loops", "Corn Flakes Honey Crunch", "Corn Flakes Strawberry", "Special K Red Berries", "Coco Loops", "Crunchy Nut", "Raisin Bran"],
-    "Post": ["Fruity Pebbles", "Cocoa Pebbles", "Honey Bunches of Oats with Almonds", "Oreo O's", "Honey Bunches of Oats Honey Roasted"],
-    "Quaker": ["Instant Oatmeal", "Rolled Oats", "Quick Cook Oats"],
-    "General Mills": ["Cheerios 100% Whole Grain Oats", "Honey Nut Cheerios", "Cinnamon Toast Crunch"],
-    "Nature Valley": ["Crunchy Oats n Honey"],
-    "Lotus's": ["Corn Flakes"],
-  };
-  const SKU_TOTAL = Object.values(BRANDS).reduce((sum, list) => sum + list.length, 0);
+  const skus = typeof module !== "undefined" ? require("./chatbot-skus.js") : window.ShelfAISkus;
+  const { clean, typo, TOTAL: SKU_TOTAL } = skus;
 
   const pct = (value) => `${Math.round(value * 10) / 10}%`;
 
@@ -54,8 +45,8 @@
     },
     help: {
       ask: "help:3.5 what_can_you_do:6 what_can_i_ask:6 what_do_you_know:6 options:3 menu:3 topics:3 帮助:3.5 帮忙:3 你能做什么:6 你会什么:6 可以问什么:6 能问什么:6",
-      en: { p: ["I can explain Share of Shelf, review flags, photo tips, the threshold, offline uploads, reports, and the model. I can also read out the scan you have open."] },
-      zh: { p: ["我可以讲解货架占有率、复核标记、拍摄技巧、阈值、离线上传、报告和模型，也能读出您当前打开的扫描结果。"] },
+      en: { p: ["I can explain Share of Shelf, review flags, photo tips, the threshold, offline uploads, reports, and the model. I can also read out the scan you have open.", "And I can work the dashboard: try **only Kellogg's**, **threshold 70**, **switch to pie** or **print report**."] },
+      zh: { p: ["我可以讲解货架占有率、复核标记、拍摄技巧、阈值、离线上传、报告和模型，也能读出您当前打开的扫描结果。", "我还能操作仪表盘，例如**只看 Kellogg's**、**阈值 70**、**切换饼图**或**打印报告**。"] },
       chips: ["sos", "review", "photo", "results"],
     },
 
@@ -183,18 +174,7 @@
     },
     skus: {
       ask: "sku:4 43:4 do_you_detect:4 can_you_detect:4 do_you_know:3 can_you_recognise:4 can_you_recognize:4 你认识:3 which_product:5 what_product:5 product:2.6 brand:3 cereals_can:4 supported:4 recognise:3.5 recognize:3.5 list:2.5 which_cereal:5 what_cereal:5 哪些商品:5 哪些品牌:5 哪些麦片:5 商品:2.6 品牌:3 支持:3.5 种类:3.5",
-      en: { p: [`I know ${SKU_TOTAL} cereal SKUs:`], list: Object.entries(BRANDS).map(([brand, list]) => `**${brand}** (${list.length}): ${list.slice(0, 3).join(", ")}${list.length > 3 ? " and more" : ""}`), after: "Ask about one, for example \"Do you know Koko Krunch?\"" },
-      zh: { p: [`我认识 ${SKU_TOTAL} 种麦片 SKU：`], list: Object.entries(BRANDS).map(([brand, list]) => `**${brand}**（${list.length}）：${list.slice(0, 3).join("、")}${list.length > 3 ? " 等" : ""}`), after: "可以直接问某一种，例如“你认识 Koko Krunch 吗？”" },
-    },
-    product: {
-      en: (x) => ({ p: [`Yes, I know **${x.product}**, listed under ${x.brands.join(" and ")}. If it's on the shelf and clear enough, I'll box and count it.`] }),
-      zh: (x) => ({ p: [`认识，**${x.product}** 属于 ${x.brands.join(" 和 ")}。只要它在货架上且拍得清楚，我就会框出来并计数。`] }),
-      actions: ["scan"],
-    },
-    brand: {
-      en: (x) => ({ p: [`I know ${BRANDS[x.brand].length} **${x.brand}** ${BRANDS[x.brand].length === 1 ? "SKU" : "SKUs"}: ${BRANDS[x.brand].join(", ")}.`] }),
-      zh: (x) => ({ p: [`我认识 ${BRANDS[x.brand].length} 种 **${x.brand}** SKU：${BRANDS[x.brand].join("、")}。`] }),
-    },
+    }, // answered by the SKU card (chatbot-skus.js), like the "product" and "brand" that find() returns
     accuracy: {
       ask: "accuracy:6 accurate:6 precise:4 precision:5 recall:5 f1:6 benchmark:5 reliable:5 trust:4.5 production:4.5 experimental:5 validation:4.5 error:2.5 how_good:4 准确:5 准确率:6 精度:5 可靠:5 基准:5 生产环境:5 实验:4",
       en: { p: ["On 25 validation images the model scored **0.81 SKU F1** and **0.82 localization recall**. Brand Share of Shelf was off by 5.6 percentage points on average.", "It is experimental and not approved for production use, so check the counts against the photo before you act on them."] },
@@ -207,9 +187,26 @@
       actions: ["how", "scan"],
     },
     privacy: {
-      ask: "privacy:6 private:4 data:2.6 stored:4 secure:4 delete:3.5 where_are_my:5 who_can_see:5 隐私:6 数据:2.6 安全:4 删除:3.5 存在哪里:5",
-      en: { p: ["Your photo is sent to the ShelfAI server you opened this page from, for analysis. Your last 20 audits and any queued photos are saved in this browser, and clearing its site data removes them.", "This chat runs in the page. What you type here is not sent anywhere."] },
-      zh: { p: ["照片会发送到您打开本页面所用的 ShelfAI 服务器进行分析。最近 20 次巡检和排队中的照片保存在这个浏览器里，清除网站数据即可删除。", "这个聊天只在页面内运行，您输入的内容不会发送到任何地方。"] },
+      ask: "privacy:6 private:4 data:2.6 data_stored:5 photo_stored:5 is_stored:5 secure:4 delete:3.5 where_are_my:5 who_can_see:5 隐私:6 数据:2.6 安全:4 删除:3.5 存在哪里:5",
+      en: { p: ["Your photo is sent to the ShelfAI server you opened this page from, for analysis. Your last 20 audits and any queued photos are saved in this browser, and clearing its site data removes them.", "This chat runs in the page. What you type here is not sent anywhere. If you use the microphone, your browser turns the speech into text, and some browsers send the sound to their own speech service to do that."] },
+      zh: { p: ["照片会发送到您打开本页面所用的 ShelfAI 服务器进行分析。最近 20 次巡检和排队中的照片保存在这个浏览器里，清除网站数据即可删除。", "这个聊天只在页面内运行，您输入的内容不会发送到任何地方。使用麦克风时，由浏览器把语音转成文字，部分浏览器会把声音发送到自己的语音服务。"] },
+    },
+    voice: {
+      ask: "voice:5 microphone:6 mic:5 speak:4 speech:5 talk:4 hands_free:6 dictate:5 suara:5 mikrofon:6 语音:6 麦克风:6 说话:4",
+      en: (x) => ({ p: {
+        denied: ["I can't use the microphone. Allow it for this page in your browser's site settings, then press the mic again.", "It also needs HTTPS or localhost. You can always type instead."],
+        silent: ["I didn't hear anything. Press the mic and speak right after the ring appears."],
+        network: ["Your browser couldn't reach its speech service. Check the connection, or type your question. Typing works offline."],
+        nomic: ["I can't find a microphone on this device. Connect one, or type your question."],
+        failed: ["Voice input didn't start in this browser. Please try again, or type your question."],
+      }[x] || ["Press the microphone beside the Send button and speak. I show the words as I hear them and answer when you stop.", "Try **switch to pie chart**, **filter Kellogg's** or **summarize current scan**. If there is no microphone button, this browser doesn't support voice input."] }),
+      zh: (x) => ({ p: {
+        denied: ["我无法使用麦克风。请在浏览器的网站设置中允许本页面使用，然后再点一次麦克风。", "语音还需要 HTTPS 或 localhost。您也可以直接打字。"],
+        silent: ["我没有听到声音。请点击麦克风，看到光圈后马上说话。"],
+        network: ["浏览器连不上它的语音服务。请检查网络，或直接打字，打字离线也能用。"],
+        nomic: ["这台设备上找不到麦克风。请连接麦克风，或直接打字。"],
+        failed: ["语音输入没能在这个浏览器中启动。请再试一次，或直接打字。"],
+      }[x] || ["点击发送按钮旁的麦克风并说话。我会实时显示听到的内容，您说完后就回答。", "可以试试**切换饼图**、**只看雀巢**或**总结当前扫描**。如果没有麦克风按钮，说明这个浏览器不支持语音输入。"] }),
     },
     language: {
       ask: "language:5 chinese:5 english:4 mandarin:5 translate:4 语言:5 中文:4 英文:4 翻译:4",
@@ -240,10 +237,6 @@
 
   const CJK = /[\u3400-\u9fff]/;
 
-  /** Lower case, no accents or apostrophes, everything else that is not a letter or digit becomes a space. */
-  function clean(text) {
-    return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/[^a-z0-9\u3400-\u9fff]+/g, " ").trim();
-  }
   /** Small stemmer: scans, scanning and scanned all become scan. */
   function stem(word) {
     if (word.length < 4) return word;
@@ -252,21 +245,6 @@
     return base.replace(/([bdgmnprt])\1$/, "$1").replace(/e$/, "");
   }
   const stems = (text) => clean(text).split(" ").filter(Boolean).map(stem);
-
-  /** Edits between two words, counting a swap of neighbours as one. Stops caring past 2. */
-  function edits(a, b) {
-    if (Math.abs(a.length - b.length) > 2) return 3;
-    const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
-    for (let j = 1; j <= b.length; j++) d[0][j] = j;
-    for (let i = 1; i <= a.length; i++) {
-      for (let j = 1; j <= b.length; j++) {
-        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
-      }
-    }
-    return d[a.length][b.length];
-  }
-  const typo = (word, term) => term.length >= 5 && word[0] === term[0] && edits(word, term) <= (term.length >= 8 ? 2 : 1);
 
   const INDEX = Object.entries(TOPICS).filter(([, topic]) => topic.ask).map(([id, topic]) => ({
     id,
@@ -280,7 +258,7 @@
   const ENOUGH = 2.5; // below this score it is a guess, so say so instead
 
   const PRODUCTS = {};
-  for (const [brand, list] of Object.entries(BRANDS)) {
+  for (const [brand, list] of Object.entries(skus.BRANDS)) {
     for (const name of list) {
       for (const alias of new Set([name, name.replace(/ (Original|Cereal)$/, "")])) {
         const key = ` ${stems(alias).join(" ")} `;
@@ -290,7 +268,7 @@
     }
   }
   const PRODUCT_KEYS = Object.keys(PRODUCTS).sort((a, b) => b.length - a.length); // the longest name wins
-  const BRAND_KEYS = Object.keys(BRANDS).filter((brand) => brand !== "Post").map((brand) => [` ${stems(brand).join(" ")} `, brand]);
+  const BRAND_KEYS = Object.keys(skus.BRANDS).filter((brand) => brand !== "Post").map((brand) => [` ${stems(brand).join(" ")} `, brand]);
   BRAND_KEYS.push([" post cereal ", "Post"]); // "post" alone is an everyday word
 
   function find(question) {

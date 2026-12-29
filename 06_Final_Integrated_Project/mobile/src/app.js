@@ -23,6 +23,9 @@ let chartType = "donut";
 let reviewOnly = false;
 let stream = null;
 
+/** Tell the rest of the page (the assistant) what happened. */
+const emit = (name, detail) => document.dispatchEvent(new CustomEvent(`shelfai:${name}`, { detail }));
+
 /** Create an element; strings are always added as text, never as HTML. */
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -123,6 +126,7 @@ function analyze(source) {
       }
       serverUp = false;
       renderSync();
+      emit("queue-change", { pending: queue.length, uploaded: 0, added: true });
       throw new Error("Server unreachable. The photo is saved and will upload later.");
     }
     serverUp = true;
@@ -131,6 +135,7 @@ function analyze(source) {
     clearFilters();
     if (location.hash === "#analysis") render();
     else location.hash = "analysis";
+    emit("scan-complete", { audit: current });
   });
 }
 
@@ -158,11 +163,13 @@ function renderSync() {
 async function flushQueue() {
   if (syncing || !queue.length) return;
   syncing = true;
+  let uploaded = 0;
   renderSync();
   while (queue.length) {
     const item = queue[0];
     try {
       addAudit(item, await requestAnalysis(item.photo));
+      uploaded += 1;
       serverUp = true;
       analysisUp = true;
     } catch (error) {
@@ -184,6 +191,7 @@ async function flushQueue() {
   current = current || audits[0] || null;
   renderSync();
   if (!$("home").hidden) renderHome();
+  emit("queue-change", { pending: queue.length, uploaded });
 }
 
 /* ---------- Home ---------- */
@@ -454,11 +462,13 @@ function setPieLabel(name, suffix = "") {
 function updateConfidence(nextConf) {
   const audit = current;
   if (!audit) return;
+  let ok = false; // stays false when the server fails, or when another photo is still being analyzed
   busy(async () => {
     audit.data = await requestAnalysis(audit.photo, nextConf);
     clearFilters();
     saveAudits();
-  }).then(render);
+    ok = true;
+  }).then(render).then(() => emit("threshold-change", { ok }));
 }
 
 function render() {
@@ -524,6 +534,7 @@ function render() {
     const button = el("button", { ariaPressed: String(onlyBrand === b.brand && !onlySku) },
       el("span", { className: "dot" }), el("span", {}, b.brand),
       el("small", {}, `${b.facing_count} ${b.facing_count === 1 ? "facing" : "facings"}`), el("span", { className: "pct num" }, `${b.sos_percentage}%`));
+    button.dataset.brand = b.brand;
     button.style.setProperty("--c", brandColor(b.brand));
     button.onclick = () => {
       onlySku = null;
@@ -550,6 +561,7 @@ function render() {
         },
           el("span", { className: "sku-name" }, `${s.product_name} × ${s.count}`),
           el("small", { className: "num" }, `${Math.round(s.avg_confidence * 100)}% conf`));
+        skuBtn.dataset.sku = s.sku_key;
         skuBtn.style.setProperty("--c", brandColor(b.brand));
         skuBtn.onmouseenter = () => highlightSku(s.sku_key);
         skuBtn.onmouseleave = () => highlightSku(null);
@@ -574,6 +586,7 @@ function render() {
 
   drawPie();
   drawBoxes();
+  emit("results-drawn");
 }
 
 /* ---------- Scan (camera) ---------- */
@@ -676,6 +689,7 @@ for (const button of document.querySelectorAll("[data-chart]")) {
     chartType = button.dataset.chart;
     for (const other of document.querySelectorAll("[data-chart]")) other.setAttribute("aria-pressed", other === button);
     drawPie();
+    emit("results-drawn");
   };
 }
 
@@ -691,6 +705,16 @@ $("conf").onchange = () => updateConfidence($("conf").value / 100);
 $("report").onclick = () => {
   document.querySelectorAll("#brands details").forEach((d) => (d.open = true));
   print();
+};
+
+/** What the assistant may read. It changes things only through the page's own buttons. */
+window.ShelfAIApp = {
+  get audit() { return current; },
+  get chart() { return chartType; },
+  get brand() { return onlyBrand; },
+  get sku() { return onlySku; },
+  get queued() { return queue.length; },
+  get busy() { return !$("busy").hidden; },
 };
 
 const LANDING_HASHES = ["", "#", "#landing"];

@@ -1,4 +1,4 @@
-/* ShelfAI assistant (chatbot.js). Everything is under .sc, except the room it needs at the end of the dashboard views.
+/* ShelfAI assistant (chatbot*.js). Everything is under .sc, except the room it needs at the end of the dashboard views.
  * z-index 30: above the landing header (20). The store dialog is in the browser's top layer, so it stays above. */
 
 .sc {
@@ -51,6 +51,12 @@
 .sc-mouth { stroke: #5EEAD4; stroke-width: 1.9; stroke-linecap: round; }
 
 .sc-face[data-mood="listening"] .sc-look { translate: 0 calc(var(--u) * 2); }
+/* The microphone is on: wide eyes, a cyan and blue antenna. */
+.sc-face[data-mood="hearing"] { --led: #22D3EE; --roll: 6deg; }
+.sc-face[data-mood="hearing"] .sc-eyes rect { y: -9.5px; height: 10.5px; }
+.sc-face[data-mood="hearing"] .sc-mouth { transform: scaleX(0.5); }
+.sc-face[data-mood="hearing"] .sc-led { animation: sc-hear 1.4s ease-in-out infinite; }
+.sc-face[data-mood="hearing"] .sc-bloom { animation: sc-glow 1.4s ease-in-out infinite; }
 .sc-face[data-mood="thinking"] { --led: #FACC15; }
 .sc-face[data-mood="thinking"] .sc-eyes rect { animation: sc-scan .9s ease-in-out infinite; }
 .sc-face[data-mood="thinking"] .sc-bloom { animation: sc-glow .7s ease-in-out infinite; }
@@ -58,7 +64,12 @@
 .sc-face[data-mood="happy"] .sc-bloom { animation: sc-glow .6s ease-in-out 2; }
 .sc-face[data-mood="curious"] { --roll: 10deg; }
 .sc-face[data-mood="curious"] .sc-mouth { transform: scaleX(0.5); }
+/* The launcher's head during a nudge. "ready" keeps the green antenna after the smile. */
+.sc-face[data-mood="alert"] { --led: #FACC15; --roll: 9deg; }
+.sc-face[data-mood="alert"] .sc-bloom { animation: sc-glow 1.8s ease-in-out infinite; }
+.sc-face[data-mood="ready"] { --led: #4ADE80; }
 @keyframes sc-scan { 0%, 100% { x: calc(var(--x) - 4px); } 50% { x: calc(var(--x) + 4px); } }
+@keyframes sc-hear { 50% { background-color: #2F6FED; } }
 @keyframes sc-glow { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
 
 /* ---------- Launcher: the head floats over its shadow; the white tile appears only as the close button ---------- */
@@ -95,6 +106,23 @@
 .sc.is-open .sc-launcher .sc-icon { opacity: 1; transform: none; }
 .sc.is-open .sc-dot { opacity: 0; }
 
+/* ---------- Nudge: a small bubble above the head ---------- */
+.sc-nudge {
+  position: absolute; right: 0; bottom: calc(100% + 4px); display: flex; align-items: flex-start; width: max-content; max-width: min(292px, calc(100vw - 2 * var(--sc-gap)));
+  border: 1px solid var(--sc-line); border-radius: 14px 14px 5px 14px; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 12px 32px -8px rgba(27, 36, 64, 0.28);
+  opacity: 0; visibility: hidden; transform: translateY(8px) scale(0.96); transform-origin: 85% 100%; transition: opacity .18s ease, transform .2s ease, visibility 0s linear .2s;
+}
+.sc[data-nudge]:not(.is-open) .sc-nudge { opacity: 1; visibility: visible; transform: none; transition: opacity .22s ease, transform .4s var(--sc-ease), visibility 0s; }
+.sc-nudge-open { flex: 1; min-width: 0; padding: 11px 0 12px 14px; border-radius: 13px; font-size: 13.5px; line-height: 1.45; text-align: left; }
+.sc-nudge-text { display: block; }
+.sc-nudge-more { display: inline-block; margin-top: 3px; color: #1D4ED8; font-weight: 600; }
+.sc-nudge-open:hover .sc-nudge-more { text-decoration: underline; text-underline-offset: 3px; }
+.sc-nudge-close { display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin: 3px; border-radius: 9px; color: var(--sc-soft); transition: background-color .15s, color .15s; }
+.sc-nudge-close:hover { background: #F1F5F9; color: var(--sc-ink); }
+.sc-nudge-close svg { width: 15px; height: 15px; stroke-width: 2.2; }
+.sc[data-nudge="queue"] .sc-dot { background: #F59E0B; }
+.sc[data-nudge] .sc-tooltip { display: none; }
+
 /* ---------- Panel ---------- */
 .sc-panel {
   position: absolute; right: 0; bottom: calc(100% + 4px); display: flex; flex-direction: column; overflow: hidden;
@@ -128,10 +156,62 @@
 .sc-bot ul { display: grid; gap: 5px; padding-left: 16px; list-style: disc; }
 .sc-bot li::marker { color: #94A3B8; }
 .sc-bot ul.sc-rows { gap: 8px; padding: 2px 0; list-style: none; min-width: 230px; }
-.sc-rows li { display: grid; grid-template-columns: 1fr auto 52px; gap: 3px 8px; align-items: baseline; }
-.sc-rows .sc-num { text-align: right; font-variant-numeric: tabular-nums; }
+.sc-rows li { display: grid; grid-template-columns: 1fr auto 60px; gap: 3px 8px; align-items: baseline; }
+.sc-rows .sc-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .sc-rows span.sc-num { color: var(--sc-soft); font-size: 12.5px; }
 .sc-rows i { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--c); transform: scaleX(var(--w)); transform-origin: 0 50%; }
+/* A command that worked. */
+.sc-bot .sc-done { display: inline-flex; align-items: center; gap: 6px; margin-left: -4px; padding: 3px 11px 3px 7px; border-radius: 14px; background: #DCFCE7; color: #166534; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sc-done .sc-icon { flex: none; }
+.sc-done .sc-icon svg, .sc-copy .sc-icon svg { width: 15px; height: 15px; stroke-width: 2.6; }
+/* The scan summary. Its brand bars are buttons that filter the photo. */
+.sc-msg.is-wide { width: 100%; max-width: 100%; }
+.sc-summary > * + * { margin-top: 11px; }
+.sc-summary-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; line-height: 1.4; }
+.sc-summary-head b { display: block; font-size: 15px; font-weight: 600; }
+.sc-summary dl { display: flex; justify-content: space-between; gap: 12px; }
+.sc-summary dt { color: var(--sc-soft); font-size: 12px; }
+.sc-summary dd { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.sc-num { font-variant-numeric: tabular-nums; }
+.sc-bot ul.sc-bars { gap: 2px; margin-inline: -8px; padding: 0; list-style: none; }
+.sc-bar { display: grid; grid-template-columns: 1fr auto 52px; gap: 4px 8px; align-items: baseline; width: 100%; padding: 6px 8px 8px; border-radius: 9px; text-align: left; transition: background-color .15s, box-shadow .15s; }
+.sc-bar .sc-num { text-align: right; white-space: nowrap; }
+.sc-bar span.sc-num { color: var(--sc-soft); font-size: 12.5px; }
+.sc-bar b { font-weight: 600; }
+.sc-bar i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--c); transform: scaleX(var(--w)); transform-origin: 0 50%; transition: opacity .15s; }
+.sc-bar:enabled:hover { background: #E4EAF3; }
+.sc-bar[aria-pressed="true"], .sc-bar[aria-pressed="true"]:hover { background: #fff; box-shadow: inset 0 0 0 1.5px var(--c); }
+.sc-summary.is-filtered .sc-bar[aria-pressed="false"] i { opacity: 0.35; }
+.sc-bar:disabled { opacity: 1; }
+.sc-summary .sc-actions { flex-wrap: nowrap; }
+.sc-summary .sc-actions > * { flex: 1; white-space: nowrap; }
+/* What the model knows. The swatch is the brand's colour in the charts. */
+.sc-skus > * + * { margin-top: 12px; }
+.sc-skus :is(p, summary) { display: flex; align-items: center; gap: 8px; }
+.sc-skus :is(p, summary) > span.sc-num { color: var(--sc-soft); font-size: 12.5px; }
+.sc-skus b { font-weight: 600; }
+.sc-swatch { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.sc-skus details { margin: 0 -8px; }
+.sc-skus details + details { margin-top: 2px; }
+.sc-skus summary { min-height: 36px; padding: 0 8px; border-radius: 9px; list-style: none; cursor: pointer; transition: background-color .15s; }
+.sc-skus summary::-webkit-details-marker { display: none; }
+.sc-skus summary:hover { background: #E4EAF3; }
+.sc-skus summary .sc-icon { margin-left: auto; color: var(--sc-soft); }
+.sc-skus summary .sc-icon svg { width: 16px; height: 16px; transition: transform .2s ease; }
+.sc-skus details[open] summary .sc-icon svg { transform: rotate(180deg); }
+.sc-skus details ul { margin: 4px 8px 10px; }
+.sc-bot .sc-skus ul { display: flex; flex-flow: row wrap; border: 0; gap: 5px; padding: 0; list-style: none; }
+.sc-bot .sc-skus p + ul { margin-top: 8px; }
+.sc-skus li { padding: 3px 9px; border: 1px solid #D5DDE9; border-radius: 8px; background: #fff; font-size: 12.5px; line-height: 1.45; }
+.sc-shelf { margin-left: 6px; color: #166534; font-size: 12px; font-style: normal; font-weight: 600; white-space: nowrap; }
+.sc-skus summary .sc-shelf { margin-left: 0; }
+.sc-skus [hidden], .sc-summary [hidden] { display: none; }
+.sc-verdict { flex: none; width: fit-content; max-width: 55%; padding: 2px 10px; border-radius: 999px; background: #DCFCE7; color: #166534; font-size: 12.5px; font-weight: 600; }
+.sc-verdict.is-review { background: #FEF3C7; color: #92400E; }
+.sc-summary .sc-tip { margin-top: 6px; color: var(--sc-soft); font-size: 13px; }
+.sc-copy { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.sc-copy.is-copied { border-color: #86EFAC; color: #166534; }
+.sc-copy-area { position: fixed; top: 0; left: 0; opacity: 0; font-size: 16px; }
 .sc-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 3px; }
 .sc-action { min-height: 34px; padding: 5px 12px; border: 1px solid #CBD5E1; border-radius: 10px; background: #fff; color: #1D4ED8; font-size: 13px; font-weight: 600; transition: border-color .15s, background-color .15s; }
 .sc-action:hover { border-color: var(--sc-blue); background: #F5F8FF; }
@@ -161,8 +241,21 @@
 .sc-input { flex: 1; min-width: 0; height: 36px; padding: 0; border: 0; background: none; }
 .sc .sc-input:focus-visible { outline: none; } /* the form shows the ring */
 .sc-input::placeholder { color: #64748B; opacity: 1; }
+.sc-input:placeholder-shown { text-overflow: ellipsis; }
 .sc-send { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--sc-blue); color: #fff; transition: background-color .15s; }
 .sc-send:hover { background: #1D4ED8; }
+.sc-mic { position: relative; display: grid; place-items: center; flex: none; width: 36px; height: 36px; margin-right: -2px; border-radius: 50%; color: var(--sc-soft); transition: background-color .15s, color .15s; }
+.sc-mic:enabled:hover { background: #F1F5F9; color: var(--sc-ink); }
+.sc-mic:disabled { opacity: 0.45; }
+.is-hearing .sc-mic, .is-hearing .sc-mic:hover { background: #E0F2FE; color: #1D4ED8; }
+/* Sound waves: one ring stays, two travel outwards. */
+.is-hearing .sc-mic { box-shadow: 0 0 0 2px #38BDF8; }
+.is-hearing .sc-mic::before, .is-hearing .sc-mic::after { content: ""; position: absolute; inset: 0; border: 2px solid #38BDF8; border-radius: 50%; opacity: 0; pointer-events: none; animation: sc-wave 1.8s ease-out infinite; }
+.is-hearing .sc-mic::after { animation-delay: .9s; }
+@keyframes sc-wave { from { opacity: 0.7; } to { opacity: 0; transform: scale(1.5); } }
+@media (prefers-reduced-motion: reduce) { .sc-mic::before, .sc-mic::after { animation: none !important; } } /* styles.css covers elements only */
+.is-hearing .sc-status { color: #1D4ED8; }
+.is-hearing .sc-status::before { background: #22D3EE; }
 
 /* ---------- Fitting in with the app ---------- */
 /* Room at the end of the dashboard views, so their last card can scroll clear of the button. */
@@ -184,8 +277,12 @@
   .sc:not(.is-open) .sc-panel { transform: translateY(40px); }
   .sc.is-open .sc-launcher { visibility: hidden; } /* the sheet has its own close button */
   .sc-input { font-size: 16px; } /* iOS zooms the page into smaller text boxes */
+  .sc-nudge-close { width: 44px; height: 44px; margin: 0; }
   .sc-tool { width: 44px; height: 44px; }
   .sc-chip, .sc-action { min-height: 40px; }
+  .sc-send, .sc-mic { width: 44px; height: 44px; }
+  .sc-input, .sc-skus summary { min-height: 44px; }
+  .sc-bar { padding-block: 9px 11px; }
   /* The scanner's Flash button is in this corner. */
   body[data-view="scan"] .sc:not(.is-open) .sc-launcher { display: none; }
 }
