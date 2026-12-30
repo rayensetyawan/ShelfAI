@@ -6,6 +6,10 @@
  * shows a deeper shadow (the is-hot class). Every channel (x, y, tilt, scale) is a damped spring, so the
  * tiles ease back to rest on their own once the cursor moves off.
  *
+ * While a mouse is on the text of the headline, the headline absorbs all four tiles; when it leaves, they fly back
+ * (is-absorbed on the copy stack; the flight itself is a CSS transition in landing.css). The hover response above
+ * rests during a flight. Touch and prefers-reduced-motion leave the tiles where they are.
+ *
  * Nothing here takes pointer events: the tiles are pointer-events: none and the listeners on the hero are
  * passive, so the buttons, links and the Visual Demo work exactly as before. The frame loop runs only while
  * a tile is moving; at rest the inline transform is removed and the CSS pose applies again.
@@ -38,6 +42,14 @@
     reach: 130, push: 6, lean: 2, lift: 2, grow: 0.03, kick: 40,
     move: { k: 120, z: 0.85 }, tilt: { k: 180, z: 0.45, zOut: 0.7 }, size: { k: 220, z: 0.85 },
   };
+
+  const stack = layer.parentElement;
+  const title = stack.querySelector(".lp-h1");
+  const titleText = title.querySelector(".lp-h1-visual");
+  const pulls = [...layer.querySelectorAll(".lp-hero-pull")]; // each one carries a tile to the headline and back
+  const canAbsorb = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  let absorbed = false;
+  const inFlight = () => pulls.some((pull) => pull.getAnimations().length > 0);
 
   const channel = (p) => ({ p, v: 0 });
   const tiles = [...layer.querySelectorAll(".lp-hero-tile")].map((el) => ({
@@ -84,6 +96,7 @@
     // its box is where the tile rests; the spring offsets go on the face inside it.
     const boxes = tiles.map((tile) => ({ rect: tile.el.getBoundingClientRect(), half: tile.el.offsetWidth / 2 }));
     let moving = false;
+    const answers = pointer.over && !absorbed && !inFlight();
 
     tiles.forEach((tile, i) => {
       const { rect, half } = boxes[i];
@@ -93,7 +106,7 @@
       let ts = 1;
       let close = false;
       let hot = false;
-      if (pointer.over) {
+      if (answers) {
         const dx = pointer.x - (rect.left + rect.width / 2);
         const dy = pointer.y - (rect.top + rect.height / 2);
         const dist = Math.hypot(dx, dy);
@@ -161,6 +174,8 @@
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
     pointer.over = false;
+    absorbed = false;
+    stack.classList.remove("is-absorbed", "is-reversing");
     for (const tile of tiles) {
       for (const c of [tile.x, tile.y, tile.r]) {
         c.p = 0;
@@ -191,6 +206,64 @@
     pointer.over = true;
     wake();
   }
+
+  /* ---------- The headline absorbs the tiles ---------- */
+
+  // How far each tile has to go to reach the middle of the headline. Layout offsets, because a tile's client rect
+  // would include the flight it is on, and the headline's its entrance.
+  function aim() {
+    const x = title.offsetLeft + title.offsetWidth / 2 - layer.offsetLeft;
+    const y = title.offsetTop + title.offsetHeight / 2 - layer.offsetTop;
+    for (const pull of pulls) {
+      pull.style.setProperty("--absorb-x", `${x - pull.offsetLeft - pull.offsetWidth / 2}px`);
+      pull.style.setProperty("--absorb-y", `${y - pull.offsetTop - pull.offsetHeight / 2}px`);
+    }
+  }
+
+  // The heading's own box is wider than its lines, so the pointer is tested against the block the letters fill.
+  function onText(x, y) {
+    const range = document.createRange();
+    const walker = document.createTreeWalker(titleText, NodeFilter.SHOW_TEXT);
+    let [left, top, right, bottom] = [Infinity, Infinity, -Infinity, -Infinity];
+    while (walker.nextNode()) {
+      range.selectNodeContents(walker.currentNode);
+      const box = range.getBoundingClientRect();
+      if (!box.width) continue;
+      left = Math.min(left, box.left);
+      top = Math.min(top, box.top);
+      right = Math.max(right, box.right);
+      bottom = Math.max(bottom, box.bottom);
+    }
+    return x >= left && x <= right && y >= top && y <= bottom;
+  }
+
+  function setAbsorbed(on) {
+    if (on === absorbed) return;
+    absorbed = on;
+    stack.classList.toggle("is-reversing", inFlight());
+    stack.classList.toggle("is-absorbed", on);
+    wake();
+  }
+
+  function release() {
+    setAbsorbed(false);
+  }
+
+  title.addEventListener("pointermove", (event) => {
+    const able = canAbsorb.matches && shown.matches && event.pointerType !== "touch" && !hero.classList.contains("is-receded");
+    setAbsorbed(able && onText(event.clientX, event.clientY));
+  }, { passive: true });
+  title.addEventListener("pointerleave", release, { passive: true });
+  title.addEventListener("pointercancel", release, { passive: true });
+  canAbsorb.addEventListener("change", release);
+  // Back at rest: a tile that landed beside a still cursor answers it again.
+  layer.addEventListener("transitionend", (event) => {
+    if (event.propertyName === "--absorb" && pointer.over) wake();
+  });
+  // Runs once at the start, then for every new size, language or font.
+  const sizes = new ResizeObserver(aim);
+  sizes.observe(title);
+  sizes.observe(layer);
 
   // The scroll curtains pin the hero under every later band, so the observer alone keeps reporting it as
   // on screen. Once the next band's top passes the top of the tile layer (or the navbar), none of it shows.

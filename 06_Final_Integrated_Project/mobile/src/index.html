@@ -16,12 +16,12 @@
 <link rel="stylesheet" href="web/styles.css">
 <link rel="stylesheet" href="web/theme.css?v=cobalt">
 <link rel="stylesheet" href="web/dashboard-polish.css?v=cobalt">
-<link rel="stylesheet" href="web/landing.css?v=horizon-3">
+<link rel="stylesheet" href="web/landing.css?v=absorb">
 <link rel="stylesheet" href="web/chatbot.css?v=cobalt">
 <script src="web/landing-i18n.js?v=horizon" defer></script>
 <script src="web/landing.js?v=cobalt" defer></script>
 <script src="web/string-field.js?v=hero" defer></script>
-<script src="web/hero-tiles.js?v=hero-tiles-2" defer></script>
+<script src="web/hero-tiles.js?v=absorb" defer></script>
 <script src="web/why-marquee.js?v=why-marquee-2" defer></script>
 <script src="web/shelf-bot.js?v=shelf-bot-2" defer></script>
 <script src="web/logic.js" defer></script>
@@ -150,41 +150,41 @@
               <a class="lp-btn lp-btn-secondary lp-btn-lg" href="#scan"><svg aria-hidden="true"><use href="#l-camera"/></svg><span data-i18n="cta.tryCamera">Try Live Camera</span></a>
             </div>
             <!-- Floating icon tiles beside the copy (decorative). landing.css places them and runs the idle float;
-                 hero-tiles.js adds the hover wobble and spring repel. Icons: lucide-react (scan, camera,
+                 hero-tiles.js adds the hover wobble and spring repel, and has the headline absorb them. Icons: lucide-react (scan, camera,
                  shopping-cart), plus a cereal box and a stocked rack drawn on the same grid and stroke. -->
             <div class="lp-hero-tiles" aria-hidden="true">
-              <div class="lp-hero-tile" data-lp-tile="cereal" data-side="left" data-band="upper">
+              <div class="lp-hero-pull" data-lp-tile="cereal" data-side="left" data-band="upper"><div class="lp-hero-tile">
                 <div class="lp-hero-tile-face">
                   <svg viewBox="0 0 24 24">
                     <path d="M4.75 6.75h10.5v15H5.75a1 1 0 0 1-1-1z"/><path d="M4.75 6.75 8.5 2.75H19l-3.75 4"/><path d="M19 2.75v15l-3.75 4"/>
                     <path d="M4.75 9.75h10.5"/><circle cx="10" cy="15.6" r="2.7"/><path d="M7.3 15.6h5.4"/>
                   </svg>
                 </div>
-              </div>
-              <div class="lp-hero-tile" data-lp-tile="camera" data-side="left" data-band="lower">
+              </div></div>
+              <div class="lp-hero-pull" data-lp-tile="camera" data-side="left" data-band="lower"><div class="lp-hero-tile">
                 <div class="lp-hero-tile-face">
                   <svg viewBox="0 0 24 24">
                     <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
                     <g transform="translate(12 12) scale(.56) translate(-12 -12)"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></g>
                   </svg>
                 </div>
-              </div>
-              <div class="lp-hero-tile" data-lp-tile="cart" data-side="right" data-band="upper">
+              </div></div>
+              <div class="lp-hero-pull" data-lp-tile="cart" data-side="right" data-band="upper"><div class="lp-hero-tile">
                 <div class="lp-hero-tile-face">
                   <svg viewBox="0 0 24 24">
                     <path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/>
                     <path class="lp-tile-fine" d="M9.6 5.6v7.8M13.4 5.6v7.8M17.2 5.6v7.8M5.9 9.5h15"/>
                   </svg>
                 </div>
-              </div>
-              <div class="lp-hero-tile" data-lp-tile="shelf" data-side="right" data-band="lower">
+              </div></div>
+              <div class="lp-hero-pull" data-lp-tile="shelf" data-side="right" data-band="lower"><div class="lp-hero-tile">
                 <div class="lp-hero-tile-face">
                   <svg viewBox="0 0 24 24">
                     <path d="M3 3v18"/><path d="M21 3v18"/><path d="M3 11.5h18"/><path d="M3 20h18"/>
                     <path d="M6.5 11.5V6h3.6v5.5"/><path d="M13.9 11.5v-4h3.6v4"/><path d="M6.5 20v-4h3.6v4"/><path d="M13.9 20v-5.2h3.6V20"/>
                   </svg>
                 </div>
-              </div>
+              </div></div>
             </div>
           </div>
         </div>
