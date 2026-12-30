@@ -82,24 +82,35 @@ function update(y = landing.scrollTop) {
   for (const scrub of scrubs) scrub(y);
 }
 
-/* ---------- Navbar: light glass to dark glass the moment a dark band crosses under it ---------- */
+/* ---------- Navbar: dark glass over the dark hero and bands, light glass over the white ones ----------
+ * The hero is dark above a curve and white below it (.lp-sky in landing.css). The backdrop's box runs from the ends of
+ * that curve down to its lowest point, so two thirds of the way down it lies the curve's average height: that is
+ * the hero's edge for the navbar, which changes there as it does at every straight edge further down. */
+
+const sky = { els: landing ? $$(".lp-sky") : [], low: 0, edge: 0, lift: () => 0 };
 
 function setupHeaderTheme() {
   const header = landing.querySelector(".lp-header");
   if (!header) return;
-  header.dataset.theme = "light";
+  const hero = landing.querySelector(".lp-hero");
+  measureHooks.push(() => {
+    const [box] = sky.els;
+    sky.low = docTop(box) + box.offsetHeight;
+    sky.edge = sky.low - box.offsetHeight / 3;
+  });
   scrubs.push((y) => {
     header.classList.toggle("is-scrolled", y > 8);
     // Later bands cover earlier ones, so the band under the navbar is the last one starting above its midline.
     const line = y + geo.header / 2;
-    let dark = false;
+    let dark = sky.edge - sky.lift(y) > line;
     for (const entry of geo.blocks) {
-      if (entry.el === header) continue;
+      if (entry.el === header || entry.el === hero) continue;
       if (entry.top > line) break;
       dark = entry.dark;
     }
     const theme = dark ? "dark" : "light";
     if (header.dataset.theme !== theme) header.dataset.theme = theme;
+    hero.classList.toggle("is-rim-away", sky.low - sky.lift(y) < y); // off the screen: landing.css rests the curve's light
   });
 }
 
@@ -171,13 +182,16 @@ function setupCurtains() {
  * is worked out from the scroll position alone, so scrolling back up plays the same frames in reverse.
  *
  * The rise itself is the page's own scroll: landing.css makes the copy and the demo's stage sticky. The stage
- * fills the screen under the navbar, so the page's scroll position when it pins is where the transition ends. */
+ * fills the screen under the navbar, so the page's scroll position when it pins is where the transition ends.
+ * The dark backdrop climbs a little faster than the page: by the end its curve has left the screen and the demo
+ * stands on white. */
 
 const DEMO_WIDTH = 920; // the window at full size, as in landing.css
 const DEMO_CHROME = 144; // height of its title bar, toolbar and readout; the shelf between them is 5:3
 const CARD_ROW = 248; // two of the cards in a row under the window, with the gap above them
 const SMALL_TEXT = 0.86; // short screens get a narrower window before its text goes below this scale
 const START_SCALE = 1.09; // how much larger than full size the window waits under the hero
+const SKY_CLEAR = 48; // px between the top of the screen and the backdrop's curve once the demo has settled
 const REST = 150; // ms without a scroll before the moving layers are given back
 const BLUR = 10; // px, at its strongest
 const MIN_BLUR = 0.7; // px: anything softer is hard to see, and the slowest of the shaders below are for those
@@ -206,6 +220,7 @@ function setupHeroScrub() {
   let start = 0; // scroll positions: the copy pins, the demo settles, the next band starts to rise
   let end = 1;
   let release = 1;
+  let lift = 0; // how far the backdrop climbs on top of the page's own scroll
   let last = -1;
   let rest = 0;
   let warm = false;
@@ -222,7 +237,7 @@ function setupHeroScrub() {
     clearTimeout(rest);
     hero.classList.remove("is-receded", "is-stacked", "is-moving");
     main.style.removeProperty("scale");
-    for (const el of [copy, zoom, ...cards.map((card) => card.el)]) {
+    for (const el of [copy, zoom, ...sky.els, ...cards.map((card) => card.el)]) {
       for (const name of ["opacity", "filter", "transform", "pointer-events"]) el.style.removeProperty(name);
     }
   }
@@ -296,16 +311,21 @@ function setupHeroScrub() {
     start = geo.header - copyTop;
     end = Math.max(start + 1, pin.offsetHeight + parseFloat(getComputedStyle(frame).marginTop));
     release = end + parseFloat(vars.get("--lp-stage-hold"));
+    lift = Math.max(0, sky.low - end + SKY_CLEAR);
     for (const card of cards) card.top = card.el.offsetTop;
     last = -1;
   });
 
-  // p is the progress, 0 to 1. While the scroll moves them, the copy, the window and the cards are layers of their
-  // own (is-moving in landing.css), so no frame has to paint them again. The window is then painted once at its
+  const progress = (y) => clamp01((y - start) / (end - start));
+  sky.lift = (y) => (on ? lift * progress(y) : 0);
+
+  // p is the progress, 0 to 1. While the scroll moves them, the backdrop, the copy, the window and the cards are layers
+  // of their own (is-moving in landing.css), so no frame has to paint them again. The window is then painted once at its
   // largest and scaled down from there, which keeps it sharp in both directions. At rest everything is painted at
   // its exact size.
   function draw(p, moving) {
     hero.classList.toggle("is-moving", moving);
+    for (const box of sky.els) box.style.transform = p ? `translateY(${(-lift * p).toFixed(1)}px)` : "";
     const away = smooth(clamp01(p / 0.9)); // 0 sharp and close, 1 gone
     copy.style.opacity = away ? (1 - away).toFixed(3) : "";
     copy.style.filter = BLUR * away >= MIN_BLUR && away < 1 ? `blur(${(BLUR * away).toFixed(2)}px)` : "";
@@ -330,7 +350,7 @@ function setupHeroScrub() {
 
   scrubs.push((y) => {
     if (!on) return;
-    const p = clamp01((y - start) / (end - start));
+    const p = progress(y);
     if (p === last) return;
     const moving = last >= 0; // -1 after a layout change, which is drawn at rest straight away
     last = p;

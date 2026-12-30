@@ -1,67 +1,66 @@
 /*
  * Dashboard cosmetic polish, loaded after styles.css. Visual only: no layout tracks,
  * DOM hooks, print rules or the mobile bottom nav change. It brings the dashboard
- * (#home, #scan, #analysis) in line with the landing page: hairline borders, one
- * Royal Blue accent, flat primary buttons and blue-tinted elevation.
- * Shape rule (same as landing): buttons and inputs 8px, cards 12px, pills full.
+ * (#home, #scan, #analysis) in line with the landing page: hairline borders, neutral
+ * elevation and one cobalt accent. Colours and the primary button come from theme.css.
  */
 
-.app { --r-btn: 8px; --r-card: 12px; }
+.app { --r-btn: 10px; --r-card: 12px; }
 body { font-family: "Inter", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif; font-optical-sizing: auto; }
 
 /* Shell */
 .topbar { height: 56px; border-bottom-color: #E2E8F0; }
 .logo { gap: 10px; font-size: 16px; letter-spacing: -0.02em; border-radius: 8px; }
-.logo-mark { border-radius: 8px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2); }
-.view:not(#landing) { background: linear-gradient(180deg, #F7F9FD 0%, #F4F6FB 320px); }
+.logo-mark { border-radius: 8px; }
+.view:not(#landing) { background: linear-gradient(180deg, #F8FAFC 0%, #F5F7FA 320px); }
 
-/* Surfaces: one hairline, one tinted elevation */
+/* Surfaces: one hairline, one neutral elevation */
 .card, .recent-panel, .context, .kpis > *, .stats div {
   border-color: #E2E8F0;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -14px rgba(35, 71, 214, 0.14);
+  box-shadow: var(--card-shadow);
 }
 .page-head, .analysis-head {
   border-color: #E2E8F0;
   background:
     linear-gradient(90deg, #FFFFFF 40%, rgba(255, 255, 255, 0.6) 100%),
-    repeating-linear-gradient(90deg, rgba(35, 71, 214, 0.07) 0 1px, transparent 1px 9px),
-    #F5F7FF;
+    repeating-linear-gradient(90deg, rgba(15, 23, 42, 0.045) 0 1px, transparent 1px 9px),
+    #F8FAFC;
 }
 .page-head h1, .analysis-head h1 { letter-spacing: -0.025em; }
 
 /* KPI tiles: one icon colour family instead of mixed hues (purple removed). */
-.kpi-icon, .kpis > :nth-child(2) .kpi-icon { background: #EEF2FF; color: #2347D6; }
+.kpi-icon, .kpis > :nth-child(2) .kpi-icon { background: var(--accent-soft); color: var(--accent); }
 .kpis > :nth-child(3) .kpi-icon { background: #FEF3C7; color: #92400E; }
 .kpis > :nth-child(4) .kpi-icon { background: #F1F5F9; color: #475569; }
 .kpis dt { color: #475569; }
 .kpis dd { letter-spacing: -0.02em; }
 
-/* Buttons: flat Royal Blue primary with a crisp top highlight, matching the landing page. */
-.btn.primary {
-  background: #2347D6; border-color: #2347D6;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(35, 71, 214, 0.28);
+/* Quiet buttons. The main action of a view is .btn.primary in theme.css. */
+.btn:not(.primary):not(.secondary-dark), .soft, .chip:not([aria-pressed="true"]) {
+  border-color: var(--control-border); background: #fff; color: var(--control-text); font-weight: 500; box-shadow: var(--control-shadow);
 }
-.btn.primary:hover:not(:disabled) {
-  background: #1D4ED8; filter: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 16px -4px rgba(35, 71, 214, 0.42);
+.btn:not(.primary):not(.secondary-dark):hover:not(:disabled), .soft:hover, .chip:not([aria-pressed="true"]):hover:not(:disabled) {
+  border-color: var(--control-border-hover); background: var(--control-hover); transform: none;
 }
-.btn:not(.primary):not(.secondary-dark), .soft, .chip:not([aria-pressed="true"]) { border-color: #CBD5E1; }
-.btn:not(.primary):not(.secondary-dark):hover:not(:disabled), .soft:hover, .chip:not([aria-pressed="true"]):hover:not(:disabled) { border-color: #94A3B8; background: #F8FAFC; }
+.btn:active:not(:disabled), .soft:active, .chip:active:not(:disabled) { transform: translateY(1px) scale(0.985); }
+.iconbtn:hover:not(:disabled) { transform: none; }
+.shutter svg { width: 24px; height: 24px; }
+.btn-inline-light { border: 1px solid var(--control-border); background: #fff; color: var(--control-text); }
 
 /* Dropzone */
 .capture {
-  border: 1.5px dashed #AFC0EE;
+  border: 1.5px dashed #B8C2D1;
   background:
     radial-gradient(120% 80% at 50% 0%, #FFFFFF 0%, rgba(255, 255, 255, 0) 70%),
-    #F5F8FF;
+    #F6F8FB;
 }
-.capture:hover { border-color: #2347D6; }
-.capture.drag { border: 2px dashed #2347D6; background: #EEF2FF; }
-.scan-icon { background: #FFFFFF; border: 1px solid #DCE4FB; box-shadow: 0 6px 16px -8px rgba(35, 71, 214, 0.35); }
+.capture:hover { border-color: var(--accent); }
+.capture.drag { border: 2px dashed var(--accent); background: #EEF2F8; }
+.scan-icon { background: #FFFFFF; border: 1px solid var(--line); box-shadow: 0 6px 16px -10px rgba(15, 23, 42, 0.3); }
 
 /* Recent audits */
 .audit-columns { color: #64748B; }
-.audit:hover { background: #F7F9FF; box-shadow: 0 6px 18px -10px rgba(35, 71, 214, 0.25); }
+.audit:hover { background: var(--control-hover); box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.22); }
 .audit img { border-radius: 8px; border-color: #E2E8F0; }
 .share-track { background: #EEF1F6; }
 
@@ -71,16 +70,42 @@ body { font-family: "Inter", "Noto Sans SC", system-ui, -apple-system, "Segoe UI
 .pill.warn { box-shadow: inset 0 0 0 1px rgba(180, 83, 9, 0.16); }
 .pill.danger { box-shadow: inset 0 0 0 1px rgba(190, 18, 60, 0.14); }
 .fig-controls, .seg { border-color: #E2E8F0; background: #F1F5F9; }
+.toggle, .seg button { border-radius: 7px; }
+.photo .toggle[aria-pressed="true"], .seg [aria-pressed="true"] { border-color: var(--control-border); color: var(--ink); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+.preset { background: #fff; border-color: var(--control-border); border-radius: 8px; color: var(--muted); }
+.preset:hover { transform: none; border-color: var(--control-border-hover); background: var(--control-hover); }
+.preset[aria-pressed="true"] { border-color: var(--accent); border-radius: 8px; background: #fff; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 
-/* Navigation: active states unchanged; the mobile bottom bar gets a soft lift off the content. */
-nav a[aria-current="page"] { background: #EEF2FF; }
+/* Threshold slider. app.js keeps --fill (0% to 100%) at the thumb. */
+#conf { height: 20px; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
+#conf::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--accent-solid) var(--fill, 50%), #DDE3EC 0); }
+#conf::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border: 1px solid var(--cobalt-border); border-radius: 50%; background: radial-gradient(circle, #fff 0 3px, transparent 3.6px), var(--cobalt-fill) border-box; box-shadow: var(--cobalt-bevel), var(--cobalt-shadow-tight); }
+#conf::-moz-range-track { height: 6px; border-radius: 999px; background: #DDE3EC; }
+#conf::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--accent-solid); }
+#conf::-moz-range-thumb { width: 18px; height: 18px; border: 1px solid var(--cobalt-border); border-radius: 50%; background: radial-gradient(circle, #fff 0 3px, transparent 3.6px), var(--cobalt-fill) border-box; box-shadow: var(--cobalt-bevel), var(--cobalt-shadow-tight); }
+#conf:focus-visible { outline-offset: 4px; border-radius: 8px; }
+
+/* Navigation: a neutral tab with a cobalt mark; the mobile bottom bar gets a soft lift off the content. */
+nav a[aria-current="page"] { background: #F1F5F9; color: var(--ink); box-shadow: inset 0 -2px var(--accent); }
+nav a[aria-current="page"] svg { color: var(--accent); }
 @media screen and (max-width: 899px) {
   nav { border-top-color: #E2E8F0; box-shadow: 0 -8px 24px -18px rgba(15, 23, 42, 0.25); }
 }
 
 /* Dialog */
 dialog { border-color: #E2E8F0; box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.35); }
-dialog input:focus-visible { outline-offset: 0; border-color: #2347D6; }
+dialog input:focus-visible { outline-offset: 0; border-color: var(--accent); }
+
+/* Phones: buttons and the brand list get their own row, so nothing overlaps the title, the aisle or the percentages. */
+@media screen and (max-width: 560px) {
+  .analysis-head { flex-wrap: wrap; }
+  .analysis-head .head-actions { flex: 1 1 100%; }
+  .analysis-head .head-actions > * { flex: 1; justify-content: center; }
+  .context .crumbs { flex: 1 1 100%; }
+  .context .btn { width: 100%; justify-content: center; }
+  .chart { flex-direction: column; align-items: stretch; }
+  .chart .pie-wrap { align-self: center; }
+}
 
 @media print {
   .page-head, .analysis-head { background: none; }

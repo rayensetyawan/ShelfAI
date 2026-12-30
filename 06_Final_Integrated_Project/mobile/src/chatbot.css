@@ -2,13 +2,13 @@
  * z-index 30: above the landing header (20). The store dialog is in the browser's top layer, so it stays above. */
 
 .sc {
-  --sc-blue: #2563EB; --sc-line: #E2E8F0; --sc-ink: #0F172A; --sc-soft: #475569; --sc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sc-blue: var(--accent-solid); --sc-line: var(--line); --sc-ink: #0F172A; --sc-soft: #475569; --sc-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --sc-gap: 24px;
   --sc-size: 102px; --u: 1.3px; /* the launcher, and one unit of its 3D head (69 units wide): change them together */
   position: fixed; right: var(--sc-gap); bottom: calc(var(--sc-gap) + env(safe-area-inset-bottom)); z-index: 30;
   color: var(--sc-ink); font: 400 14px/1.5 "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
 }
-.sc :focus-visible { outline: 2px solid var(--sc-blue); outline-offset: 2px; }
+.sc :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sc .sc-panel:focus-visible { outline: none; } /* focused only when it opens on a touch screen */
 .sc-icon { display: inline-grid; place-items: center; }
 .sc-icon svg { width: 18px; height: 18px; stroke-width: 2; }
@@ -115,7 +115,7 @@
 .sc[data-nudge]:not(.is-open) .sc-nudge { opacity: 1; visibility: visible; transform: none; transition: opacity .22s ease, transform .4s var(--sc-ease), visibility 0s; }
 .sc-nudge-open { flex: 1; min-width: 0; padding: 11px 0 12px 14px; border-radius: 13px; font-size: 13.5px; line-height: 1.45; text-align: left; }
 .sc-nudge-text { display: block; }
-.sc-nudge-more { display: inline-block; margin-top: 3px; color: #1D4ED8; font-weight: 600; }
+.sc-nudge-more { display: inline-block; margin-top: 3px; color: var(--accent); font-weight: 600; }
 .sc-nudge-open:hover .sc-nudge-more { text-decoration: underline; text-underline-offset: 3px; }
 .sc-nudge-close { display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin: 3px; border-radius: 9px; color: var(--sc-soft); transition: background-color .15s, color .15s; }
 .sc-nudge-close:hover { background: #F1F5F9; color: var(--sc-ink); }
@@ -213,8 +213,10 @@
 .sc-copy.is-copied { border-color: #86EFAC; color: #166534; }
 .sc-copy-area { position: fixed; top: 0; left: 0; opacity: 0; font-size: 16px; }
 .sc-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 3px; }
-.sc-action { min-height: 34px; padding: 5px 12px; border: 1px solid #CBD5E1; border-radius: 10px; background: #fff; color: #1D4ED8; font-size: 13px; font-weight: 600; transition: border-color .15s, background-color .15s; }
-.sc-action:hover { border-color: var(--sc-blue); background: #F5F8FF; }
+.sc-action { min-height: 34px; padding: 5px 12px; border: 1px solid var(--control-border); border-radius: 10px; background: #fff; color: var(--control-text); font-size: 13px; font-weight: 500; transition: border-color .15s, background-color .15s; }
+.sc-action:hover { border-color: var(--control-border-hover); background: var(--control-hover); }
+/* The way onward in an answer ("Open Scanner"): the cobalt surface in theme.css. */
+.sc-actions .sc-action.is-primary { border-color: var(--cobalt-border); border-radius: 999px; background: var(--cobalt-fill) border-box; color: #fff; }
 .sc-action:active, .sc-chip:active { transform: scale(0.98); }
 
 /* The robot's three chest colours, bouncing. */
@@ -233,28 +235,27 @@
 .sc-topics-toggle[aria-expanded="false"] .sc-icon svg { transform: rotate(180deg); }
 .sc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .sc-foot .sc-chips { padding: 4px 0 10px; }
-.sc-chip { min-height: 32px; padding: 5px 12px; border: 1px solid #C7D2FE; border-radius: 999px; background: #fff; color: #1E3A8A; font-size: 13px; line-height: 1.35; text-align: left; transition: background-color .15s, border-color .15s; }
-.sc-chip:hover { border-color: #5A6FF0; background: #F5F7FF; }
+.sc-chip { min-height: 32px; padding: 5px 12px; border: 1px solid var(--sc-line); border-radius: 999px; background: #fff; color: var(--control-text); font-size: 13px; line-height: 1.35; text-align: left; transition: background-color .15s, border-color .15s; }
+.sc-chip:hover { border-color: var(--control-border-hover); background: var(--control-hover); }
 
 .sc-form { display: flex; align-items: center; gap: 8px; margin-top: 2px; padding: 4px 4px 4px 14px; border: 1px solid #CBD5E1; border-radius: 14px; transition: border-color .15s, box-shadow .15s; }
-.sc-form:focus-within { border-color: var(--sc-blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+.sc-form:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
 .sc-input { flex: 1; min-width: 0; height: 36px; padding: 0; border: 0; background: none; }
 .sc .sc-input:focus-visible { outline: none; } /* the form shows the ring */
 .sc-input::placeholder { color: #64748B; opacity: 1; }
 .sc-input:placeholder-shown { text-overflow: ellipsis; }
-.sc-send { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--sc-blue); color: #fff; transition: background-color .15s; }
-.sc-send:hover { background: #1D4ED8; }
+.sc-send { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; transition: filter .15s, transform .15s; }
 .sc-mic { position: relative; display: grid; place-items: center; flex: none; width: 36px; height: 36px; margin-right: -2px; border-radius: 50%; color: var(--sc-soft); transition: background-color .15s, color .15s; }
 .sc-mic:enabled:hover { background: #F1F5F9; color: var(--sc-ink); }
 .sc-mic:disabled { opacity: 0.45; }
-.is-hearing .sc-mic, .is-hearing .sc-mic:hover { background: #E0F2FE; color: #1D4ED8; }
+.is-hearing .sc-mic, .is-hearing .sc-mic:hover { background: #E9EEF7; color: var(--accent-solid); }
 /* Sound waves: one ring stays, two travel outwards. */
-.is-hearing .sc-mic { box-shadow: 0 0 0 2px #38BDF8; }
-.is-hearing .sc-mic::before, .is-hearing .sc-mic::after { content: ""; position: absolute; inset: 0; border: 2px solid #38BDF8; border-radius: 50%; opacity: 0; pointer-events: none; animation: sc-wave 1.8s ease-out infinite; }
+.is-hearing .sc-mic { box-shadow: 0 0 0 2px #5F7FC0; }
+.is-hearing .sc-mic::before, .is-hearing .sc-mic::after { content: ""; position: absolute; inset: 0; border: 2px solid #5F7FC0; border-radius: 50%; opacity: 0; pointer-events: none; animation: sc-wave 1.8s ease-out infinite; }
 .is-hearing .sc-mic::after { animation-delay: .9s; }
 @keyframes sc-wave { from { opacity: 0.7; } to { opacity: 0; transform: scale(1.5); } }
 @media (prefers-reduced-motion: reduce) { .sc-mic::before, .sc-mic::after { animation: none !important; } } /* styles.css covers elements only */
-.is-hearing .sc-status { color: #1D4ED8; }
+.is-hearing .sc-status { color: var(--accent); }
 .is-hearing .sc-status::before { background: #22D3EE; }
 
 /* ---------- Fitting in with the app ---------- */
@@ -280,6 +281,7 @@
   .sc-nudge-close { width: 44px; height: 44px; margin: 0; }
   .sc-tool { width: 44px; height: 44px; }
   .sc-chip, .sc-action { min-height: 40px; }
+  .sc-send { border-radius: 13px; }
   .sc-send, .sc-mic { width: 44px; height: 44px; }
   .sc-input, .sc-skus summary { min-height: 44px; }
   .sc-bar { padding-block: 9px 11px; }

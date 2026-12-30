@@ -73,14 +73,14 @@
     const mid = SPRITE_W / 2;
 
     const tail = c.createLinearGradient(0, 0, 0, SPRITE_H);
-    tail.addColorStop(0, "rgba(37, 99, 235, 1)"); // #2563eb head
-    tail.addColorStop(0.1, "rgba(59, 130, 246, 0.9)"); // #3b82f6
-    tail.addColorStop(0.38, "rgba(96, 165, 250, 0.55)"); // #60a5fa
-    tail.addColorStop(0.72, "rgba(147, 197, 253, 0.2)"); // #93c5fd
-    tail.addColorStop(1, "rgba(147, 197, 253, 0)");
+    tail.addColorStop(0, "rgba(38, 75, 150, 0.9)"); // #264b96 head
+    tail.addColorStop(0.1, "rgba(62, 98, 172, 0.75)"); // #3e62ac
+    tail.addColorStop(0.38, "rgba(112, 143, 201, 0.45)"); // #708fc9
+    tail.addColorStop(0.72, "rgba(165, 184, 219, 0.18)"); // #a5b8db
+    tail.addColorStop(1, "rgba(165, 184, 219, 0)");
 
     // The soft glow follows the core's own fade, so the tail never carries a halo of its own.
-    c.shadowColor = "rgba(37, 99, 235, 0.42)";
+    c.shadowColor = "rgba(38, 75, 150, 0.16)";
     c.shadowBlur = 4 * dpr;
     c.fillStyle = tail;
     c.beginPath();
@@ -93,8 +93,8 @@
 
     // Crisp tip: a small solid cap at the very top.
     c.shadowBlur = 2 * dpr;
-    c.shadowColor = "rgba(37, 99, 235, 0.6)";
-    c.fillStyle = "#2563eb";
+    c.shadowColor = "rgba(38, 75, 150, 0.2)";
+    c.fillStyle = "#264b96";
     c.beginPath();
     c.arc(mid, 1.6, 1.15, 0, Math.PI * 2);
     c.fill();

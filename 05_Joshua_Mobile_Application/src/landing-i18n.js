@@ -22,7 +22,6 @@
       "cta.scanShort": "Scan",
       "cta.tryCamera": "Try Live Camera",
 
-      "hero.badge": "Smart Retail Shelf Intelligence",
       "hero.title": "Audit cereal shelves in seconds.",
       "hero.titleA": "Audit cereal shelves",
       "hero.titleB": "in seconds.",
@@ -175,7 +174,6 @@
       "cta.scanShort": "扫描",
       "cta.tryCamera": "试用实时相机",
 
-      "hero.badge": "AI 智能零售货架巡检",
       "hero.title": "麦片货架智能巡检，数秒完成。",
       "hero.titleA": "麦片货架智能巡检，",
       "hero.titleB": "数秒完成。",

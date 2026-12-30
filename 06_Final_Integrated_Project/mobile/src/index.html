@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>ShelfAI — Retail Shelf Audit</title>
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%232E54C8'/%3E%3Cstop offset='.55' stop-color='%232141A8'/%3E%3Cstop offset='1' stop-color='%2318328A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='.5' y='.5' width='31' height='31' rx='8.5' fill='url(%23g)' stroke='%23142a74'/%3E%3Cpath d='M9 1.6h14' stroke='%23fff' stroke-opacity='.3'/%3E%3Cpath transform='translate(5.5 5.5) scale(.875)' d='M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>
   /* Pick the first view before paint so "/" never flashes the dashboard (app.js route() takes over). */
   document.documentElement.dataset.boot = ["", "#", "#landing"].includes(location.hash) ? "landing" : "app";
@@ -14,25 +14,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400..700&family=Noto+Serif+SC:wght@400;500&display=swap">
 <link rel="stylesheet" href="web/styles.css">
-<link rel="stylesheet" href="web/dashboard-polish.css?v=pie-arcs">
-<link rel="stylesheet" href="web/landing.css?v=shelf-bot-2">
-<link rel="stylesheet" href="web/chatbot.css?v=cards">
-<script src="web/landing-i18n.js?v=shelf-bot" defer></script>
-<script src="web/landing.js?v=how-stages" defer></script>
-<script src="web/string-field.js" defer></script>
-<script src="web/hero-streaks.js?v=hero-streaks-3" defer></script>
+<link rel="stylesheet" href="web/theme.css?v=cobalt">
+<link rel="stylesheet" href="web/dashboard-polish.css?v=cobalt">
+<link rel="stylesheet" href="web/landing.css?v=horizon-3">
+<link rel="stylesheet" href="web/chatbot.css?v=cobalt">
+<script src="web/landing-i18n.js?v=horizon" defer></script>
+<script src="web/landing.js?v=cobalt" defer></script>
+<script src="web/string-field.js?v=hero" defer></script>
 <script src="web/hero-tiles.js?v=hero-tiles-2" defer></script>
 <script src="web/why-marquee.js?v=why-marquee-2" defer></script>
 <script src="web/shelf-bot.js?v=shelf-bot-2" defer></script>
 <script src="web/logic.js" defer></script>
-<script src="web/app.js?v=cards" defer></script>
+<script src="web/app.js?v=cobalt" defer></script>
 <script src="web/chatbot-skus.js?v=cards" defer></script>
 <script src="web/chatbot-knowledge.js?v=cards" defer></script>
 <script src="web/chatbot-actions.js?v=cards" defer></script>
 <script src="web/chatbot-voice.js?v=cards" defer></script>
-<script src="web/chatbot.js?v=cards" defer></script>
+<script src="web/chatbot.js?v=cobalt" defer></script>
 <script src="web/chatbot-nudges.js?v=cards" defer></script>
-<script src="web/motion.bundle.js?v=how-stages" defer></script>
+<script src="web/motion.bundle.js?v=horizon-2" defer></script>
 </head>
 <body>
 <svg hidden xmlns="http://www.w3.org/2000/svg">
@@ -78,7 +78,6 @@
   <symbol id="l-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></symbol>
   <symbol id="l-flashlight" viewBox="0 0 24 24"><path d="M12 13v1"/><path d="M17 2a1 1 0 0 1 1 1v4a3 3 0 0 1-.6 1.8l-.6.8A4 4 0 0 0 16 12v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a4 4 0 0 0-.8-2.4l-.6-.8A3 3 0 0 1 6 7V3a1 1 0 0 1 1-1z"/><path d="M6 6h12"/></symbol>
   <symbol id="l-cpu" viewBox="0 0 24 24"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
-<symbol id="l-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
   <symbol id="l-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
   <symbol id="l-scan-line" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol>
 </svg>
@@ -100,7 +99,7 @@
 
   <!-- Landing (default view). Styles: landing.css. Behaviour: landing.js. Text: landing-i18n.js. -->
   <main id="landing" class="view landing-page" hidden>
-    <header class="lp-header">
+    <header class="lp-header" data-theme="dark">
       <div class="lp-header-inner">
         <a class="lp-logo" href="#landing" data-lp-top data-i18n-aria="nav.homeAria" aria-label="ShelfAI overview">
           <span class="lp-logo-mark" aria-hidden="true"><svg><use href="#i-scan"/></svg></span><span>ShelfAI</span>
@@ -135,16 +134,12 @@
       </div>
     </header>
 
-    <!-- 1. Hero: typed headline and interactive vector shelf demo -->
+    <!-- 1. Hero: typed headline on obsidian, interactive vector shelf demo rising over a lit curve into white -->
     <section class="lp-hero" aria-labelledby="lp-title">
       <!-- Pinned while the demo rises over it: motion-entry.js blurs and fades the copy and its tiles with the scroll. -->
       <div class="lp-hero-pin">
         <div class="lp-frame lp-hero-copy">
           <div class="lp-hero-stack" data-lp-copy>
-            <p class="lp-badge" data-lp-hero>
-              <span class="lp-badge-icon" aria-hidden="true"><svg><use href="#l-sparkles"/></svg></span>
-              <span data-i18n="hero.badge">Smart Retail Shelf Intelligence</span>
-            </p>
             <h1 id="lp-title" class="lp-h1" data-lp-hero>
               <span class="lp-sr" data-i18n="hero.title">Audit cereal shelves in seconds.</span>
               <span class="lp-h1-visual" aria-hidden="true"><span data-i18n="hero.titleA">Audit cereal shelves</span><span class="lp-gap"> </span><span class="lp-type" data-lp-type>in seconds.</span></span>
@@ -154,109 +149,39 @@
               <a class="lp-btn lp-btn-primary lp-btn-lg" href="#home"><span data-i18n="cta.openDashboard">Open Dashboard</span><svg aria-hidden="true"><use href="#l-arrow-right"/></svg></a>
               <a class="lp-btn lp-btn-secondary lp-btn-lg" href="#scan"><svg aria-hidden="true"><use href="#l-camera"/></svg><span data-i18n="cta.tryCamera">Try Live Camera</span></a>
             </div>
-            <!-- Floating product tiles beside the copy (decorative). landing.css places them and runs the idle
-                 float; hero-tiles.js adds the hover wobble and spring repel. -->
+            <!-- Floating icon tiles beside the copy (decorative). landing.css places them and runs the idle float;
+                 hero-tiles.js adds the hover wobble and spring repel. Icons: lucide-react (scan, camera,
+                 shopping-cart), plus a cereal box and a stocked rack drawn on the same grid and stroke. -->
             <div class="lp-hero-tiles" aria-hidden="true">
               <div class="lp-hero-tile" data-lp-tile="cereal" data-side="left" data-band="upper">
                 <div class="lp-hero-tile-face">
-                  <svg viewBox="0 0 48 48" fill="none">
-                    <ellipse cx="23.8" cy="46.4" rx="13.8" ry="1.5" fill="#0F172A" opacity=".08"/>
-                    <g transform="translate(23.7 25) scale(1.1) translate(-23.7 -25)">
-                      <path d="M29.2 10H31.2L36.4 6.6V40L31.2 43.4H29.2Z" fill="#E8960F"/>
-                      <path d="M29.2 10H31.2L36.4 6.6V14L31.2 17.4H29.2Z" fill="#D9493A"/>
-                      <path d="M12.2 10L17.2 6.6H36.4L31.2 10Z" fill="#FF8E7D"/>
-                      <rect x="11" y="10" width="20.2" height="33.4" rx="2" fill="#FFB933"/>
-                      <path d="M11 12A2 2 0 0 1 13 10H29.2A2 2 0 0 1 31.2 12V17.4H11Z" fill="#F25F4C"/>
-                      <rect x="14.6" y="12.5" width="13" height="2.4" rx="1.2" fill="#FFFFFF"/>
-                      <circle cx="21.1" cy="30.4" r="7.6" fill="#FFFFFF"/>
-                      <circle cx="18.5" cy="29.6" r="1.55" fill="#F25F4C"/>
-                      <circle cx="21.1" cy="28.5" r="1.7" fill="#F5A524"/>
-                      <circle cx="23.7" cy="29.6" r="1.55" fill="#60A5FA"/>
-                      <path d="M15.5 31H26.7A5.6 4.6 0 0 1 15.5 31Z" fill="#2347D6"/>
-                    </g>
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4.75 6.75h10.5v15H5.75a1 1 0 0 1-1-1z"/><path d="M4.75 6.75 8.5 2.75H19l-3.75 4"/><path d="M19 2.75v15l-3.75 4"/>
+                    <path d="M4.75 9.75h10.5"/><circle cx="10" cy="15.6" r="2.7"/><path d="M7.3 15.6h5.4"/>
                   </svg>
                 </div>
               </div>
               <div class="lp-hero-tile" data-lp-tile="camera" data-side="left" data-band="lower">
                 <div class="lp-hero-tile-face">
-                  <svg viewBox="0 0 48 48" fill="none">
-                    <defs>
-                      <linearGradient id="hero-tile-camera-lens" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0" stop-color="#6D8BFF"/>
-                        <stop offset="1" stop-color="#1C38B8"/>
-                      </linearGradient>
-                      <linearGradient id="hero-tile-camera-body" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="33.2">
-                        <stop offset="0" stop-color="#334155"/>
-                        <stop offset="1" stop-color="#1E293B"/>
-                      </linearGradient>
-                    </defs>
-                    <g stroke="#2347D6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M7 15V11.5A4.5 4.5 0 0 1 11.5 7H15"/>
-                      <path d="M33 7H36.5A4.5 4.5 0 0 1 41 11.5V15"/>
-                      <path d="M41 33V36.5A4.5 4.5 0 0 1 36.5 41H33"/>
-                      <path d="M15 41H11.5A4.5 4.5 0 0 1 7 36.5V33"/>
-                    </g>
-                    <path d="M18.6 17.8L20.1 15.2A1.8 1.8 0 0 1 21.6 14.4H26.4A1.8 1.8 0 0 1 27.9 15.2L29.4 17.8Z" fill="url(#hero-tile-camera-body)"/>
-                    <rect x="12.8" y="17.4" width="22.4" height="15.8" rx="4" fill="url(#hero-tile-camera-body)"/>
-                    <rect x="15" y="19.1" width="18" height="1" rx=".5" fill="#fff" fill-opacity=".14"/>
-                    <circle cx="24" cy="25.6" r="5.8" fill="#EEF2FF"/>
-                    <circle cx="24" cy="25.6" r="4.3" fill="url(#hero-tile-camera-lens)"/>
-                    <circle cx="24" cy="25.6" r="1.9" fill="#0F1B4D" fill-opacity=".5"/>
-                    <circle cx="22.5" cy="24.1" r="1.1" fill="#fff" fill-opacity=".92"/>
-                    <circle cx="31.4" cy="20.9" r="1.2" fill="#F5A524"/>
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+                    <g transform="translate(12 12) scale(.56) translate(-12 -12)"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></g>
                   </svg>
                 </div>
               </div>
               <div class="lp-hero-tile" data-lp-tile="cart" data-side="right" data-band="upper">
                 <div class="lp-hero-tile-face">
-                  <svg viewBox="0 0 48 48" fill="none">
-                    <ellipse cx="25.5" cy="44.3" rx="14" ry="1.6" fill="#0F172A" opacity=".07"/>
-                    <rect x="15.8" y="9.6" width="7" height="11" rx="1.4" fill="#D64545"/>
-                    <rect x="17.2" y="12.3" width="4.2" height="1.6" rx=".8" fill="#fff" fill-opacity=".9"/>
-                    <rect x="23.4" y="6.4" width="7.6" height="14.2" rx="1.4" fill="#2F6FED"/>
-                    <rect x="25" y="9.3" width="4.4" height="1.6" rx=".8" fill="#fff" fill-opacity=".9"/>
-                    <rect x="31.6" y="11.6" width="6" height="9" rx="2" fill="#F5A524"/>
-                    <rect x="31.1" y="10.4" width="7" height="2.6" rx="1.3" fill="#E08A00"/>
-                    <path d="M10.4 16.5H40.4L37.3 29A2.1 2.1 0 0 1 35.2 30.6H13.9Z" fill="#EEF2FF" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
-                    <path d="M19 17.6V29.6M25 17.6V29.6M31 17.6V29.6M13.4 23.5H37.6" stroke="#A5B4FC" stroke-width="1.3" stroke-linecap="round"/>
-                    <path d="M4.6 10.5H7.4C8.25 10.5 9 11.08 9.2 11.9L14.6 33.2C14.8 34.02 15.55 34.6 16.4 34.6H37.4" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <rect x="2.6" y="8.9" width="5.2" height="3.2" rx="1.6" fill="#2347D6"/>
-                    <circle cx="18.2" cy="39.4" r="2.7" fill="#334155"/>
-                    <circle cx="18.2" cy="39.4" r="1" fill="#fff" fill-opacity=".85"/>
-                    <circle cx="34" cy="39.4" r="2.7" fill="#334155"/>
-                    <circle cx="34" cy="39.4" r="1" fill="#fff" fill-opacity=".85"/>
+                  <svg viewBox="0 0 24 24">
+                    <path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/>
+                    <path class="lp-tile-fine" d="M9.6 5.6v7.8M13.4 5.6v7.8M17.2 5.6v7.8M5.9 9.5h15"/>
                   </svg>
                 </div>
               </div>
               <div class="lp-hero-tile" data-lp-tile="shelf" data-side="right" data-band="lower">
                 <div class="lp-hero-tile-face">
-                  <svg viewBox="0 0 48 48" fill="none">
-                    <rect x="5.2" y="5" width="2" height="38" rx="1" fill="#94A3B8"/>
-                    <rect x="40.8" y="5" width="2" height="38" rx="1" fill="#94A3B8"/>
-                    <rect x="9" y="9" width="8" height="12" rx="1.3" fill="#2F6FED"/>
-                    <rect x="20" y="13" width="8" height="8" rx="1.3" fill="#F5A524"/>
-                    <rect x="31" y="7.4" width="8" height="13.6" rx="1.3" fill="#F25F4C"/>
-                    <rect x="9" y="29" width="8" height="10.4" rx="1.3" fill="#F25F4C"/>
-                    <rect x="20" y="26.2" width="8" height="13.2" rx="1.3" fill="#2347D6"/>
-                    <rect x="31" y="30.6" width="8" height="8.8" rx="1.3" fill="#F5A524"/>
-                    <g fill="#FFFFFF" fill-opacity=".9">
-                      <rect x="10.4" y="11.6" width="5.2" height="2" rx="1"/>
-                      <rect x="21.4" y="15.4" width="5.2" height="2" rx="1"/>
-                      <rect x="32.4" y="10" width="5.2" height="2" rx="1"/>
-                      <rect x="10.4" y="31.6" width="5.2" height="2" rx="1"/>
-                      <rect x="21.4" y="28.8" width="5.2" height="2" rx="1"/>
-                      <rect x="32.4" y="33" width="5.2" height="2" rx="1"/>
-                    </g>
-                    <rect x="4" y="21" width="40" height="3.2" rx="1.2" fill="#334155"/>
-                    <rect x="4" y="39.4" width="40" height="3.2" rx="1.2" fill="#334155"/>
-                    <g fill="#FFFFFF" fill-opacity=".85">
-                      <rect x="11" y="22" width="4" height="1.2" rx=".6"/>
-                      <rect x="22" y="22" width="4" height="1.2" rx=".6"/>
-                      <rect x="33" y="22" width="4" height="1.2" rx=".6"/>
-                      <rect x="11" y="40.4" width="4" height="1.2" rx=".6"/>
-                      <rect x="22" y="40.4" width="4" height="1.2" rx=".6"/>
-                      <rect x="33" y="40.4" width="4" height="1.2" rx=".6"/>
-                    </g>
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3 3v18"/><path d="M21 3v18"/><path d="M3 11.5h18"/><path d="M3 20h18"/>
+                    <path d="M6.5 11.5V6h3.6v5.5"/><path d="M13.9 11.5v-4h3.6v4"/><path d="M6.5 20v-4h3.6v4"/><path d="M13.9 20v-5.2h3.6V20"/>
                   </svg>
                 </div>
               </div>
@@ -266,7 +191,40 @@
       </div>
 
       <div class="lp-demo-band">
-        <canvas class="lp-streaks" aria-hidden="true"></canvas>
+        <!-- Backdrop: obsidian above one curve (#lp-rim), white below it, and the light along it. The dark half lies under
+             the headline and the white half over it, so the white rises across the headline as the page scrolls. -->
+        <div class="lp-sky" aria-hidden="true" data-string-field="hero">
+          <svg class="lp-sky-lines" viewBox="-200 0 1600 1000" preserveAspectRatio="none">
+            <path d="M71.5 0V545q0 227.5 -127 455M159.5 0V545q0 227.5 -100.2 455M247.5 0V545q0 227.5 -75 455M335.5 0V545q0 227.5 -51.6 455M423.5 0V545q0 227.5 -30.5 455M511.5 0V545q0 227.5 -12.4 455M599.5 0V1000M687.5 0V545q0 227.5 12.4 455M775.5 0V545q0 227.5 30.5 455M863.5 0V545q0 227.5 51.6 455M951.5 0V545q0 227.5 75 455M1039.5 0V545q0 227.5 100.2 455M1127.5 0V545q0 227.5 127 455"/>
+            <path class="lp-sky-lines-mid" d="M27.5 0V545q0 227.5 -141 455M115.5 0V545q0 227.5 -113.4 455M203.5 0V545q0 227.5 -87.4 455M291.5 0V545q0 227.5 -63 455M379.5 0V545q0 227.5 -40.7 455M467.5 0V545q0 227.5 -21 455M555.5 0V545q0 227.5 -5 455M643.5 0V545q0 227.5 5 455M731.5 0V545q0 227.5 21 455M819.5 0V545q0 227.5 40.7 455M907.5 0V545q0 227.5 63 455M995.5 0V545q0 227.5 87.4 455M1083.5 0V545q0 227.5 113.4 455M1171.5 0V545q0 227.5 141 455"/>
+            <path class="lp-sky-lines-fine" d="M5.5 0V545q0 227.5 -148.1 455M49.5 0V545q0 227.5 -134 455M93.5 0V545q0 227.5 -120.2 455M137.5 0V545q0 227.5 -106.8 455M181.5 0V545q0 227.5 -93.8 455M225.5 0V545q0 227.5 -81.1 455M269.5 0V545q0 227.5 -69 455M313.5 0V545q0 227.5 -57.2 455M357.5 0V545q0 227.5 -46.1 455M401.5 0V545q0 227.5 -35.5 455M445.5 0V545q0 227.5 -25.6 455M489.5 0V545q0 227.5 -16.5 455M533.5 0V545q0 227.5 -8.5 455M577.5 0V545q0 227.5 -2 455M621.5 0V545q0 227.5 2 455M665.5 0V545q0 227.5 8.5 455M709.5 0V545q0 227.5 16.5 455M753.5 0V545q0 227.5 25.6 455M797.5 0V545q0 227.5 35.5 455M841.5 0V545q0 227.5 46.1 455M885.5 0V545q0 227.5 57.2 455M929.5 0V545q0 227.5 69 455M973.5 0V545q0 227.5 81.1 455M1017.5 0V545q0 227.5 93.8 455M1061.5 0V545q0 227.5 106.8 455M1105.5 0V545q0 227.5 120.2 455M1149.5 0V545q0 227.5 134 455M1193.5 0V545q0 227.5 148.1 455"/>
+          </svg>
+          <div class="lp-lens lp-rim"><div>
+            <div class="lp-rim-breath">
+              <svg class="lp-rim-bloom" viewBox="0 0 1000 100" preserveAspectRatio="none">
+                <defs>
+                  <path id="lp-rim" d="M-200-96Q500 296 1200-96" vector-effect="non-scaling-stroke"/>
+                  <clipPath id="lp-rim-below" clipPathUnits="objectBoundingBox"><path d="M-.2 4V-.96Q.5 2.96 1.2-.96V4z"/></clipPath>
+                </defs>
+                <use href="#lp-rim"/>
+              </svg>
+            </div>
+            <svg class="lp-rim-glow" viewBox="0 0 1000 100" preserveAspectRatio="none"><use href="#lp-rim"/></svg>
+          </div></div>
+        </div>
+        <div class="lp-sky lp-sky-ground" aria-hidden="true">
+          <svg class="lp-rim-ground" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M-200 400V-96Q500 296 1200-96V400z"/></svg>
+          <div class="lp-lens lp-rim"><div>
+            <svg class="lp-rim-wash" viewBox="0 0 1000 100" preserveAspectRatio="none"><use href="#lp-rim"/><use href="#lp-rim"/></svg>
+            <svg class="lp-rim-halo" viewBox="0 0 1000 100" preserveAspectRatio="none"><use href="#lp-rim"/></svg>
+            <svg class="lp-rim-core" viewBox="0 0 1000 100" preserveAspectRatio="none"><use href="#lp-rim"/></svg>
+          </div></div>
+          <!-- The travelling light: a brighter copy of the same curve, seen through a window that glides along it. -->
+          <div class="lp-lens lp-glint"><div>
+            <svg class="lp-glint-glow" viewBox="0 0 1000 100" preserveAspectRatio="none"><use href="#lp-rim"/><use href="#lp-rim"/></svg>
+            <svg class="lp-glint-core" viewBox="0 0 1000 100" preserveAspectRatio="none"><use href="#lp-rim"/></svg>
+          </div></div>
+        </div>
         <div class="lp-frame lp-demo-frame">
           <div class="lp-demo" data-i18n-aria="demo.aria" aria-label="Interactive detection demo" role="region">
             <!-- Scaled by the scroll. The window inside keeps its own entrance animation. -->
@@ -275,7 +233,7 @@
                 <div class="lp-window-bar">
                   <span class="lp-traffic" aria-hidden="true"><i></i><i></i><i></i></span>
                   <span class="lp-window-title"><svg aria-hidden="true"><use href="#l-store"/></svg><span data-i18n="demo.aisle">Aisle 4: Breakfast Cereals</span></span>
-                  <a class="lp-btn lp-btn-primary lp-btn-sm lp-scan-cta" href="#home"><span data-i18n="demo.scanCta">Scan a Shelf</span><svg aria-hidden="true"><use href="#l-arrow-right"/></svg></a>
+                  <a class="lp-btn lp-btn-secondary lp-btn-sm lp-scan-cta" href="#home"><span data-i18n="demo.scanCta">Scan a Shelf</span><svg aria-hidden="true"><use href="#l-arrow-right"/></svg></a>
                 </div>
                 <div class="lp-demo-toolbar">
                   <div class="lp-chips" role="group" data-i18n-aria="demo.filterAria" aria-label="Filter boxes by brand">
@@ -607,11 +565,11 @@
                 <stop offset=".27" stop-color="#FFA43A"/>
                 <stop offset=".42" stop-color="#FFD98C"/>
                 <stop offset=".5" stop-color="#FFF6E3"/>
-                <stop offset=".6" stop-color="#9FE8FF"/>
-                <stop offset=".72" stop-color="#38BDF8"/>
-                <stop offset=".84" stop-color="#3D6BFF"/>
-                <stop offset=".92" stop-color="#2347D6"/>
-                <stop offset="1" stop-color="#2347D6" stop-opacity="0"/>
+                <stop offset=".6" stop-color="#D3E0F2"/>
+                <stop offset=".72" stop-color="#7FA6DA"/>
+                <stop offset=".84" stop-color="#3E62B8"/>
+                <stop offset=".92" stop-color="#2141A8"/>
+                <stop offset="1" stop-color="#2141A8" stop-opacity="0"/>
               </linearGradient>
               <linearGradient id="lp-arc-planet" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#141A2A"/>
@@ -620,7 +578,7 @@
               </linearGradient>
               <radialGradient id="lp-arc-bloom-warm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFB45C" stop-opacity=".55"/><stop offset="1" stop-color="#FFB45C" stop-opacity="0"/></radialGradient>
               <radialGradient id="lp-arc-bloom-core" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF1D6" stop-opacity=".5"/><stop offset="1" stop-color="#FFF1D6" stop-opacity="0"/></radialGradient>
-              <radialGradient id="lp-arc-bloom-cool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3D7BFF" stop-opacity=".6"/><stop offset="1" stop-color="#3D7BFF" stop-opacity="0"/></radialGradient>
+              <radialGradient id="lp-arc-bloom-cool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4A6DB8" stop-opacity=".6"/><stop offset="1" stop-color="#4A6DB8" stop-opacity="0"/></radialGradient>
               <linearGradient id="lp-arc-reveal-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
               <filter id="lp-arc-blur-xl" filterUnits="userSpaceOnUse" x="-300" y="-300" width="2200" height="1100"><feGaussianBlur stdDeviation="34"/></filter>
               <filter id="lp-arc-blur-md" filterUnits="userSpaceOnUse" x="-300" y="-300" width="2200" height="1100"><feGaussianBlur stdDeviation="9"/></filter>
@@ -695,7 +653,7 @@
         <h2 id="lp-final-title" class="lp-final-title" data-i18n="final.title">Audit your next cereal aisle in seconds.</h2>
         <p class="lp-final-sub" data-i18n="final.sub">Open the dashboard on a phone or laptop. The FastAPI server does the rest.</p>
         <div class="lp-cta-row">
-          <a class="lp-btn lp-btn-light lp-btn-lg" href="#home" data-calm><span data-i18n="cta.openDashboard">Open Dashboard</span><svg aria-hidden="true"><use href="#l-arrow-right"/></svg></a>
+          <a class="lp-btn lp-btn-primary lp-btn-lg" href="#home" data-calm><span data-i18n="cta.openDashboard">Open Dashboard</span><svg aria-hidden="true"><use href="#l-arrow-right"/></svg></a>
           <a class="lp-btn lp-btn-ghost-dark lp-btn-lg" href="#scan" data-calm><svg aria-hidden="true"><use href="#l-camera"/></svg><span data-i18n="cta.startScanning">Start Scanning</span></a>
         </div>
       </div>

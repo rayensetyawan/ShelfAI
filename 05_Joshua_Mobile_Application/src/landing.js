@@ -672,8 +672,8 @@
         node.textContent = text;
         if (animate) {
           play(node, [
-            { opacity: 0.25, transform: `translateY(${3 * A}px)`, backgroundColor: "rgba(169, 187, 255, 0.35)" },
-            { opacity: 1, transform: "translateY(0)", backgroundColor: "rgba(169, 187, 255, 0)" },
+            { opacity: 0.25, transform: `translateY(${3 * A}px)`, backgroundColor: "rgba(174, 187, 214, 0.35)" },
+            { opacity: 1, transform: "translateY(0)", backgroundColor: "rgba(174, 187, 214, 0)" },
           ], { duration: ms(560), delay: ms(i * 35), easing: EASE, fill: "backwards" });
         }
       });

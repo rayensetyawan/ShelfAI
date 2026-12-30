@@ -203,11 +203,11 @@
     return node;
   }
 
-  /** A button inside an answer: a place to go, a question, or a command. */
-  function action(item, lang) {
+  /** A button inside an answer: a place to go, a question, or a command. A place that comes first is the main one. */
+  function action(item, lang, first) {
     const command = typeof item === "object";
     const place = TEXT[lang].go[item];
-    const node = button("sc-action", command ? copilot.label(item, lang) : place || brain.CHIPS[item][lang]);
+    const node = button(`sc-action${place && first ? " is-primary" : ""}`, command ? copilot.label(item, lang) : place || brain.CHIPS[item][lang]);
     node.addEventListener("click", () => {
       if (command && item.now) {
         add({ from: "bot", reply: { id: "printing" } });
@@ -376,7 +376,7 @@
     // The chat covers the whole page on a phone, and the chart's card on a desktop: offer a way to see what changed.
     const covered = narrow.matches ? ["chart", "filter", "threshold"] : ["chart"];
     const actions = message.reply?.ok && covered.includes(message.reply.id) ? ["result", ...answer.actions] : answer.actions;
-    if (actions.length) bubble.append(make("div", "sc-actions", ...actions.map((item) => action(item, lang))));
+    if (actions.length) bubble.append(make("div", "sc-actions", ...actions.map((item, i) => action(item, lang, i === 0))));
     const group = make("div", "sc-group", bubble);
     if (answer.chips.length) group.append(make("div", "sc-chips", ...answer.chips.map((item) => chip(item, lang))));
     return group;

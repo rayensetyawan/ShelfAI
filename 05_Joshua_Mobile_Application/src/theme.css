@@ -1,0 +1,81 @@
+/*
+ * ShelfAI design tokens and the cobalt surface: the one place the landing page (landing.css), the app
+ * (styles.css + dashboard-polish.css) and the assistant (chatbot.css) take their colours from.
+ * Loaded right after styles.css, so --primary and the border colours set here replace the ones there.
+ *
+ * Data and status colours are not here on purpose: brand colours live in app.js, Pass / Needs review in styles.css.
+ * Shape rule: landing buttons are pills; app buttons and inputs 10px, cards 12px; status chips are pills.
+ */
+:root {
+  /* Cobalt surface: logo and the one main action of a view */
+  --cobalt-fill: linear-gradient(180deg, #2E54C8 0%, #2141A8 55%, #18328A 100%);
+  --cobalt-border: rgba(15, 30, 84, 0.32);
+  --cobalt-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(10, 22, 66, 0.26);
+  --cobalt-shadow: 0 1px 2px rgba(15, 23, 42, 0.14), 0 6px 14px -3px rgba(15, 23, 42, 0.18);
+  --cobalt-shadow-tight: 0 1px 2px rgba(15, 23, 42, 0.16), 0 2px 5px -1px rgba(15, 23, 42, 0.16);
+  --cobalt-press: inset 0 2px 5px rgba(10, 22, 66, 0.42), 0 1px 1px rgba(15, 23, 42, 0.12);
+
+  /* Accent: links, highlights, active marks and focus rings; the solid one goes under white text */
+  --accent: #264B96;
+  --accent-solid: #2141A8;
+  --accent-soft: rgba(38, 75, 150, 0.08);
+  --accent-ring: rgba(38, 75, 150, 0.16);
+
+  /* Quiet controls and cards */
+  --control-border: #D8DEE9;
+  --control-border-hover: #B8C2D1;
+  --control-text: #1E293B;
+  --control-hover: #F8FAFC;
+  --control-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --line: #E2E8F0;
+  --ink: #111827;
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.16);
+
+  /* Names styles.css already uses */
+  --primary: var(--accent);
+  --border: var(--line);
+  --border-strong: #CBD5E1;
+}
+
+/* ---------- Cobalt surface ---------- */
+.logo-mark, .lp-logo-mark,
+.btn.primary, .capture .btn.primary, .lp-btn.lp-btn-primary, .shutter, .sc-send, .sc-action.is-primary,
+#analysis:has(> #result:not([hidden])) .head-actions .btn {
+  border: 1px solid var(--cobalt-border);
+  background: var(--cobalt-fill) border-box;
+  box-shadow: var(--cobalt-bevel), var(--cobalt-shadow);
+  color: #fff;
+}
+.logo-mark, .lp-logo-mark, .sc-send { box-shadow: var(--cobalt-bevel), var(--cobalt-shadow-tight); }
+.logo-mark svg, .lp-logo-mark svg { stroke-width: 2.1; }
+.btn.primary, .lp-btn.lp-btn-primary, .sc-action.is-primary,
+#analysis:has(> #result:not([hidden])) .head-actions .btn { font-weight: 500; }
+
+.btn.primary:hover:not(:disabled), .capture .btn.primary:hover:not(:disabled), .lp-btn.lp-btn-primary:hover,
+.shutter:hover, .sc-send:hover, .sc-action.is-primary:hover,
+#analysis:has(> #result:not([hidden])) .head-actions .btn:hover {
+  border-color: var(--cobalt-border);
+  background: var(--cobalt-fill) border-box;
+  box-shadow: var(--cobalt-bevel), var(--cobalt-shadow);
+  filter: brightness(1.06);
+  transform: none;
+}
+.sc-send:hover { box-shadow: var(--cobalt-bevel), var(--cobalt-shadow-tight); }
+.btn.primary:active:not(:disabled), .capture .btn.primary:active:not(:disabled), .lp-btn.lp-btn-primary:active,
+.shutter:active, .sc-send:active, .sc-action.is-primary:active,
+#analysis:has(> #result:not([hidden])) .head-actions .btn:active {
+  box-shadow: var(--cobalt-press);
+  filter: none;
+  transform: translateY(1px) scale(0.985);
+}
+
+/* A soft white ripple while a landing button is pressed. */
+.lp-btn.lp-btn-primary { position: relative; overflow: hidden; }
+.lp-btn.lp-btn-primary::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle closest-side, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0)) center / 100% 300% no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lp-btn.lp-btn-primary:active::after { animation: cobalt-ripple .5s ease-out; }
+}
+@keyframes cobalt-ripple { from { opacity: 1; transform: scale(0.2); } to { opacity: 0; transform: scale(1.5); } }

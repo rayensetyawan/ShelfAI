@@ -1,9 +1,11 @@
 /*
  * ShelfAI landing page. Every rule is scoped to #landing / .landing-page so the dashboard
  * (styles.css + dashboard-polish.css) is unaffected. Layout rhythm is Attio-inspired:
- * 1px guide rails, layered product windows, alternating light and dark bands joined by sticky
- * curtains, a scroll-lit editorial quote and a luminous horizon arc.
- * Shape rule: buttons 10px, segmented controls 8px, chips and badges pill, windows and cards 14px,
+ * 1px guide rails, layered product windows, a dark hero that opens into white along a lit curve,
+ * alternating light and dark bands joined by sticky curtains, a scroll-lit editorial quote and a
+ * luminous horizon arc.
+ * Colours and the primary button come from theme.css.
+ * Shape rule: buttons pill, segmented controls 8px, chips and badges pill, windows and cards 14px,
  * marquee tiles 22px.
  * Z-index scale inside #landing: content blocks 1-9 (set by motion-entry.js), header 20.
  */
@@ -14,29 +16,46 @@ html[data-boot="landing"] main.view:not(#landing) { display: none !important; }
 html[data-boot="landing"] .topbar,
 body[data-view="landing"] .topbar { display: none !important; }
 
+/* ---------- Stand-in for Inter ----------
+ * Until the web font has loaded, text is set in a system font (Arial, or Roboto on Android) scaled to the widths and
+ * height of Inter. Lines then break the same way before and after, so nothing on the page moves. */
+@font-face {
+  font-family: "Inter Stand-in"; font-weight: 400 500; src: local("Arial"), local("ArialMT"), local("Roboto");
+  size-adjust: 106%; ascent-override: 91.4%; descent-override: 22.8%; line-gap-override: 0%; unicode-range: U+20-7E;
+}
+@font-face {
+  font-family: "Inter Stand-in"; font-weight: 600 700; src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 95%; ascent-override: 102%; descent-override: 25.4%; line-gap-override: 0%; unicode-range: U+20-7E;
+}
+@font-face {
+  font-family: "Inter Stand-in"; font-weight: 600 700; src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 102%; ascent-override: 95%; descent-override: 23.6%; line-gap-override: 0%; unicode-range: U+20-7E;
+}
+
 /* ---------- Tokens ---------- */
 .landing-page {
   --lp-bg: #FFFFFF;
   --lp-bg-subtle: #F8FAFC;
   --lp-surface: #FFFFFF;
-  --lp-border: #E2E8F0;
+  --lp-border: var(--line);
   --lp-rail: rgba(15, 23, 42, 0.08);
   --lp-text: #0F172A;
   --lp-text-muted: #475569;
   --lp-text-soft: #64748B;
   --lp-text-faint: #94A3B8;
   --lp-text-quiet: #6B7689;
-  --lp-primary: #2347D6;
-  --lp-primary-hover: #1D4ED8;
-  --lp-primary-soft: rgba(35, 71, 214, 0.08);
+  --lp-primary: var(--accent);
+  --lp-primary-soft: var(--accent-soft);
   --lp-dark-bg: #0B0D12;
-  --lp-dark-surface: #12151D;
+  --lp-dark-surface: #13161F;
+  --lp-dark-control: #13161E;
   --lp-dark-border: rgba(255, 255, 255, 0.09);
   --lp-dark-rail: rgba(255, 255, 255, 0.08);
   --lp-dark-text: #F8FAFC;
   --lp-dark-muted: #94A3B8;
+  --lp-dark-accent: #6B8FD4;
   --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --lp-font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --lp-font-sans: "Inter", "Inter Stand-in", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --lp-font-serif: "Instrument Serif", "Noto Serif SC", Georgia, serif;
   --lp-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --lp-gutter: 48px;
@@ -70,7 +89,7 @@ body[data-view="landing"] .topbar { display: none !important; }
 .landing-page :where(ul) { list-style: none; }
 .landing-page :where(svg) { width: 18px; height: 18px; stroke-width: 1.75; }
 .landing-page :focus-visible { outline: 2px solid var(--lp-primary); outline-offset: 2px; border-radius: 6px; }
-.landing-page .lp-dark :focus-visible, .landing-page .lp-window-dark :focus-visible, .lp-header[data-theme="dark"] :focus-visible { outline-color: #8FA8FF; }
+.landing-page .lp-dark :focus-visible, .landing-page .lp-hero-copy :focus-visible, .landing-page .lp-window-dark :focus-visible, .lp-header[data-theme="dark"] :focus-visible { outline-color: #9DB0D6; }
 .landing-page h2[tabindex="-1"]:focus { outline: none; }
 .lp-num { font-variant-numeric: tabular-nums; }
 .lp-sr {
@@ -94,29 +113,18 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   height: 36px; padding: 0 14px;
-  border: 1px solid transparent; border-radius: 10px;
-  font: 600 14px/1 var(--lp-font-sans); white-space: nowrap; cursor: pointer;
-  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease, color .18s ease;
+  border: 1px solid transparent; border-radius: 999px;
+  font: 500 14px/1 var(--lp-font-sans); white-space: nowrap; cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease, color .18s ease, filter .18s ease;
 }
 .lp-btn svg { width: 16px; height: 16px; stroke-width: 2; }
-.lp-btn:active { transform: translateY(1px) scale(0.98); }
-.lp-btn-primary {
-  background: var(--lp-primary); color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(35, 71, 214, 0.28);
-}
-.lp-btn-primary:hover { background: var(--lp-primary-hover); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 16px -4px rgba(35, 71, 214, 0.45); }
-.lp-btn-secondary { background: #fff; color: var(--lp-text); border-color: var(--lp-border); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); }
-.lp-btn-secondary:hover { background: var(--lp-bg-subtle); border-color: #CBD5E1; }
-.lp-btn-lg { height: 44px; padding: 0 18px; font-size: 15px; }
-.lp-btn-sm { height: 30px; padding: 0 10px; font-size: 13px; border-radius: 8px; }
-.lp-btn-light { background: #F8FAFC; color: #0B0D12; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset; }
-.lp-btn-light:hover { background: #fff; box-shadow: 0 8px 24px -8px rgba(143, 168, 255, 0.45); }
+.lp-btn:active { transform: translateY(1px) scale(0.985); }
+.lp-btn-secondary { background: #fff; color: var(--control-text); border-color: var(--control-border); box-shadow: var(--control-shadow); }
+.lp-btn-secondary:hover { background: var(--control-hover); border-color: var(--control-border-hover); }
+.lp-btn-lg { height: 46px; padding: 0 22px; font-size: 15px; }
+.lp-btn-sm { height: 30px; padding: 0 12px; font-size: 13px; }
 .lp-btn-ghost-dark { background: rgba(255, 255, 255, 0.04); color: var(--lp-dark-text); border-color: rgba(255, 255, 255, 0.16); }
 .lp-btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.28); }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .lp-btn-primary:hover, .lp-btn-light:hover { transform: translateY(-1px); }
-}
-
 /* ---------- Header: light glass, cross-fading to dark glass over dark bands ---------- */
 .lp-header {
   position: sticky; top: 0; z-index: 20;
@@ -133,8 +141,8 @@ body[data-view="landing"] .topbar { display: none !important; }
   max-width: 1200px; height: 64px; margin-inline: auto; padding-inline: 24px;
 }
 .lp-logo { display: inline-flex; align-items: center; gap: 10px; font: 700 17px/1 var(--lp-font-sans); letter-spacing: -0.02em; color: inherit; transition: color .35s ease; }
-.lp-logo-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--lp-primary); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2); }
-.lp-logo-mark svg { width: 16px; height: 16px; stroke-width: 2; }
+.lp-logo-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; }
+.lp-logo-mark svg { width: 16px; height: 16px; }
 .lp-logo-dark { color: var(--lp-dark-text); }
 .lp-links { display: flex; justify-content: center; gap: 2px; }
 .lp-links a, .lp-menu > a {
@@ -179,45 +187,45 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-header[data-theme="dark"] .lp-menu-btn { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); color: #fff; }
 .lp-header[data-theme="dark"] .lp-menu { background: rgba(11, 13, 18, 0.96); border-top-color: rgba(255, 255, 255, 0.08); }
 
-/* ---------- 1. Hero ---------- */
+/* ---------- 1. Hero: obsidian down to a lit curve behind the demo card, white below it ---------- */
 .lp-hero { background: var(--lp-bg); }
-.lp-hero-copy { padding: 72px var(--lp-gutter) 52px; }
+.lp-hero .lp-frame { border-color: transparent; } /* the pinstripes stand in for the guide rails here */
+.lp-hero-copy { z-index: 1; padding: clamp(84px, 16vh, 126px) var(--lp-gutter) 52px; }
 .lp-hero-stack { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; transform-origin: 50% 20%; }
-.lp-badge {
-  display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px 0 4px;
-  border: 1px solid var(--lp-border); border-radius: 999px; background: #fff;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 16px -10px rgba(35, 71, 214, 0.25);
-  font-size: 13.5px; font-weight: 600; line-height: 1; color: var(--lp-text);
-}
-.lp-badge-icon { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--lp-primary-soft); color: var(--lp-primary); }
-.lp-badge-icon svg { width: 15px; height: 15px; stroke-width: 2; }
 .lp-h1 {
-  max-width: 15ch;
+  max-width: 9.756em; /* 15 digits of Inter; the ch unit would change with the font while the page loads */
   font-size: clamp(2.5rem, 5.2vw, 4.25rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.035em;
-  color: var(--lp-text); text-wrap: balance;
+  color: #FFFFFF; text-wrap: balance;
 }
-.lp-type { color: var(--lp-primary); }
+.lp-type { color: var(--lp-dark-accent); white-space: nowrap; } /* in one piece, or it changes lines while it is typed */
 .lp-caret { position: relative; }
 .lp-caret::after {
   content: ""; position: absolute; left: 0.04em; top: 0.08em; bottom: 0.02em;
-  width: max(3px, 0.065em); border-radius: 2px; background: var(--lp-primary);
+  width: max(3px, 0.065em); border-radius: 2px; background: var(--lp-dark-accent);
   animation: lp-blink 1.05s steps(1, end) infinite;
 }
 .lp-caret.is-typing::after { animation: none; }
 @keyframes lp-blink { 50% { opacity: 0; } }
-.lp-lead { max-width: 58ch; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.6; color: var(--lp-text-muted); text-wrap: pretty; }
+.lp-lead { max-width: 36.48em; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.6; color: var(--lp-dark-muted); text-wrap: pretty; }
 .lp-cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
 .landing-page[data-lang="zh"] .lp-h1 { max-width: 13em; letter-spacing: -0.01em; line-height: 1.18; }
 .landing-page[data-lang="zh"] .lp-gap { display: none; }
 /* Chinese headline: the typed clause always starts its own line instead of balance splitting a word. */
 .landing-page[data-lang="zh"] .lp-type { display: block; }
 .landing-page[data-lang="zh"] .lp-lead { max-width: 36em; }
+/* Try Live Camera: the dark navbar's outlined pill, solid so that the pinstripes stop at its edge. */
+.lp-hero-copy .lp-btn-secondary { background: var(--lp-dark-control); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05); }
+.lp-hero-copy .lp-btn-secondary:hover {
+  background: color-mix(in srgb, #FFFFFF 6%, var(--lp-dark-control)); border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 10px 20px -10px rgba(0, 0, 0, 0.7); transform: translateY(-1px);
+}
+.lp-hero-copy .lp-btn-secondary:active { transform: translateY(1px) scale(0.985); }
 
-/* Floating product tiles (markup at the end of .lp-hero-stack; hero-tiles.js adds the hover response).
+/* Floating icon tiles (markup at the end of .lp-hero-stack; hero-tiles.js adds the hover response).
    The layer lives inside the copy stack, so the tiles blur and fade back with the headline as the page
-   scrolls. z-index -1 puts them under the copy, and the copy's own layer (z-index 1, below) keeps
-   them over the light streaks. The layer spans the frame from rail to rail and the stack from the top of
-   the badge to the bottom of the buttons. Per tile: --tile-x is the centre measured in from the tile's
+   scrolls. z-index -1 puts them under the copy, and the copy's own layer (z-index 1, above) keeps
+   them over the backdrop. The layer spans the frame from edge to edge and the stack from the top of
+   the headline to the bottom of the buttons. Per tile: --tile-x is the centre measured in from the tile's
    own rail, --tile-y the centre measured down from the stack top (upper tiles) or up from the stack
    bottom (lower tiles), --tile-s the size and --tile-r the resting tilt. --lp-tile-t runs from 0px at a
    900px viewport (888px between the rails) to 1px at 1200px and wider, so each value reads "size at
@@ -242,34 +250,32 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-hero-tile[data-side="right"] { right: calc(var(--tile-x) - var(--tile-s) / 2); }
 .lp-hero-tile[data-band="upper"] { top: calc(var(--tile-y) - var(--tile-s) / 2); }
 .lp-hero-tile[data-band="lower"] { bottom: calc(var(--tile-y) - var(--tile-s) / 2); }
-/* Cereal beside the start of the headline, camera low on the left, cart high on the right near the
-   badge, shelf beside the Try Live Camera button. */
-.lp-hero-tile[data-lp-tile="cereal"] { --tile-s: calc(56px + 14 * var(--lp-tile-t)); --tile-x: calc(104px + 92 * var(--lp-tile-t)); --tile-y: calc(80px + 8 * var(--lp-tile-t)); --tile-r: -6deg; --tile-bob: 6.2s; --tile-sway: 8.4s; --tile-lag: -1.2s; --tile-in: 0.5s; }
+/* Cereal beside the start of the headline, camera low on the left, cart high on the right above the
+   headline, shelf beside the Try Live Camera button. */
+.lp-hero-tile[data-lp-tile="cereal"] { --tile-s: calc(56px + 14 * var(--lp-tile-t)); --tile-x: calc(104px + 92 * var(--lp-tile-t)); --tile-y: calc(26px + 8 * var(--lp-tile-t)); --tile-r: -6deg; --tile-bob: 6.2s; --tile-sway: 8.4s; --tile-lag: -1.2s; --tile-in: 0.5s; }
 .lp-hero-tile[data-lp-tile="camera"] { --tile-s: calc(52.8px + 13.2 * var(--lp-tile-t)); --tile-x: calc(60px + 88 * var(--lp-tile-t)); --tile-y: calc(64px + 8 * var(--lp-tile-t)); --tile-r: 5deg; --tile-bob: 7s; --tile-sway: 9.6s; --tile-lag: -3.4s; --tile-in: 0.62s; }
-.lp-hero-tile[data-lp-tile="cart"] { --tile-s: calc(56px + 14 * var(--lp-tile-t)); --tile-x: calc(62px + 92 * var(--lp-tile-t)); --tile-y: 32px; --tile-r: 7deg; --tile-bob: 5.6s; --tile-sway: 7.8s; --tile-lag: -2.3s; --tile-in: 0.56s; }
+.lp-hero-tile[data-lp-tile="cart"] { --tile-s: calc(56px + 14 * var(--lp-tile-t)); --tile-x: calc(62px + 92 * var(--lp-tile-t)); --tile-y: -22px; --tile-r: 7deg; --tile-bob: 5.6s; --tile-sway: 7.8s; --tile-lag: -2.3s; --tile-in: 0.56s; }
 .lp-hero-tile[data-lp-tile="shelf"] { --tile-s: calc(54.4px + 13.6 * var(--lp-tile-t)); --tile-x: calc(70px + 108 * var(--lp-tile-t)); --tile-y: 38px; --tile-r: -5deg; --tile-bob: 6.6s; --tile-sway: 9s; --tile-lag: -4.6s; --tile-in: 0.68s; }
 .lp-hero-tile-face {
   position: relative; display: grid; place-items: center; width: 100%; height: 100%;
-  border: 1px solid var(--lp-border); border-radius: calc(var(--tile-s) * 0.29);
-  background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FE 100%);
+  border: 1px solid rgba(255, 255, 255, 0.10); border-radius: calc(var(--tile-s) * 0.29);
+  background: var(--lp-dark-surface);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(15, 23, 42, 0.03),
-    0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 14px -6px rgba(35, 71, 214, 0.2), 0 18px 32px -16px rgba(15, 23, 42, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 18px -8px rgba(0, 0, 0, 0.55), 0 22px 36px -18px rgba(0, 0, 0, 0.6);
   transform: rotate(var(--tile-r));
 }
-/* Hover (is-hot from hero-tiles.js): a deeper blue-tinted shadow fades in under the lifted tile. */
+/* Hover (is-hot from hero-tiles.js): a deeper shadow fades in under the lifted tile. */
 .lp-hero-tile-face::after {
   content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
-  box-shadow: 0 12px 24px -10px rgba(35, 71, 214, 0.32), 0 26px 46px -18px rgba(15, 23, 42, 0.3);
+  box-shadow: 0 14px 26px -10px rgba(0, 0, 0, 0.6), 0 30px 50px -18px rgba(0, 0, 0, 0.65);
   opacity: 0; transition: opacity 0.3s var(--lp-ease);
 }
 .lp-hero-tile.is-hot .lp-hero-tile-face::after { opacity: 1; }
-/* The shared svg rules (styles.css and .landing-page :where(svg) above) would shrink these drawings to
-   18px and stroke every shape in currentColor; this selector outranks both and restores SVG defaults. */
-.lp-hero-tile-face svg {
-  display: block; width: 58%; height: 58%; overflow: visible;
-  fill: none; stroke: none; stroke-width: 1; stroke-linecap: butt; stroke-linejoin: miter;
-}
+/* Light-silver line icons, the same silver as the Problem cards. The stroke stays 1.75px at every tile size. */
+.lp-hero-tile-face svg { display: block; width: 58%; height: 58%; overflow: visible; stroke: #CBD5E1; stroke-width: 1.75; }
+.lp-hero-tile-face :is(path, circle) { vector-effect: non-scaling-stroke; }
+.lp-tile-fine { stroke-width: 1.1; opacity: 0.55; }
 @keyframes lp-tile-bob { from { translate: 0 2px; } to { translate: 0 -4px; } }
 @keyframes lp-tile-sway { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
 @keyframes lp-tile-in { from { opacity: 0; scale: 0.6; } }
@@ -297,33 +303,92 @@ body[data-view="landing"] .topbar { display: none !important; }
   .lp-hero-tiles { display: none; }
 }
 
-/* Demo band: blue wash plus fine vertical stripes behind the layered windows. */
-.lp-demo-band { position: relative; background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FF 28%, #E7EDFF 100%); }
-.lp-demo-band::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: repeating-linear-gradient(90deg, rgba(35, 71, 214, 0.075) 0 1px, transparent 1px 9px);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 50%, #000 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 50%, #000 100%);
+/* Backdrop: obsidian above one curve, the hero's own white below it, in two boxes with the same place and size.
+   .lp-sky holds the dark half (obsidian, pinstripes, glow); .lp-sky-ground holds the white half with its lit edge,
+   which rises over the pinned headline when the page scrolls.
+   Each box runs from the height of the curve at the screen's sides down to its lowest point: --lp-sky-drop places
+   it (lower on tall screens, so the first view stays mostly dark), height sets its depth, and everything else hangs off
+   those two. It is anchored to the demo card (16px into the band), which keeps the curve behind the card in both
+   languages and at every width. The dark reaches up past the navbar, whose glass shows it at the top of the page.
+   motion-entry.js moves both boxes and reads their place to switch the navbar. */
+.lp-demo-band { position: relative; display: flow-root; }
+.lp-sky {
+  --lp-sky-drop: clamp(44px, max(20vh - 90px, 45vh - 340px), 320px);
+  position: absolute; left: 0; right: 0; top: calc(16px + var(--lp-sky-drop)); height: clamp(40px, 7.2vw, 190px);
+  overflow-x: clip; pointer-events: none;
 }
+.lp-sky:not(.lp-sky-ground)::before { content: ""; position: absolute; inset: -1600px 0 0; background: var(--lp-dark-bg); }
+.lp-sky svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; stroke: none; stroke-linecap: butt; }
+.lp-sky > .lp-rim-ground { fill: var(--lp-bg); }
+/* Pinstripes, 22px apart and as faint as the ones in the Problem band. They fall straight, bend outward towards the
+   sides and fade out above the curve. Narrow screens keep every second or fourth line, so the gaps stay open. */
+.lp-sky > .lp-sky-lines {
+  inset: auto auto 100% 50%; width: calc(min(100%, 1200px) * 4 / 3); height: 1000px; margin-left: calc(min(100%, 1200px) * -2 / 3);
+  stroke: rgba(255, 255, 255, 0.06); stroke-width: 1;
+}
+/* With a mouse, string-field.js draws the same lines on a canvas so they can part around the pointer. It ends where the
+   curve starts, at the height of its ends, and shares the fade, so nothing it draws can reach the white. */
+.lp-sky > .lp-strings { inset: auto 0 100%; z-index: auto; height: 1000px; }
+.lp-sky.has-strings > .lp-sky-lines { visibility: hidden; }
+.lp-sky > :is(.lp-sky-lines, .lp-strings) {
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 130px), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 130px), transparent);
+}
+.lp-sky-lines path { vector-effect: non-scaling-stroke; }
+@media (max-width: 1099px) { .lp-sky-lines-fine { display: none; } }
+@media (max-width: 549px) { .lp-sky-lines-mid { display: none; } }
+/* The light, from the back: a wide cobalt bloom and a closer cobalt glow, both cut off at the curve by the white half;
+   on the white a pale blue wash that is gone 70px down (#lp-rim-below keeps it off the dark); then a tight sapphire
+   halo and the white line itself. Stroke widths and blurs are screen pixels at any size. */
+.lp-sky .lp-rim-bloom { stroke: rgba(46, 84, 200, 0.35); stroke-width: 90; filter: blur(30px); }
+.lp-sky .lp-rim-glow { stroke: rgba(46, 84, 200, 0.93); stroke-width: 30; filter: blur(16px); }
+.lp-sky .lp-rim-wash { stroke: rgba(46, 84, 200, 0.28); stroke-width: 48; filter: blur(24px); clip-path: url(#lp-rim-below); }
+.lp-rim-wash use + use { stroke: rgba(96, 165, 250, 0.54); }
+.lp-sky .lp-rim-halo { stroke: rgba(96, 165, 250, 0.95); stroke-width: 10; filter: blur(6px); }
+.lp-sky .lp-rim-core { stroke: #FFFFFF; stroke-width: 3; }
+/* The light in motion, after the arc in Why ShelfAI: it is drawn once from left to right, then a short white light
+   glides along it and rests between passes while the bloom breathes. Each .lp-lens is a soft-edged window, --lens times
+   as wide as the screen, over a drawing that does not move: the window slides and its child slides back by the same
+   distance. So the light cannot leave the curve, and only transforms and opacity change, never the blurred strokes.
+   The white ground is outside the windows, so it is there from the first frame. */
+.lp-lens { position: absolute; top: -190px; bottom: -130px; left: 0; width: calc(var(--lens) * 100%); }
+.lp-lens > div { position: absolute; top: 190px; bottom: 130px; left: 0; width: calc(100% / var(--lens)); }
+.lp-rim { --lens: 1.25; } /* divides back to whole pixels, so the light at rest is drawn exactly in place */
+.lp-rim-breath { position: absolute; inset: 0; }
+.lp-glint { --lens: 0.16; display: none; }
+/* The curve is white already, so the light shows by its bloom: sapphire with white over it, which reads as ice blue. */
+.lp-sky .lp-glint-glow { stroke: #60A5FA; stroke-width: 26; filter: blur(8px); }
+.lp-glint-glow use + use { stroke: rgba(255, 255, 255, 0.9); stroke-width: 13; }
+.lp-sky .lp-glint-core { stroke: #FFFFFF; stroke-width: 6; filter: blur(1.5px); }
+@media (prefers-reduced-motion: no-preference) {
+  .lp-rim { animation: lp-lens-open 1.25s cubic-bezier(.25, .46, .45, .94) 0.15s backwards, lp-lens-edge 1.25s linear 0.15s backwards; }
+  .lp-rim > div { animation: lp-lens-open-still 1.25s cubic-bezier(.25, .46, .45, .94) 0.15s backwards; }
+  .lp-rim-breath { animation: lp-rim-breath 7s ease-in-out 1.8s infinite; }
+  .lp-glint {
+    display: block; opacity: .85; animation: lp-lens-pass 6s cubic-bezier(.45, 0, .55, 1) 1.8s infinite backwards;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%, #000 70%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 55%, #000 70%, transparent);
+  }
+  .lp-glint > div { animation: lp-lens-pass-still 6s cubic-bezier(.45, 0, .55, 1) 1.8s infinite backwards; }
+  .lp-hero.is-rim-away :is(.lp-rim-breath, .lp-glint, .lp-glint > div) { animation-play-state: paused; } /* motion-entry.js */
+}
+@keyframes lp-lens-open { from { transform: translateX(-100%); } }
+@keyframes lp-lens-open-still { from { transform: translateX(calc(var(--lens) * 100%)); } }
+@keyframes lp-lens-edge { /* the soft leading edge, there only while the light is being drawn */
+  from, to { -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent 93%); mask-image: linear-gradient(90deg, #000 80%, transparent 93%); }
+}
+@keyframes lp-lens-pass { from { transform: translateX(-100%); } 70%, to { transform: translateX(calc(100% / var(--lens))); } }
+@keyframes lp-lens-pass-still { from { transform: translateX(calc(var(--lens) * 100%)); } 70%, to { transform: translateX(-100%); } }
+@keyframes lp-rim-breath { 50% { opacity: .5; } }
+@media (forced-colors: active) { .lp-sky { display: none; } } /* the text takes the system's colours, so its ground must too */
 .lp-demo-frame { padding: 16px var(--lp-gutter) 96px; }
-/* Rising light streaks (hero-streaks.js). The canvas paints over the band wash and stripes and under the
-   demo windows; the hero copy sits on its own layer above it, so streaks pass under the CTA buttons. The
-   canvas reaches up to the top of the CTA row and the mask fades it out there, below the headline. */
-.lp-hero-copy { z-index: 1; }
-.lp-streaks {
-  position: absolute; left: 0; top: calc(-1 * var(--lp-streak-rise, 0px));
-  display: block; width: 100%; height: calc(100% + var(--lp-streak-rise, 0px));
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 var(--lp-streak-fade, 76px), #000 calc(100% - 32px), transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 var(--lp-streak-fade, 76px), #000 calc(100% - 32px), transparent 100%);
-}
 .lp-demo { position: relative; max-width: 920px; margin-inline: auto; }
 
 .lp-window {
   position: relative; overflow: hidden;
   background: var(--lp-surface);
   border: 1px solid var(--lp-border); border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -10px rgba(35, 71, 214, 0.18), 0 40px 72px -28px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -10px rgba(15, 23, 42, 0.13), 0 40px 72px -28px rgba(15, 23, 42, 0.22);
 }
 .lp-window-bar {
   display: flex; align-items: center; gap: 12px;
@@ -338,6 +403,21 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-window-title { display: inline-flex; align-items: center; gap: 8px; flex: 1; min-width: 0; font-size: 13px; font-weight: 600; color: var(--lp-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lp-window-title svg { width: 15px; height: 15px; color: var(--lp-text-soft); flex: none; }
 .lp-scan-cta { flex: none; }
+/* The demo window: pure white, lifted off the dark and the white ground alike by a neutral shadow in four depths.
+   Below 900px the shadow stays closer, so that it does not grey the narrow strips of white beside the window. */
+.lp-demo-main {
+  box-shadow:
+    0 1px 2px rgba(2, 6, 23, 0.08), 0 6px 14px -4px rgba(2, 6, 23, 0.10),
+    0 22px 44px -14px rgba(2, 6, 23, 0.18), 0 52px 88px -30px rgba(2, 6, 23, 0.26);
+}
+@media (max-width: 899px) {
+  .lp-demo-main {
+    box-shadow:
+      0 1px 2px rgba(2, 6, 23, 0.08), 0 4px 10px -4px rgba(2, 6, 23, 0.12),
+      0 16px 28px -14px rgba(2, 6, 23, 0.18), 0 34px 44px -28px rgba(2, 6, 23, 0.26);
+  }
+}
+.lp-demo-main .lp-window-bar { background: #FFFFFF; }
 
 .lp-demo-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--lp-border); }
 .lp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -376,9 +456,8 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-sweep { position: absolute; inset: 0; pointer-events: none; transform: translateX(-16%); animation: lp-sweep 6.5s cubic-bezier(.45, 0, .3, 1) .5s infinite; }
 .lp-sweep-beam {
   position: absolute; top: 0; bottom: 0; left: 0; width: 14%;
-  background: linear-gradient(90deg, rgba(35, 71, 214, 0) 0%, rgba(35, 71, 214, 0.1) 78%, rgba(35, 71, 214, 0.18) 100%);
-  border-right: 2px solid rgba(35, 71, 214, 0.85);
-  box-shadow: 10px 0 24px -6px rgba(35, 71, 214, 0.45);
+  background: linear-gradient(90deg, rgba(38, 75, 150, 0) 0%, rgba(38, 75, 150, 0.1) 78%, rgba(38, 75, 150, 0.18) 100%);
+  border-right: 2px solid rgba(38, 75, 150, 0.85);
 }
 @keyframes lp-sweep {
   0% { transform: translateX(-16%); opacity: 0; }
@@ -415,7 +494,7 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-float-right { right: -124px; top: 120px; width: 268px; }
 .lp-float-mini { left: -104px; top: 70px; width: 236px; }
 
-.lp-mini { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 18px 36px -14px rgba(35, 71, 214, 0.28); }
+.lp-mini { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 18px 36px -14px rgba(15, 23, 42, 0.2); }
 .lp-mini-icon { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 9px; background: var(--lp-primary-soft); color: var(--lp-primary); }
 .lp-mini-icon svg { width: 16px; height: 16px; stroke-width: 2; }
 .lp-mini-text { display: flex; flex-direction: column; min-width: 0; font-size: 12px; line-height: 1.35; color: var(--lp-text-soft); }
@@ -432,7 +511,7 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-live { display: flex; flex-direction: column; padding: 6px 14px 10px; }
 .lp-live li { display: flex; align-items: center; gap: 10px; padding: 10px 0; font-size: 13px; color: #CBD5E1; }
 .lp-live li + li { border-top: 1px dashed rgba(255, 255, 255, 0.08); }
-.lp-live svg { width: 16px; height: 16px; flex: none; color: #8FA8FF; stroke-width: 2; }
+.lp-live svg { width: 16px; height: 16px; flex: none; color: #9DB0D6; stroke-width: 2; }
 .lp-live b { margin-left: auto; font: 500 12.5px/1 var(--lp-font-mono); color: #F8FAFC; white-space: nowrap; }
 
 .lp-sos { padding: 16px 16px 16px; }
@@ -459,7 +538,7 @@ body[data-view="landing"] .topbar { display: none !important; }
  * too: it is a stage that fills the screen under the navbar, with the window and its cards centred in it.
  * The script sets the sizes, because the window has to fit a screen of any height, and scrubs the blur, opacity
  * and scale. .lp-demo is as large as the window is at the end, so the cards are placed against that.
- * Layers in the hero: the band with its stripes, streaks and rails, then the copy (1), then the demo (2). */
+ * Layers in the hero: the dark backdrop, the copy (1), the white ground (also 1, later in the page), the demo (2). */
 .lp-demo-zoom { display: contents; } /* a box of its own only while the scroll scales it */
 .lp-hero.is-scrub { isolation: isolate; }
 .lp-hero.is-scrub .lp-hero-pin {
@@ -470,13 +549,14 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-hero.is-scrub .lp-hero-copy { grid-row: 2; }
 .lp-hero.is-scrub .lp-hero-stack { transform-origin: 50% 40%; }
 .lp-hero.is-receded .lp-hero-pin { pointer-events: none; }
-.lp-hero.is-scrub .lp-demo-band { display: flow-root; height: calc(var(--lp-stage-h) + 16px - var(--lp-demo-top) + var(--lp-stage-hold)); }
+.lp-hero.is-scrub .lp-demo-band { height: calc(var(--lp-stage-h) + 16px - var(--lp-demo-top) + var(--lp-stage-hold)); }
 /* The stage starts higher than the band by its own top margin, so the window still rests 16px under the copy. */
 .lp-hero.is-scrub .lp-demo-frame {
   position: sticky; top: var(--lp-stage-top); z-index: 2;
   height: var(--lp-stage-h); margin-top: calc(16px - var(--lp-demo-top)); padding-block: var(--lp-demo-top) 0;
   pointer-events: none; /* the empty part of the stage must not cover the hero buttons */
 }
+.lp-hero.is-scrub .lp-sky-ground { z-index: 1; }
 .lp-hero.is-scrub .lp-demo { display: block; width: var(--lp-fit-w); height: var(--lp-fit-h); pointer-events: auto; }
 .lp-hero.is-scrub .lp-demo-zoom {
   position: absolute; top: 0; left: 50%; display: block;
@@ -499,24 +579,17 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-hero.is-scrub .lp-float-right > .lp-window { transform-origin: 100% 0; }
 /* Layers of their own, but only while the scroll moves them: at rest the text is painted at its exact size. */
 .lp-hero.is-moving .lp-hero-stack { will-change: transform, opacity, filter; }
-.lp-hero.is-moving .lp-demo-zoom { will-change: transform; }
+.lp-hero.is-moving :is(.lp-sky, .lp-demo-zoom) { will-change: transform; }
 .lp-hero.is-moving .lp-float { will-change: transform, opacity; }
 /* Drawn for a few frames, once, to prepare the blur (warmBlur in motion-entry.js). It takes two layers. */
 .lp-speck { position: absolute; top: 0; left: 0; width: 24px; height: 24px; opacity: 0.01; pointer-events: none; }
-.lp-speck, .lp-speck i { background: linear-gradient(90deg, #FFFFFF, #E7EDFF); }
+.lp-speck, .lp-speck i { background: linear-gradient(90deg, var(--lp-dark-surface), var(--lp-dark-bg)); }
 .lp-speck i { position: absolute; inset: 4px; will-change: transform; }
 /* Upright tablets: two cards in a row under the window. */
 .lp-hero.is-stacked .lp-demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; height: auto; }
 .lp-hero.is-stacked .lp-demo-zoom { position: relative; grid-column: 1 / -1; height: var(--lp-fit-h); }
 .lp-hero.is-stacked :is(.lp-float-left, .lp-float-right) { position: relative; inset: auto; width: auto; transform-origin: 50% 0; }
 .lp-hero.is-stacked :is(.lp-float-left, .lp-float-right) > .lp-window { height: 100%; scale: none; }
-/* The two frames overlap while the demo rises, which would double their translucent rails, so the hero and the band
-   draw one pair instead. */
-.lp-hero.is-scrub .lp-frame { border-color: transparent; }
-.lp-hero.is-scrub::before, .lp-hero.is-scrub .lp-demo-band::after {
-  content: ""; position: absolute; inset: 0 max(0px, 50% - 600px);
-  border-inline: 1px solid var(--lp-rail); pointer-events: none;
-}
 
 /* ---------- Dark bands ---------- */
 .lp-dark { background: var(--lp-dark-bg); color: var(--lp-dark-text); }
@@ -529,7 +602,7 @@ body[data-view="landing"] .topbar { display: none !important; }
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background-image:
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 120px),
-    radial-gradient(60% 45% at 50% 22%, rgba(35, 71, 214, 0.16), transparent 70%);
+    radial-gradient(60% 45% at 50% 22%, rgba(38, 75, 150, 0.16), transparent 70%);
   background-position: 59px 0, 0 0;
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
@@ -560,10 +633,10 @@ body[data-view="landing"] .topbar { display: none !important; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   transition: border-color .25s ease, background-color .25s ease;
 }
-.lp-pains li:hover { border-color: rgba(143, 168, 255, 0.3); }
+.lp-pains li:hover { border-color: rgba(157, 176, 214, 0.3); }
 .lp-pain-icon {
   display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.04); color: #C7D2FE;
+  border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.04); color: #CBD5E1;
 }
 .lp-pain-icon svg { width: 19px; height: 19px; }
 .lp-pains h3 { margin: 20px 0 8px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--lp-dark-text); }
@@ -825,7 +898,7 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-mini-boxes rect { fill: color-mix(in srgb, var(--c) 8%, transparent); stroke: var(--c); stroke-width: 2; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; }
 .lp-code { min-width: 0; border-radius: 10px; background: #0F1218; color: #E2E8F0; overflow: hidden; }
 .lp-code-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 11px; color: #94A3B8; }
-.lp-code-head code { font: 600 11.5px/1 var(--lp-font-mono); color: #A9BBFF; }
+.lp-code-head code { font: 600 11.5px/1 var(--lp-font-mono); color: #AEBBD6; }
 .lp-code pre { margin: 0; padding: 10px 12px 12px; overflow-x: auto; font: 400 11px/1.6 var(--lp-font-mono); white-space: pre; scrollbar-width: thin; scrollbar-color: #334155 transparent; }
 .lp-range { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
 .lp-range-track { position: relative; flex: 1; height: 6px; border-radius: 999px; background: #E2E8F0; }
@@ -854,7 +927,7 @@ body[data-view="landing"] .topbar { display: none !important; }
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%, #000 100%);
   mask-image: linear-gradient(180deg, transparent 0%, #000 45%, #000 100%);
 }
-.lp-kicker { position: relative; z-index: 1; display: inline-flex; margin-bottom: 22px; font-size: 15px; font-weight: 600; letter-spacing: -0.005em; color: #A9BBFF; }
+.lp-kicker { position: relative; z-index: 1; display: inline-flex; margin-bottom: 22px; font-size: 15px; font-weight: 600; letter-spacing: -0.005em; color: #AEBBD6; }
 .lp-why-title {
   position: relative; z-index: 1; max-width: 13ch; margin-inline: auto;
   font-size: clamp(3.1rem, 6.4vw, 5.4rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.045em;
@@ -961,7 +1034,7 @@ body[data-view="landing"] .topbar { display: none !important; }
   transition: opacity .2s ease, transform .25s var(--lp-ease);
 }
 @media (hover: hover) {
-.lp-tool:hover .lp-tool-tile { border-color: rgba(169, 187, 255, 0.45); color: #fff; transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 22px 40px -18px rgba(35, 71, 214, 0.55); }
+.lp-tool:hover .lp-tool-tile { border-color: rgba(174, 187, 214, 0.45); color: #fff; transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 22px 40px -18px rgba(0, 0, 0, 0.9); }
 .lp-tool:hover .lp-tool-name { color: #fff; }
 .lp-tool:hover .lp-tool-tip { opacity: 1; transform: translate(-50%, 0); }
 }
@@ -971,7 +1044,7 @@ body[data-view="landing"] .topbar { display: none !important; }
 .lp-final-inner::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(50% 60% at 50% 115%, rgba(35, 71, 214, 0.32), transparent 70%),
+    radial-gradient(50% 60% at 50% 115%, rgba(38, 75, 150, 0.32), transparent 70%),
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 11px);
   -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 60%, #000 30%, transparent 80%);
   mask-image: radial-gradient(ellipse 75% 80% at 50% 60%, #000 30%, transparent 80%);
@@ -988,7 +1061,7 @@ body[data-view="landing"] .topbar { display: none !important; }
 [data-string-field].has-strings { isolation: isolate; }
 .lp-strings { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none; }
 .lp-problem-inner.has-strings::before {
-  background-image: radial-gradient(60% 45% at 50% 22%, rgba(35, 71, 214, 0.16), transparent 70%);
+  background-image: radial-gradient(60% 45% at 50% 22%, rgba(38, 75, 150, 0.16), transparent 70%);
   background-position: 0 0;
 }
 .lp-problem-inner .lp-strings {
@@ -1000,7 +1073,7 @@ body[data-view="landing"] .topbar { display: none !important; }
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%, #000 100%);
   mask-image: linear-gradient(180deg, transparent 0%, #000 45%, #000 100%);
 }
-.lp-final-inner.has-strings::before { background: radial-gradient(50% 60% at 50% 115%, rgba(35, 71, 214, 0.32), transparent 70%); }
+.lp-final-inner.has-strings::before { background: radial-gradient(50% 60% at 50% 115%, rgba(38, 75, 150, 0.32), transparent 70%); }
 .lp-final-inner .lp-strings {
   -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 60%, #000 30%, transparent 80%);
   mask-image: radial-gradient(ellipse 75% 80% at 50% 60%, #000 30%, transparent 80%);
@@ -1053,9 +1126,8 @@ body[data-view="landing"] .topbar { display: none !important; }
   .lp-header-actions { justify-self: end; gap: 8px; }
   .lp-header .lp-nav-cta { height: 36px; padding: 0 12px; font-size: 13.5px; }
   .lp-menu-btn { display: grid; }
-  .lp-hero-copy { padding-top: 56px; padding-bottom: 40px; }
+  .lp-hero-copy { padding-top: clamp(72px, 10vh, 104px); padding-bottom: 40px; }
   .lp-hero-stack { gap: 18px; }
-  .lp-badge { font-size: 12.5px; }
   .lp-demo-frame { padding-bottom: 64px; }
   .lp-window-bar { height: auto; min-height: 46px; flex-wrap: wrap; padding: 8px 10px 8px 12px; }
   .lp-source { display: none; }
@@ -1138,7 +1210,7 @@ body[data-view="landing"] .topbar { display: none !important; }
 /* Detection scan: a soft band with a brighter leading edge, swept across the photo (translateX only). */
 .lp-scan {
   position: absolute; top: 0; bottom: 0; left: 0; width: 34%; opacity: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(47, 111, 237, 0.16) 62%, rgba(255, 255, 255, 0.6) 96%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(38, 75, 150, 0.16) 62%, rgba(255, 255, 255, 0.6) 96%, rgba(255, 255, 255, 0) 100%);
 }
 /* JSON values update in place; inline-block lets them rise a few pixels as they change. */
 .lp-code pre code [data-f] { display: inline-block; border-radius: 3px; }

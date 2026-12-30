@@ -505,6 +505,7 @@ function render() {
 
   const conf = Math.round(data.summary.confidence_threshold_used * 100);
   $("conf").value = conf;
+  fillSlider();
   $("conf-out").textContent = `${conf}%`;
   for (const preset of document.querySelectorAll(".preset")) {
     preset.setAttribute("aria-pressed", String(Number(preset.dataset.conf) === conf));
@@ -700,7 +701,15 @@ for (const preset of document.querySelectorAll(".preset")) {
   preset.onclick = () => updateConfidence(Number(preset.dataset.conf) / 100);
 }
 
-$("conf").oninput = () => ($("conf-out").textContent = `${$("conf").value}%`);
+/** The coloured part of the slider's track ends at the thumb (dashboard-polish.css). */
+function fillSlider() {
+  const { value, min, max } = $("conf");
+  $("conf").style.setProperty("--fill", `${((value - min) / (max - min)) * 100}%`);
+}
+$("conf").oninput = () => {
+  $("conf-out").textContent = `${$("conf").value}%`;
+  fillSlider();
+};
 $("conf").onchange = () => updateConfidence($("conf").value / 100);
 $("report").onclick = () => {
   document.querySelectorAll("#brands details").forEach((d) => (d.open = true));
