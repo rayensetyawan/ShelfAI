@@ -6,17 +6,25 @@
  * shows a deeper shadow (the is-hot class). Every channel (x, y, tilt, scale) is a damped spring, so the
  * tiles ease back to rest on their own once the cursor moves off.
  *
+ * When the landing page opens, the tiles wait unseen behind the headline and spring out from there to their places
+ * (is-launched on the copy stack).
+ *
  * While a mouse is on the text of the headline, the headline absorbs all four tiles; when it leaves, they fly back
  * (is-absorbed on the copy stack; the flight itself is a CSS transition in landing.css). The hover response above
  * rests during a flight. Touch and prefers-reduced-motion leave the tiles where they are.
  *
+ * In between, a light runs around the rim of one tile at a time, in a circle around the headline (is-glowing and
+ * is-tracing). That is surface only, on layers of its own in landing.css. Its timer stops while the headline is hovered,
+ * while the hero is off screen or covered and while the tab is hidden, and later goes on with the next tile.
+ *
  * Nothing here takes pointer events: the tiles are pointer-events: none and the listeners on the hero are
  * passive, so the buttons, links and the Visual Demo work exactly as before. The frame loop runs only while
  * a tile is moving; at rest the inline transform is removed and the CSS pose applies again.
- * prefers-reduced-motion keeps the effect (Windows reports it whenever animations are turned off) with
- * smaller pushes and kicks and heavier damping. The CSS float pauses while the tiles are off-screen or
- * covered by the next band, the same test hero-streaks.js uses. While the scroll has sent the pinned copy into
- * the background (is-receded, set by motion-entry.js) landing.css pauses it too and the cursor is ignored here.
+ * prefers-reduced-motion keeps the hover response (Windows reports it whenever animations are turned off) with
+ * smaller pushes and kicks and heavier damping; launch, absorption, rim light and float are off. The CSS float pauses
+ * while the tiles are off-screen or covered by the next band, the same test hero-streaks.js uses. While the scroll has
+ * sent the pinned copy into the background (is-receded, set by motion-entry.js) landing.css pauses it too and the cursor
+ * is ignored here.
  */
 (() => {
   "use strict";
@@ -48,7 +56,24 @@
   const titleText = title.querySelector(".lp-h1-visual");
   const pulls = [...layer.querySelectorAll(".lp-hero-pull")]; // each one carries a tile to the headline and back
   const canAbsorb = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  // In ms, from one change to the next. The launch waits for the headline to show, and up to CALM longer for the work
+  // of loading the page to finish, which would make the flight stutter. FIRST leaves 5 s after the tiles have settled
+  // (0.9 s after a launch or a hover). LIGHT ends as the glint comes home; GAP, between two tiles, and BREATH, after
+  // the fourth, include 0.45 s of fading out.
+  const BEAT = 320;
+  const CALM = 700;
+  const FIRST = 5900;
+  const LIGHT = 1450;
+  const GAP = 3200;
+  const BREATH = 8200;
   let absorbed = false;
+  let launched = false;
+  let glowing = null; // the tile that has the light
+  let next = 0;
+  let timer = 0; // the one timer: first the launch, then the rim light
+  let calm = 0;
+  let opened = performance.now();
+  let rest = FIRST;
   const inFlight = () => pulls.some((pull) => pull.getAnimations().length > 0);
 
   const channel = (p) => ({ p, v: 0 });
@@ -62,6 +87,11 @@
     hot: false,
     css: "",
   }));
+  // Round the headline, from the top left down and up again on the right.
+  const round = ["cereal", "camera", "shelf", "cart"].map((name) => layer.querySelector(`[data-lp-tile="${name}"] .lp-hero-tile`));
+  for (const { face } of tiles) {
+    face.insertAdjacentHTML("beforeend", `<svg class="lp-tile-rim">${'<rect pathLength="100"/>'.repeat(5)}</svg>`);
+  }
   const pointer = { x: 0, y: 0, dx: 0, over: false };
   let raf = 0;
   let last = 0;
@@ -96,7 +126,7 @@
     // its box is where the tile rests; the spring offsets go on the face inside it.
     const boxes = tiles.map((tile) => ({ rect: tile.el.getBoundingClientRect(), half: tile.el.offsetWidth / 2 }));
     let moving = false;
-    const answers = pointer.over && !absorbed && !inFlight();
+    const answers = pointer.over && launched && !absorbed && !inFlight();
 
     tiles.forEach((tile, i) => {
       const { rect, half } = boxes[i];
@@ -169,13 +199,19 @@
     raf = requestAnimationFrame(frame);
   }
 
-  // Straight back to the CSS rest pose: below 900px (the tiles are hidden) and on every route change.
+  // Back to the start: below 900px (the tiles are hidden) and on every route change. Nothing shows until the next launch.
   function reset() {
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
     pointer.over = false;
+    stopTimer();
+    opened = performance.now();
+    rest = FIRST;
     absorbed = false;
-    stack.classList.remove("is-absorbed", "is-reversing");
+    launched = false;
+    glow(null);
+    next = 0;
+    stack.classList.remove("is-absorbed", "is-reversing", "is-launched", "is-entering");
     for (const tile of tiles) {
       for (const c of [tile.x, tile.y, tile.r]) {
         c.p = 0;
@@ -184,7 +220,7 @@
       tile.s.p = 1;
       tile.s.v = 0;
       tile.hot = false;
-      tile.el.classList.remove("is-hot");
+      tile.el.classList.remove("is-hot", "is-tracing");
       tile.face.style.transform = "";
       tile.css = "";
     }
@@ -242,6 +278,8 @@
     absorbed = on;
     stack.classList.toggle("is-reversing", inFlight());
     stack.classList.toggle("is-absorbed", on);
+    stack.classList.remove("is-entering");
+    syncTimer();
     wake();
   }
 
@@ -249,7 +287,8 @@
     setAbsorbed(false);
   }
 
-  title.addEventListener("pointermove", (event) => {
+  // pointerenter too: a cursor that was there before the page is only announced, it does not move.
+  for (const type of ["pointerenter", "pointermove"]) title.addEventListener(type, (event) => {
     const able = canAbsorb.matches && shown.matches && event.pointerType !== "touch" && !hero.classList.contains("is-receded");
     setAbsorbed(able && onText(event.clientX, event.clientY));
   }, { passive: true });
@@ -265,6 +304,78 @@
   sizes.observe(title);
   sizes.observe(layer);
 
+  /* ---------- Launch and rim light ---------- */
+
+  function stopTimer() {
+    clearTimeout(timer);
+    cancelAnimationFrame(calm);
+    timer = 0;
+  }
+
+  // Three frames in a row on time mean that the page has settled.
+  function awaitCalm() {
+    const limit = performance.now() + CALM;
+    let before = 0;
+    let steady = 0;
+    const check = (now) => {
+      steady = before && now - before < 25 ? steady + 1 : 0;
+      before = now;
+      if (steady >= 3 || now > limit) launch();
+      else calm = requestAnimationFrame(check);
+    };
+    calm = requestAnimationFrame(check);
+  }
+
+  // Under a cursor that already rests on the headline the tiles stay behind it and leave with the cursor.
+  function launch() {
+    timer = 0;
+    aim();
+    launched = true;
+    stack.classList.toggle("is-entering", !absorbed);
+    stack.classList.add("is-launched");
+    syncTimer();
+  }
+
+  // is-glowing holds the light, is-tracing the run of the glint. Light that is cut short fades out while its glint runs on.
+  function glow(el) {
+    if (glowing) glowing.classList.remove("is-glowing");
+    glowing = el;
+    if (el) el.classList.add("is-glowing", "is-tracing");
+  }
+  layer.addEventListener("animationend", (event) => {
+    if (event.animationName === "lp-tile-trace") event.target.closest(".lp-hero-tile").classList.remove("is-tracing");
+  });
+
+  function turn() {
+    if (glowing) {
+      glow(null);
+      rest = next ? GAP : BREATH;
+    } else if (hero.classList.contains("is-receded")) {
+      rest = GAP; // faded back by the scroll, the tiles sit this one out
+    } else {
+      glow(round[next]);
+      next = (next + 1) % round.length;
+      rest = LIGHT;
+    }
+    timer = setTimeout(turn, rest);
+  }
+
+  // The timer is only ever set while none is pending, so nothing can stack up. Whatever stops the light also fades it out,
+  // and the next tile waits as long as the first one did.
+  function syncTimer() {
+    const seen = inView && !document.hidden && shown.matches;
+    if (reduceMotion.matches && !launched) {
+      launched = true;
+      stack.classList.add("is-launched");
+    }
+    const run = seen && (!launched || (!absorbed && !reduceMotion.matches && !covered()));
+    if (run && !timer) timer = launched ? setTimeout(turn, rest) : setTimeout(awaitCalm, Math.max(0, opened + BEAT - performance.now()));
+    if (run || !timer) return;
+    stopTimer();
+    rest = FIRST;
+    glow(null);
+  }
+
   // The scroll curtains pin the hero under every later band, so the observer alone keeps reporting it as
   // on screen. Once the next band's top passes the top of the tile layer (or the navbar), none of it shows.
   function covered() {
@@ -275,6 +386,7 @@
 
   function syncFloat() {
     layer.classList.toggle("is-paused", !inView || covered());
+    syncTimer();
   }
 
   // Passive listeners on the whole hero, since the tiles themselves never receive pointer events. On a
@@ -296,6 +408,12 @@
   }, { passive: true });
   shown.addEventListener("change", () => {
     if (!shown.matches) reset();
+    syncTimer();
   });
-  document.addEventListener("shelfai:route", reset);
+  reduceMotion.addEventListener("change", syncTimer);
+  document.addEventListener("visibilitychange", syncTimer);
+  document.addEventListener("shelfai:route", () => {
+    reset();
+    syncTimer();
+  });
 })();
